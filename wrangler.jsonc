@@ -5,11 +5,13 @@
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
+  // Never delete variables or keys that were added in the Cloudflare dashboard.
+  "keep_vars": true,
   "observability": { "enabled": true },
   "vars": {
     // When Google retires this model, change this one line.
     "GEMINI_MODEL": "gemini-3.5-flash-lite",
-    "ALLOWED_ORIGINS": "https://sabhinandan403.github.io,http://localhost:9899,http://127.0.0.1:9899"
+    "ALLOWED_ORIGINS": "https://sabhinandan403.github.io"
   },
   // 10 questions a minute for each visitor.
   "ratelimits": [

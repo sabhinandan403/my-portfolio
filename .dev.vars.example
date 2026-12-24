@@ -1,2 +1,4 @@
 # Copy this file to .dev.vars and add your key. .dev.vars is ignored by Git.
 GEMINI_API_KEY=
+# Only needed for `npm run lisa:dev`
+ALLOWED_ORIGINS=http://localhost:9899

@@ -6,7 +6,7 @@ export interface Env {
   GEMINI_MODEL: string;
   /** Comma-separated origins allowed to call Lisa. */
   ALLOWED_ORIGINS: string;
-  LISA_LIMITER?: { limit(options: { key: string }): Promise<{ success: boolean }> };
+  LISA_LIMITER: { limit(options: { key: string }): Promise<{ success: boolean }> };
 }
 
 interface ChatTurn {
@@ -93,11 +93,9 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
   if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405, cors);
 
-  if (env.LISA_LIMITER) {
-    const visitor = request.headers.get('CF-Connecting-IP') ?? 'unknown';
-    const { success } = await env.LISA_LIMITER.limit({ key: visitor });
-    if (!success) return json({ error: 'rate_limited' }, 429, cors);
-  }
+  const visitor = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+  const { success } = await env.LISA_LIMITER.limit({ key: visitor });
+  if (!success) return json({ error: 'rate_limited' }, 429, cors);
 
   const raw = await request.text();
   if (raw.length > MAX_BODY_CHARS) return json({ error: 'too_large' }, 413, cors);

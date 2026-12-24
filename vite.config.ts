@@ -28,7 +28,12 @@ function lisaDevServer(): Plugin {
               headers: { 'Content-Type': 'application/json', Origin: origin },
               body: req.method === 'POST' ? Buffer.concat(chunks) : undefined,
             }),
-            { GEMINI_API_KEY: vars.GEMINI_API_KEY, GEMINI_MODEL: model, ALLOWED_ORIGINS: origin },
+            {
+              GEMINI_API_KEY: vars.GEMINI_API_KEY,
+              GEMINI_MODEL: model,
+              ALLOWED_ORIGINS: origin,
+              LISA_LIMITER: { limit: async () => ({ success: true }) },
+            },
           );
 
           res.statusCode = response.status;
