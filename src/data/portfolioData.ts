@@ -40,7 +40,7 @@ export const PORTFOLIO_DATA = {
     email: "sabhinandan403@gmail.com",
     linkedin: "https://www.linkedin.com/in/abhinandan-kumar-611a64192/",
     github: "https://github.com/sabhinandan403",
-    googleDriveResumeUrl: "./Abhinandan_Kumar_Resume.pdf",
+    resumeUrl: "./Abhinandan_Kumar_Resume.pdf",
     summary: `Data Engineer with 3 years of experience across SQL, ETL/ELT pipelines, cloud data platforms and data-driven applications. Hands-on with Snowflake and dbt for staged-to-mart transformations, incremental processing and analytical data modeling, and with PySpark/Databricks for IoT telemetry pipelines. Strong SQL foundation across Snowflake, SQL Server and PostgreSQL, with experience supporting production data workflows, performance investigation, reporting and application integration.`
   },
   

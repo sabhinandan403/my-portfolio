@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
-import { Database, Bot, Server, Layout, Compass, Sparkles } from 'lucide-react';
+import { Database, Layers, Cpu, Server, BarChart3, Compass } from 'lucide-react';
 
 export const SkillsMatrix: React.FC = () => {
   const [activeTabTitle, setActiveTabTitle] = useState<string>(PORTFOLIO_DATA.skillCategories[0].title);
@@ -10,9 +10,10 @@ export const SkillsMatrix: React.FC = () => {
   const getTabIcon = (iconName: string) => {
     switch (iconName) {
       case 'Database': return Database;
-      case 'Sparkles': return Sparkles;
+      case 'Layers': return Layers;
+      case 'Cpu': return Cpu;
       case 'Server': return Server;
-      case 'Layout': return Layout;
+      case 'BarChart3': return BarChart3;
       default: return Compass;
     }
   };

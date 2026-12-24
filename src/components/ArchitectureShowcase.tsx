@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Database, Server, Cpu, ArrowRight, Zap, Activity, BarChart3, Layers, CheckCircle2, AlertTriangle, Wrench, Rocket } from 'lucide-react';
 
 interface StageNode {
@@ -27,7 +27,20 @@ interface Deliverable {
 export const ArchitectureShowcase: React.FC = () => {
   const [activeDeliverableId, setActiveDeliverableId] = useState<'caching' | 'snowflake' | 'telemetry'>('snowflake');
   const [activeStageIdx, setActiveStageIdx] = useState<number>(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState<boolean>(true);
+  const [isAutoPlaying, setIsAutoPlaying] = useState<boolean>(
+    () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+  const resumeTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(resumeTimer.current), []);
+
+  // Picking a stage pauses the walkthrough for 10 seconds from the latest pick.
+  const selectStage = (idx: number) => {
+    setActiveStageIdx(idx);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setIsAutoPlaying(false);
+    window.clearTimeout(resumeTimer.current);
+    resumeTimer.current = window.setTimeout(() => setIsAutoPlaying(true), 10000);
+  };
 
   const deliverables: Deliverable[] = [
     {
@@ -254,10 +267,15 @@ export const ArchitectureShowcase: React.FC = () => {
                 return (
                   <div
                     key={stage.phase}
-                    onClick={() => {
-                      setActiveStageIdx(idx);
-                      setIsAutoPlaying(false);
-                      setTimeout(() => setIsAutoPlaying(true), 10000);
+                    role="button"
+                    tabIndex={0}
+                    aria-pressed={isCurrent}
+                    onClick={() => selectStage(idx)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        selectStage(idx);
+                      }
                     }}
                     className={`border rounded-lg p-4 flex flex-col justify-between min-h-[160px] transition-all duration-300 cursor-pointer relative ${
                       isCurrent

@@ -182,7 +182,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
               }}
               className="w-full text-left px-3 py-2 rounded-lg text-xs font-mono text-[#5E6AD2] hover:bg-stone-200/50 dark:hover:bg-white/[0.04] flex items-center gap-2 cursor-pointer"
             >
-              <FileText className="w-3.5 h-3.5" /> View Resume (Google Drive)
+              <FileText className="w-3.5 h-3.5" /> View Resume
             </button>
             <div className="pt-2">
               <a

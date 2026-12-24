@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { X, ExternalLink, FileText, CheckCircle, Mail, Printer, Download } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
@@ -9,6 +9,13 @@ interface ResumeModalProps {
 }
 
 export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const handlePrint = () => {
@@ -21,7 +28,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
       <div className="fixed inset-0" onClick={onClose} />
 
       {/* Modal Dialog */}
-      <div className="relative w-full max-w-3xl max-h-[90vh] bg-white dark:bg-[#101114] border border-[#E8E2D5] dark:border-white/[0.12] rounded-xl shadow-2xl flex flex-col z-10 overflow-hidden text-stone-800 dark:text-[#EDEDEF]">
+      <div role="dialog" aria-modal="true" aria-label="Resume" className="relative w-full max-w-3xl max-h-[90vh] bg-white dark:bg-[#101114] border border-[#E8E2D5] dark:border-white/[0.12] rounded-xl shadow-2xl flex flex-col z-10 overflow-hidden text-stone-800 dark:text-[#EDEDEF]">
         
         {/* Modal Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#E8E2D5] dark:border-white/[0.08] bg-[#FAF7F2] dark:bg-[#08090A]">
@@ -41,7 +48,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
           <div className="flex items-center gap-2">
             <a
-              href={PORTFOLIO_DATA.personal.googleDriveResumeUrl}
+              href={PORTFOLIO_DATA.personal.resumeUrl}
               target="_blank"
               rel="noreferrer"
               download="Abhinandan_Kumar_Resume.pdf"
@@ -207,7 +214,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           </div>
 
           <a
-            href={PORTFOLIO_DATA.personal.googleDriveResumeUrl}
+            href={PORTFOLIO_DATA.personal.resumeUrl}
             target="_blank"
             rel="noreferrer"
             className="px-3.5 py-1.5 rounded-lg bg-[#5E6AD2] hover:bg-[#6875E3] text-white dark:text-[#EDEDEF] font-semibold text-xs font-mono transition-colors shadow-xs cursor-pointer flex items-center gap-1.5"

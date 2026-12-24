@@ -2,16 +2,18 @@ import React, { useState } from 'react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { ShieldCheck } from 'lucide-react';
 
+const FILTER_CATEGORIES: Record<'data' | 'ai' | 'fullstack', string[]> = {
+  data: ['Data Engineering', 'Cloud & Systems'],
+  ai: ['Gen AI & ML'],
+  fullstack: ['Full Stack'],
+};
+
 export const Projects: React.FC = () => {
   const [filter, setFilter] = useState<'all' | 'data' | 'ai' | 'fullstack'>('all');
 
-  const filteredProjects = PORTFOLIO_DATA.projects.filter((p) => {
-    if (filter === 'all') return true;
-    if (filter === 'data') return p.technologies.some(t => ['Snowflake', 'dbt', 'PySpark', 'Databricks', 'Delta Lake', 'Kafka'].includes(t));
-    if (filter === 'ai') return p.technologies.some(t => ['Gemini API', 'LangGraph', 'Python'].includes(t));
-    if (filter === 'fullstack') return p.technologies.some(t => ['React', 'Node.js', 'FastAPI', 'GraphQL'].includes(t));
-    return true;
-  });
+  const filteredProjects = PORTFOLIO_DATA.projects.filter(
+    (p) => filter === 'all' || FILTER_CATEGORIES[filter].includes(p.category)
+  );
 
   return (
     <section id="projects" className="py-20 relative border-y border-[#E8E2D5] dark:border-white/[0.08]">

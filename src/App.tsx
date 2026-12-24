@@ -47,7 +47,7 @@ export function AppContent() {
         {/* Credentials & Academics */}
         <Certifications />
 
-        {/* Contact Form & Google Drive Sync */}
+        {/* Contact Form */}
         <Contact onOpenResume={() => setIsResumeOpen(true)} />
       </main>
 

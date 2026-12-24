@@ -129,7 +129,7 @@ export const LisaChatWidget: React.FC = () => {
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         actionLink: query.toLowerCase().includes('resume') ? {
           label: "Open Official PDF Resume",
-          url: PORTFOLIO_DATA.personal.googleDriveResumeUrl
+          url: PORTFOLIO_DATA.personal.resumeUrl
         } : undefined
       };
 
@@ -146,7 +146,7 @@ export const LisaChatWidget: React.FC = () => {
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
           actionLink: (query.toLowerCase().includes('resume') || query.toLowerCase().includes('cv')) ? {
             label: "Open Official PDF Resume",
-            url: PORTFOLIO_DATA.personal.googleDriveResumeUrl
+            url: PORTFOLIO_DATA.personal.resumeUrl
           } : undefined
         };
 

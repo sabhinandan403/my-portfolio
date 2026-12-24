@@ -35,7 +35,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
             <a href="#skills" className="hover:text-stone-900 dark:hover:text-[#EDEDEF] transition-colors">Skills</a>
             <a href="#credentials" className="hover:text-stone-900 dark:hover:text-[#EDEDEF] transition-colors">Credentials</a>
             <button onClick={onOpenResume} className="hover:text-[#5E6AD2] transition-colors flex items-center gap-1 cursor-pointer">
-              <FileText className="w-3 h-3 text-[#5E6AD2]" /> Resume (Drive)
+              <FileText className="w-3 h-3 text-[#5E6AD2]" /> Resume
             </button>
             <a href="#contact" className="hover:text-[#5E6AD2] transition-colors">Contact</a>
           </div>
@@ -76,12 +76,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
             </a>
             <span>&bull;</span>
             <a
-              href={PORTFOLIO_DATA.personal.googleDriveResumeUrl}
+              href={PORTFOLIO_DATA.personal.resumeUrl}
               target="_blank"
               rel="noreferrer"
               className="hover:text-[#5E6AD2] text-[#5E6AD2]/90 transition-colors"
             >
-              Google Drive Resume
+              Resume PDF
             </a>
           </div>
         </div>

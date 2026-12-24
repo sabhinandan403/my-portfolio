@@ -104,7 +104,7 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
               </p>
               <div className="flex items-center gap-2 pt-1">
                 <a
-                  href={PORTFOLIO_DATA.personal.googleDriveResumeUrl}
+                  href={PORTFOLIO_DATA.personal.resumeUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="flex-1 py-2.5 rounded-lg bg-[#5E6AD2] hover:bg-[#6875E3] text-white dark:text-[#EDEDEF] font-semibold text-xs font-mono transition-colors flex items-center justify-center gap-1.5 shadow-md shadow-[#5E6AD2]/25"
