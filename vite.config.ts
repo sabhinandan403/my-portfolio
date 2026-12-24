@@ -33,6 +33,12 @@ function lisaDevServer(): Plugin {
               GEMINI_MODEL: model,
               ALLOWED_ORIGINS: origin,
               LISA_LIMITER: { limit: async () => ({ success: true }) },
+              // No daily limit on your own machine.
+              DAILY_QUESTION_LIMIT: '1',
+              LISA_DAILY: {
+                idFromName: (name: string) => name,
+                get: () => ({ fetch: async () => Response.json({ allowed: true }) }),
+              },
             },
           );
 

@@ -2,6 +2,11 @@
 
 The short version for visitors is in `src/data/changelog.ts`.
 
+## Unreleased
+
+- Lisa: daily limit of 200 questions across all visitors
+- v0.3 archive: corrected project claims, the Vantiva end date and the availability and uptime labels
+
 ## v0.4 - December 2026
 
 ### Added
