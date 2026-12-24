@@ -181,9 +181,9 @@ export const PORTFOLIO_DATA = {
       title: "Automated Enterprise Peer Review Platform",
       category: "Full Stack",
       tagline: "Real-time review coordination with Hasura GraphQL & RabbitMQ",
-      description: "Full-stack application replacing spreadsheet-based review workflows for 30+ engineers. Features dynamic form builders powered by Hasura GraphQL, custom PostgreSQL cursors, and instant reviewer push notifications via RabbitMQ.",
+      description: "Full-stack application replacing Excel-based review tracking for a 30-engineer team. Features dynamic form builders powered by Hasura GraphQL, custom PostgreSQL cursors, and instant reviewer push notifications via RabbitMQ.",
       architecture: ["React SPA", "Hasura GraphQL Engine", "PostgreSQL Functions & Triggers", "RabbitMQ Notification Broker"],
-      metrics: ["Adopted by 30+ engineers", "100% automated status visibility", "Zero review drop-offs"],
+      metrics: ["Used by a 30-engineer team", "Replaced Excel tracking", "Status view for managers"],
       technologies: ["React", "Node.js", "Hasura GraphQL", "PostgreSQL", "RabbitMQ"],
       featured: false,
       date: "2023 - 2024"
