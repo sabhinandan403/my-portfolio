@@ -1,4 +1,7 @@
+import { takeDailyQuestion, type DailyLimitBinding } from './dailyLimit';
 import { buildSystemPrompt } from './prompt';
+
+export { DailyLimit } from './dailyLimit';
 
 export interface Env {
   /** Secret. Set it with `npx wrangler secret put GEMINI_API_KEY`. */
@@ -7,6 +10,9 @@ export interface Env {
   /** Comma-separated origins allowed to call Lisa. */
   ALLOWED_ORIGINS: string;
   LISA_LIMITER: { limit(options: { key: string }): Promise<{ success: boolean }> };
+  /** Most questions sent to Gemini in a day, across all visitors. */
+  DAILY_QUESTION_LIMIT: string;
+  LISA_DAILY: DailyLimitBinding;
 }
 
 interface ChatTurn {
@@ -114,6 +120,12 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
   }
 
   try {
+    // Checked last, so only questions that would reach Gemini are counted.
+    // If the counter fails, Gemini isn't called, so the limit can't be skipped.
+    if (!(await takeDailyQuestion(env.LISA_DAILY, env.DAILY_QUESTION_LIMIT))) {
+      console.warn('Lisa: daily limit reached');
+      return json({ error: 'daily_limit' }, 429, cors);
+    }
     return json({ reply: await askGemini(env, turns) }, 200, cors);
   } catch (error) {
     // The detail goes to the Cloudflare log, not to the visitor.
