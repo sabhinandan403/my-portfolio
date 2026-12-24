@@ -41,7 +41,7 @@ export const PORTFOLIO_DATA = {
     linkedin: "https://www.linkedin.com/in/abhinandan-kumar-611a64192/",
     github: "https://github.com/sabhinandan403",
     resumeUrl: "./Abhinandan_Kumar_Resume.pdf",
-    summary: `Data Engineer with 3 years of experience across SQL, ETL/ELT pipelines, cloud data platforms and data-driven applications. Hands-on with Snowflake and dbt for staged-to-mart transformations, incremental processing and analytical data modeling, and with PySpark/Databricks for IoT telemetry pipelines. Strong SQL foundation across Snowflake, SQL Server and PostgreSQL, with experience supporting production data workflows, performance investigation, reporting and application integration.`
+    summary: `Database Engineer at Pine Labs, working on payment transactions and settlements, with 3+ years of experience across SQL, ETL/ELT pipelines, cloud data platforms and data-driven applications. Hands-on with Snowflake and dbt for staged-to-mart transformations, incremental processing and analytical data modeling, and with PySpark/Databricks for IoT telemetry pipelines. Strong SQL foundation across Snowflake, SQL Server and PostgreSQL, with experience supporting production data workflows, performance investigation, reporting and application integration.`
   },
   
   metrics: [
@@ -53,10 +53,25 @@ export const PORTFOLIO_DATA = {
 
   experiences: [
     {
+      id: "pinelabs",
+      company: "Pine Labs",
+      role: "Database Engineer",
+      period: "Oct 2026 – Present",
+      location: "India",
+      projectGroup: "Payments & Settlements",
+      summary: "Working on the databases behind payment transactions and settlements.",
+      highlights: [
+        "Work on the databases behind payment processing, handling millions of transactions.",
+        "Handle settlements for processed transactions."
+      ],
+      technologies: ["SQL"],
+      badgeColor: "from-emerald-500 to-blue-600"
+    },
+    {
       id: "vantiva",
       company: "Vantiva India",
       role: "Software Engineer | Data Engineer",
-      period: "Jun 2024 – Present",
+      period: "Jun 2024 – Oct 2026",
       location: "India",
       projectGroup: "Smart Spaces & HomeSight Care",
       summary: "Architecting Snowflake/dbt analytical pipelines, Databricks IoT telemetry ingestion, and low-latency API caching layers.",

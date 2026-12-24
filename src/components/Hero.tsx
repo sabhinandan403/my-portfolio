@@ -17,7 +17,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
         <div className="flex flex-wrap items-center gap-3 mb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-600/10 dark:bg-ok/10 border border-emerald-600/20 dark:border-ok/25 text-xs font-mono text-emerald-800 dark:text-ok">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-ok animate-pulse" />
-            <span>Available for new opportunities</span>
+            <span>Database Engineer at Pine Labs</span>
           </div>
 
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-night-surface border border-line dark:border-white/[0.08] text-xs font-mono text-stone-600 dark:text-mist dark:shadow-none">

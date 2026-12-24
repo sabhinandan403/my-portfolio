@@ -10,6 +10,7 @@ export const RELEASES: Release[] = [
     version: 'v0.4',
     date: 'Dec 2026',
     changes: [
+      'Added my new role as a Database Engineer at Pine Labs',
       'New tactile buttons, tabs, filters and form fields, built with the open-source neu components',
       'Moved Lisa, the chat assistant, to a dedicated Cloudflare Worker',
       'Made the site easier to use with a keyboard',

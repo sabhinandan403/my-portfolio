@@ -84,7 +84,9 @@ export const LisaChatWidget: React.FC = () => {
       return "Hi there! I'm Lisa, Abhinandan's AI assistant. Ask me anything about his work with Snowflake & dbt, PySpark & Databricks pipelines, 40ms API caching, or his background!";
     }
 
-    if (trimmed.includes('snowflake') || trimmed.includes('dbt')) {
+    if (/pine\s*labs|payment|transaction|settlement|current|where does he work|\bnow\b/.test(trimmed)) {
+      return "Abhinandan has been a Database Engineer at Pine Labs since October 2026, working on the databases behind payment transactions, handling millions of transactions, and on settlements. Before that he was a Software and Data Engineer at Vantiva India.";
+    } else if (trimmed.includes('snowflake') || trimmed.includes('dbt')) {
       return "At Vantiva India, Abhinandan built end-to-end Snowflake ELT pipelines using stages, COPY INTO, Streams, and Tasks for scheduled incremental loads. He developed dbt SQL models across staging, intermediate, and mart layers using surrogate-key joins, and tuned workloads using query profiling and warehouse metrics.";
     } else if (trimmed.includes('pyspark') || trimmed.includes('databricks') || trimmed.includes('telemetry') || trimmed.includes('lakehouse') || trimmed.includes('iot')) {
       return "At Vantiva, Abhinandan engineered automated PySpark & Databricks pipelines processing 10,000+ daily IoT telemetry events to calculate Wi-Fi mesh uptime automatically. He also built AWS Lambda on-demand Excel reporting across 50+ facility sites maintaining a ~99% uptime SLA.";
@@ -95,11 +97,11 @@ export const LisaChatWidget: React.FC = () => {
     } else if (trimmed.includes('certification') || trimmed.includes('degree') || trimmed.includes('education') || trimmed.includes('university') || trimmed.includes('college')) {
       return "Abhinandan holds the Databricks Certified Data Engineer Professional & Fundamentals accreditations, completed the McKinsey Forward Learning Program, and graduated with a B.Tech in Computer Science Engineering (GPA: 8.02 / 10).";
     } else if (trimmed.includes('contact') || trimmed.includes('email') || trimmed.includes('hire') || trimmed.includes('reach') || trimmed.includes('linkedin') || trimmed.includes('github') || trimmed.includes('phone')) {
-      return `You can reach Abhinandan directly at ${PORTFOLIO_DATA.personal.email} or on LinkedIn at ${PORTFOLIO_DATA.personal.linkedin}. He is currently open to high-impact data engineering opportunities!`;
+      return `You can reach Abhinandan directly at ${PORTFOLIO_DATA.personal.email} or on LinkedIn at ${PORTFOLIO_DATA.personal.linkedin}.`;
     } else if (trimmed.includes('resume') || trimmed.includes('cv') || trimmed.includes('pdf')) {
       return "You can view or download Abhinandan's complete official resume PDF right now using the button below or from the top navigation bar.";
     } else if (trimmed.includes('experience') || trimmed.includes('work') || trimmed.includes('project') || trimmed.includes('career') || trimmed.includes('vantiva') || trimmed.includes('who is abhinandan') || trimmed.includes('background') || trimmed.includes('about')) {
-      return "Abhinandan Kumar is a Full Stack Data Engineer with 3 years of experience specializing in Snowflake, dbt, SQL Server, Databricks, PySpark, and low-latency API caching. What specific area of his work would you like to explore?";
+      return "Abhinandan Kumar is a Database Engineer at Pine Labs with 3+ years of experience specializing in Snowflake, dbt, SQL Server, Databricks, PySpark, and low-latency API caching. What specific area of his work would you like to explore?";
     }
 
     // Default polite response for out-of-scope questions, jargon, or gibberish
