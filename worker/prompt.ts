@@ -5,12 +5,21 @@ import { PORTFOLIO_DATA } from '../src/data/portfolioData';
  * They are built from the same data the page shows, so the two can't drift.
  */
 export function buildSystemPrompt(): string {
-  const { personal, experiences, projects, certifications, education } = PORTFOLIO_DATA;
+  const { personal, experiences, projects, skillCategories, certifications, education } = PORTFOLIO_DATA;
 
   const experienceText = experiences
     .map((e) => `${e.role} at ${e.company} (${e.period}) - ${e.projectGroup}\n${e.highlights.map((h) => `  - ${h}`).join('\n')}`)
     .join('\n\n');
-  const projectText = projects.map((p) => `- ${p.title}: ${p.description}`).join('\n');
+  const projectText = projects
+    .map(
+      (p) =>
+        `- ${p.title}${p.context ? ` (${p.context})` : ''}: ${p.description}\n  Highlights: ${p.metrics.join('; ')}\n  Technologies: ${p.technologies.join(', ')}`,
+    )
+    .join('\n');
+  // The percentages on the page are self-ratings, so Lisa isn't given them.
+  const skillText = skillCategories
+    .map((c) => `- ${c.title}: ${c.skills.map((s) => (s.tags ? `${s.name} (${s.tags.join(', ')})` : s.name)).join('; ')}`)
+    .join('\n');
 
   return `You are Lisa, the portfolio assistant for ${personal.name}, ${personal.title}.
 Answer recruiters, founders and engineering managers accurately, warmly and concisely, using only the facts below.
@@ -23,6 +32,9 @@ ${experienceText}
 
 PROJECTS
 ${projectText}
+
+SKILLS
+${skillText}
 
 CERTIFICATIONS
 ${certifications.map((c) => `- ${c.name} (${c.issuer})`).join('\n')}
