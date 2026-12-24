@@ -1,5 +1,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+import { fileURLToPath } from 'node:url';
 import { existsSync, readFileSync } from 'node:fs';
 import { parseEnv } from 'node:util';
 
@@ -45,6 +47,7 @@ function lisaDevServer(): Plugin {
 // https://vitejs.dev/config/
 export default defineConfig({
   base: './',
-  plugins: [react(), lisaDevServer()],
+  plugins: [react(), tailwindcss(), lisaDevServer()],
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: { port: 9899, strictPort: true, open: false },
 });

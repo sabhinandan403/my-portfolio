@@ -48,13 +48,13 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
         
         {/* Section Header */}
         <div className="space-y-2">
-          <div className="text-xs font-mono text-[#5E6AD2] uppercase tracking-wider">
+          <div className="text-xs font-mono text-accent uppercase tracking-wider">
             Initiate Conversation
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-[#EDEDEF] tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-snow tracking-tight">
             Get In Touch
           </h2>
-          <p className="text-stone-600 dark:text-[#8A8F98] text-sm max-w-xl">
+          <p className="text-stone-600 dark:text-mist text-sm max-w-xl">
             Whether you want to discuss data pipelines, low-latency architectures, or Gen AI agent systems — I'd love to connect.
           </p>
         </div>
@@ -67,22 +67,22 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
             
             {/* 1-Click Email Copy Card */}
             <div className="editorial-card rounded-xl p-6 space-y-3">
-              <div className="text-xs font-mono uppercase text-stone-500 dark:text-[#62666D]">Direct Email</div>
-              <div className="text-sm font-semibold text-stone-900 dark:text-[#EDEDEF] font-mono break-all">
+              <div className="text-xs font-mono uppercase text-stone-500 dark:text-dim">Direct Email</div>
+              <div className="text-sm font-semibold text-stone-900 dark:text-snow font-mono break-all">
                 {PORTFOLIO_DATA.personal.email}
               </div>
               <button
                 onClick={handleCopyEmail}
-                className="w-full py-2.5 rounded-lg bg-[#FAF7F2] dark:bg-[#08090A] hover:bg-stone-200/60 dark:hover:bg-[#16181D] border border-[#E8E2D5] dark:border-white/[0.08] text-xs font-mono text-stone-700 dark:text-[#EDEDEF] transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-xs dark:shadow-none"
+                className="w-full py-2.5 rounded-lg bg-canvas dark:bg-night hover:bg-stone-200/60 dark:hover:bg-night-raised border border-line dark:border-white/[0.08] text-xs font-mono text-stone-700 dark:text-snow transition-colors flex items-center justify-center gap-2 cursor-pointer dark:shadow-none"
               >
                 {copied ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-[#4EBA6F]" />
+                    <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-ok" />
                     <span>Email Copied to Clipboard</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3.5 h-3.5 text-stone-500 dark:text-[#8A8F98]" />
+                    <Copy className="w-3.5 h-3.5 text-stone-500 dark:text-mist" />
                     <span>Copy Email Address</span>
                   </>
                 )}
@@ -90,16 +90,16 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
             </div>
 
             {/* Resume Card (Clean & Professional) */}
-            <div className="editorial-card rounded-xl p-6 space-y-3 border-[#5E6AD2]/30">
+            <div className="editorial-card rounded-xl p-6 space-y-3 border-accent/30">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono uppercase text-[#5E6AD2] font-semibold flex items-center gap-1.5">
+                <span className="text-xs font-mono uppercase text-accent font-semibold flex items-center gap-1.5">
                   <FileText className="w-3.5 h-3.5" /> Resume (PDF)
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-600/10 dark:bg-[#4EBA6F]/10 text-emerald-800 dark:text-[#4EBA6F] border border-emerald-600/20 dark:border-[#4EBA6F]/20 font-semibold">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-600/10 dark:bg-ok/10 text-emerald-800 dark:text-ok border border-emerald-600/20 dark:border-ok/20 font-semibold">
                   Official PDF
                 </span>
               </div>
-              <p className="text-xs text-stone-600 dark:text-[#8A8F98] leading-relaxed">
+              <p className="text-xs text-stone-600 dark:text-mist leading-relaxed">
                 Access the verified PDF copy directly or open the interactive reader.
               </p>
               <div className="flex items-center gap-2 pt-1">
@@ -107,17 +107,17 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
                   href={PORTFOLIO_DATA.personal.resumeUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex-1 py-2.5 rounded-lg bg-[#5E6AD2] hover:bg-[#6875E3] text-white dark:text-[#EDEDEF] font-semibold text-xs font-mono transition-colors flex items-center justify-center gap-1.5 shadow-md shadow-[#5E6AD2]/25"
+                  className="flex-1 py-2.5 rounded-lg bg-accent hover:bg-accent-hover text-white dark:text-snow font-semibold text-xs font-mono transition-colors flex items-center justify-center gap-1.5 shadow-md shadow-accent/25"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>View PDF Resume</span>
                 </a>
                 <button
                   onClick={onOpenResume}
-                  className="p-2.5 rounded-lg bg-[#FAF7F2] dark:bg-[#08090A] border border-[#E8E2D5] dark:border-white/[0.08] hover:bg-stone-200/60 dark:hover:bg-[#16181D] text-stone-700 dark:text-[#EDEDEF] text-xs font-mono transition-colors cursor-pointer shadow-xs dark:shadow-none"
+                  className="p-2.5 rounded-lg bg-canvas dark:bg-night border border-line dark:border-white/[0.08] hover:bg-stone-200/60 dark:hover:bg-night-raised text-stone-700 dark:text-snow text-xs font-mono transition-colors cursor-pointer dark:shadow-none"
                   title="Quick View"
                 >
-                  <FileText className="w-4 h-4 text-[#5E6AD2]" />
+                  <FileText className="w-4 h-4 text-accent" />
                 </button>
               </div>
             </div>
@@ -128,7 +128,7 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
                 href={PORTFOLIO_DATA.personal.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="flex-1 py-2.5 rounded-lg editorial-card flex items-center justify-center gap-2 text-xs font-mono text-stone-700 dark:text-[#8A8F98] hover:text-stone-900 dark:hover:text-[#EDEDEF]"
+                className="flex-1 py-2.5 rounded-lg editorial-card flex items-center justify-center gap-2 text-xs font-mono text-stone-700 dark:text-mist hover:text-stone-900 dark:hover:text-snow"
               >
                 <LinkedinIcon className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 <span>LinkedIn</span>
@@ -137,7 +137,7 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
                 href={PORTFOLIO_DATA.personal.github}
                 target="_blank"
                 rel="noreferrer"
-                className="flex-1 py-2.5 rounded-lg editorial-card flex items-center justify-center gap-2 text-xs font-mono text-stone-700 dark:text-[#8A8F98] hover:text-stone-900 dark:hover:text-[#EDEDEF]"
+                className="flex-1 py-2.5 rounded-lg editorial-card flex items-center justify-center gap-2 text-xs font-mono text-stone-700 dark:text-mist hover:text-stone-900 dark:hover:text-snow"
               >
                 <GithubIcon className="w-4 h-4" />
                 <span>GitHub</span>
@@ -149,20 +149,20 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
           {/* Right Column: Message Form */}
           <div className="md:col-span-7 editorial-card rounded-xl p-6 sm:p-8">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-bold text-stone-900 dark:text-[#EDEDEF]">
+              <h3 className="text-lg font-bold text-stone-900 dark:text-snow">
                 Send a Direct Message
               </h3>
-              <span className="text-[11px] font-mono text-stone-500 dark:text-[#62666D] flex items-center gap-1">
-                <Mail className="w-3 h-3 text-[#5E6AD2]" />
+              <span className="text-[11px] font-mono text-stone-500 dark:text-dim flex items-center gap-1">
+                <Mail className="w-3 h-3 text-accent" />
                 Routes to sabhinandan403@gmail.com
               </span>
             </div>
 
             {formSubmitted ? (
-              <div className="p-6 rounded-xl bg-emerald-600/10 dark:bg-[#4EBA6F]/10 border border-emerald-600/30 dark:border-[#4EBA6F]/30 text-center space-y-2">
-                <Check className="w-8 h-8 text-emerald-700 dark:text-[#4EBA6F] mx-auto" />
-                <h4 className="text-sm font-semibold text-stone-900 dark:text-[#EDEDEF]">Email Client Opened!</h4>
-                <p className="text-xs text-stone-600 dark:text-[#8A8F98]">
+              <div className="p-6 rounded-xl bg-emerald-600/10 dark:bg-ok/10 border border-emerald-600/30 dark:border-ok/30 text-center space-y-2">
+                <Check className="w-8 h-8 text-emerald-700 dark:text-ok mx-auto" />
+                <h4 className="text-sm font-semibold text-stone-900 dark:text-snow">Email Client Opened!</h4>
+                <p className="text-xs text-stone-600 dark:text-mist">
                   Your message has been composed directly to <strong>sabhinandan403@gmail.com</strong>. I will get back to you promptly!
                 </p>
               </div>
@@ -170,45 +170,45 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-mono text-stone-500 dark:text-[#62666D]">Your Name</label>
+                    <label className="text-xs font-mono text-stone-500 dark:text-dim">Your Name</label>
                     <input
                       type="text"
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="e.g. Alex Smith"
-                      className="w-full bg-[#FAF7F2] dark:bg-[#08090A] border border-[#E8E2D5] dark:border-white/[0.08] text-xs text-stone-900 dark:text-[#EDEDEF] rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-[#5E6AD2] placeholder:text-stone-400 dark:placeholder:text-[#62666D] font-sans"
+                      className="w-full bg-canvas dark:bg-night border border-line dark:border-white/[0.08] text-xs text-stone-900 dark:text-snow rounded-lg px-3.5 py-2.5 focus:outline-hidden focus:border-accent placeholder:text-stone-400 dark:placeholder:text-dim font-sans"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-mono text-stone-500 dark:text-[#62666D]">Your Email</label>
+                    <label className="text-xs font-mono text-stone-500 dark:text-dim">Your Email</label>
                     <input
                       type="email"
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="alex@company.com"
-                      className="w-full bg-[#FAF7F2] dark:bg-[#08090A] border border-[#E8E2D5] dark:border-white/[0.08] text-xs text-stone-900 dark:text-[#EDEDEF] rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-[#5E6AD2] placeholder:text-stone-400 dark:placeholder:text-[#62666D] font-sans"
+                      className="w-full bg-canvas dark:bg-night border border-line dark:border-white/[0.08] text-xs text-stone-900 dark:text-snow rounded-lg px-3.5 py-2.5 focus:outline-hidden focus:border-accent placeholder:text-stone-400 dark:placeholder:text-dim font-sans"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-mono text-stone-500 dark:text-[#62666D]">Message / Inquiries</label>
+                  <label className="text-xs font-mono text-stone-500 dark:text-dim">Message / Inquiries</label>
                   <textarea
                     rows={4}
                     required
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Tell me about your project, data pipeline, or role requirements..."
-                    className="w-full bg-[#FAF7F2] dark:bg-[#08090A] border border-[#E8E2D5] dark:border-white/[0.08] text-xs text-stone-900 dark:text-[#EDEDEF] rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-[#5E6AD2] placeholder:text-stone-400 dark:placeholder:text-[#62666D] font-sans resize-none"
+                    className="w-full bg-canvas dark:bg-night border border-line dark:border-white/[0.08] text-xs text-stone-900 dark:text-snow rounded-lg px-3.5 py-2.5 focus:outline-hidden focus:border-accent placeholder:text-stone-400 dark:placeholder:text-dim font-sans resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-lg bg-[#5E6AD2] hover:bg-[#6875E3] text-white dark:text-[#EDEDEF] font-semibold text-xs font-mono transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#5E6AD2]/25 cursor-pointer"
+                  className="w-full py-3 rounded-lg bg-accent hover:bg-accent-hover text-white dark:text-snow font-semibold text-xs font-mono transition-all flex items-center justify-center gap-2 shadow-lg shadow-accent/25 cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Send Message</span>
