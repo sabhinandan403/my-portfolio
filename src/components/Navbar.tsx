@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { FileText, Sun, Moon, ArrowUpRight, Menu, X } from 'lucide-react';
+import { Button } from '@/components/ui/neu/button';
+import { Switch } from '@/components/ui/neu/switch';
 import { useTheme } from '../context/ThemeContext';
 
 interface NavbarProps {
@@ -119,36 +121,32 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
           <div className="flex items-center gap-2.5 shrink-0">
             
             {/* Theme Toggle Button */}
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-lg bg-white dark:bg-night-raised border border-line dark:border-white/[0.08] text-stone-600 dark:text-mist hover:text-stone-900 dark:hover:text-snow hover:border-stone-400 dark:hover:border-white/[0.18] transition-colors cursor-pointer dark:shadow-none"
-              title={theme === 'dark' ? 'Switch to Warm Light Mode' : 'Switch to Dark Mode'}
-              aria-label="Toggle theme"
+            <Switch
+              checked={theme === 'dark'}
+              onCheckedChange={toggleTheme}
+              aria-label="Dark theme"
+              title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              className="[--neu-knob:#f4f2ee]"
             >
               {theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-amber-400" />
+                <Moon className="size-3 text-stone-700" />
               ) : (
-                <Moon className="w-4 h-4 text-stone-700" />
+                <Sun className="size-3 text-amber-600" />
               )}
-            </button>
+            </Switch>
 
-            <a
-              href="#contact"
-              className="hidden sm:flex px-3.5 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-white dark:text-snow font-semibold text-xs font-mono transition-all items-center gap-1 shadow-md shadow-accent/25 border border-white/[0.1] active:scale-95 cursor-pointer"
-            >
-              <span>Connect</span>
-              <ArrowUpRight className="w-3 h-3" />
-            </a>
+            <Button asChild variant="accent" size="sm" className="hidden sm:inline-flex font-mono text-xs font-semibold">
+              <a href="#contact">
+                Connect
+                <ArrowUpRight className="size-3" />
+              </a>
+            </Button>
 
             {/* Mobile Menu Trigger */}
             <div className="flex lg:hidden items-center gap-1">
-              <button
-                onClick={onOpenResume}
-                className="p-1.5 rounded-lg bg-white dark:bg-white/[0.04] text-stone-600 dark:text-mist text-xs font-mono flex items-center gap-1 border border-line dark:border-transparent"
-                title="Resume"
-              >
-                <FileText className="w-3.5 h-3.5 text-accent" />
-              </button>
+              <Button onClick={onOpenResume} size="icon-sm" aria-label="Resume" title="Resume">
+                <FileText className="size-3.5 text-accent" />
+              </Button>
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="p-2 rounded-lg text-stone-600 dark:text-mist hover:text-stone-900 dark:hover:text-snow"
@@ -185,13 +183,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
               <FileText className="w-3.5 h-3.5" /> View Resume
             </button>
             <div className="pt-2">
-              <a
-                href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-2 rounded-lg bg-accent text-white dark:text-snow font-semibold text-xs font-mono flex items-center justify-center shadow-md shadow-accent/25"
-              >
-                Get in Touch
-              </a>
+              <Button asChild variant="accent" className="w-full font-mono text-xs font-semibold">
+                <a href="#contact" onClick={() => setMobileMenuOpen(false)}>
+                  Get in Touch
+                </a>
+              </Button>
             </div>
           </div>
         )}

@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Bot, Send, X, Minimize2, ExternalLink } from 'lucide-react';
+import { Button } from '@/components/ui/neu/button';
+import { Input } from '@/components/ui/neu/input';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 interface ChatMessage {
@@ -278,37 +280,41 @@ export const LisaChatWidget: React.FC = () => {
             }}
             className="p-2.5 bg-canvas dark:bg-night border-t border-line dark:border-white/[0.08] flex items-center gap-1.5"
           >
-            <input
+            <Input
               type="text"
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               maxLength={500}
-              placeholder="Ask anything about Abhinandan's engineering work..."
-              className="flex-1 bg-white dark:bg-night-surface border border-line dark:border-white/[0.08] text-xs text-stone-900 dark:text-snow rounded-lg px-3 py-2 focus:outline-hidden focus:border-accent placeholder:text-stone-400 dark:placeholder:text-dim font-sans "
+              placeholder="Ask about Abhinandan's work..."
+              aria-label="Your question for Lisa"
+              className="h-9 flex-1"
             />
-            <button
+            <Button
               type="submit"
+              variant="accent"
+              size="icon"
               disabled={!inputText.trim() || isThinking}
-              className="p-2 bg-accent hover:bg-accent-hover disabled:opacity-40 text-white dark:text-snow font-semibold rounded-lg transition-colors cursor-pointer"
               title="Send message"
+              aria-label="Send message"
             >
-              <Send className="w-3.5 h-3.5" />
-            </button>
+              <Send className="size-3.5" />
+            </Button>
           </form>
 
         </div>
       ) : (
         /* Floating Trigger Launcher Button (Clean & Minimized) */
-        <button
+        <Button
           onClick={() => setIsOpen(true)}
-          className="group px-4 py-2.5 rounded-full bg-white dark:bg-night-surface border border-line dark:border-white/[0.12] hover:border-accent/50 text-stone-900 dark:text-snow font-semibold font-mono text-xs shadow-xl shadow-stone-900/10 dark:shadow-black/80 flex items-center gap-2.5 transition-all hover:scale-105 active:scale-95 cursor-pointer ring-2 ring-accent/20 hover:ring-accent/40"
+          size="lg"
+          className="font-mono text-xs font-semibold [--neu-radius:999px]"
         >
           <div className="relative">
             <Bot className="w-4 h-4 text-accent" />
             <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-ok animate-pulse"></span>
           </div>
           <span>Chat with Lisa</span>
-        </button>
+        </Button>
       )}
 
     </div>

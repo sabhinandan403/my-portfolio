@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/neu/toggle-group';
 import { ShieldCheck } from 'lucide-react';
 
 const FILTER_CATEGORIES: Record<'data' | 'ai' | 'fullstack', string[]> = {
@@ -34,26 +35,23 @@ export const Projects: React.FC = () => {
           </div>
 
           {/* Filter Pills */}
-          <div className="flex flex-wrap gap-1.5 p-1 rounded-xl bg-stone-200/60 dark:bg-night-surface border border-line dark:border-white/[0.08] w-fit">
+          <ToggleGroup
+            type="single"
+            value={filter}
+            onValueChange={(value) => value && setFilter(value as typeof filter)}
+            aria-label="Filter projects"
+          >
             {[
               { id: 'all', label: 'All' },
               { id: 'data', label: 'Data Eng' },
               { id: 'ai', label: 'Gen AI' },
               { id: 'fullstack', label: 'Full Stack' },
             ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setFilter(tab.id as any)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer ${
- filter === tab.id
-                    ? 'bg-white dark:bg-accent text-stone-900 dark:text-snow font-semibold '
-                    : 'text-stone-600 dark:text-mist hover:text-stone-900 dark:hover:text-snow'
-                }`}
-              >
+              <ToggleGroupItem key={tab.id} value={tab.id} className="font-mono text-xs">
                 {tab.label}
-              </button>
+              </ToggleGroupItem>
             ))}
-          </div>
+          </ToggleGroup>
         </div>
 
         {/* Project Cards Grid */}

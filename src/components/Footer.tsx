@@ -1,12 +1,17 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
-import { FileText, ArrowUp } from 'lucide-react';
+import { Button } from '@/components/ui/neu/button';
+import { PREVIOUS_VERSION, RELEASES } from '../data/changelog';
+import { FileText, ArrowUp, ChevronDown } from 'lucide-react';
 
 interface FooterProps {
   onOpenResume: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
+  const [showChanges, setShowChanges] = useState(false);
+  const current = RELEASES[0];
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -41,20 +46,54 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
           </div>
 
           {/* Scroll to top */}
-          <button
-            onClick={scrollToTop}
-            className="p-2 rounded-lg bg-white dark:bg-night-surface border border-line dark:border-white/[0.08] hover:border-stone-400 dark:hover:border-white/[0.18] text-stone-600 dark:text-mist hover:text-stone-900 dark:hover:text-snow transition-colors text-xs flex items-center gap-1 font-mono cursor-pointer dark:shadow-none"
-            title="Scroll to Top"
-          >
-            <ArrowUp className="w-3.5 h-3.5" />
-            <span>Top</span>
-          </button>
+          <Button onClick={scrollToTop} size="sm" className="font-mono text-xs" title="Scroll to top">
+            <ArrowUp className="size-3.5" />
+            Top
+          </Button>
+        </div>
+
+        {/* Version */}
+        <div className="pt-6 border-t border-line/60 dark:border-white/[0.04] space-y-4">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-3 text-xs font-mono text-stone-600 dark:text-mist">
+            <span>
+              <strong className="font-semibold text-stone-900 dark:text-snow">{current.version}</strong> &middot; Updated {current.date}
+            </span>
+            <Button
+              onClick={() => setShowChanges((open) => !open)}
+              aria-expanded={showChanges}
+              aria-controls="whats-new"
+              size="sm"
+              className="font-mono text-xs"
+            >
+              What&apos;s new
+              <ChevronDown className={`size-3.5 transition-transform ${showChanges ? 'rotate-180' : ''}`} />
+            </Button>
+            <a href={PREVIOUS_VERSION.href} className="underline underline-offset-4 hover:text-stone-900 dark:hover:text-snow transition-colors">
+              View previous version ({PREVIOUS_VERSION.label})
+            </a>
+          </div>
+
+          <ol id="whats-new" hidden={!showChanges} className="space-y-4 max-w-2xl">
+            {RELEASES.map((release) => (
+              <li key={release.version} className="grid grid-cols-1 sm:grid-cols-[7rem_1fr] gap-1 sm:gap-4 text-xs">
+                <div className="font-mono text-stone-900 dark:text-snow">
+                  {release.version}
+                  <div className="text-stone-500 dark:text-mist">{release.date}</div>
+                </div>
+                <ul className="list-disc pl-4 space-y-1 text-stone-600 dark:text-mist leading-relaxed">
+                  {release.changes.map((change) => (
+                    <li key={change}>{change}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
         </div>
 
         {/* Bottom line */}
         <div className="pt-6 border-t border-line/60 dark:border-white/[0.04] flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono text-stone-500 dark:text-dim">
           <div>
-            &copy; {new Date().getFullYear()} {PORTFOLIO_DATA.personal.name}. All systems operational (99.4% SLA).
+            &copy; {new Date().getFullYear()} {PORTFOLIO_DATA.personal.name}.
           </div>
           <div className="flex items-center gap-4">
             <a

@@ -48,7 +48,7 @@ export const Certifications: React.FC = () => {
           {/* Certification 2: McKinsey Forward */}
           <div className="editorial-card rounded-xl p-6 flex flex-col justify-between space-y-4">
             <div className="space-y-3">
-              <div className="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-500/25 flex items-center justify-center text-blue-700 dark:text-blue-400">
+              <div className="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-200 dark:border-blue-500/25 flex items-center justify-center text-blue-700 dark:text-blue-400">
                 <Award className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-stone-900 dark:text-snow">
@@ -70,7 +70,7 @@ export const Certifications: React.FC = () => {
           {/* Education: B.Tech CSE */}
           <div className="editorial-card rounded-xl p-6 flex flex-col justify-between space-y-4">
             <div className="space-y-3">
-              <div className="w-9 h-9 rounded-lg bg-purple-500/10 border border-purple-500/25 flex items-center justify-center text-purple-700 dark:text-purple-400">
+              <div className="w-9 h-9 rounded-lg bg-purple-500/10 border border-purple-200 dark:border-purple-500/25 flex items-center justify-center text-purple-700 dark:text-purple-400">
                 <GraduationCap className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-stone-900 dark:text-snow">

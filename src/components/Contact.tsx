@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { ExternalLink, Send, Check, Copy, FileText, Mail } from 'lucide-react';
+import { Button } from '@/components/ui/neu/button';
+import { Input } from '@/components/ui/neu/input';
+import { Textarea } from '@/components/ui/neu/textarea';
 import { LinkedinIcon, GithubIcon } from './Icons';
 
 interface ContactProps {
@@ -71,10 +74,7 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
               <div className="text-sm font-semibold text-stone-900 dark:text-snow font-mono break-all">
                 {PORTFOLIO_DATA.personal.email}
               </div>
-              <button
-                onClick={handleCopyEmail}
-                className="w-full py-2.5 rounded-lg bg-canvas dark:bg-night hover:bg-stone-200/60 dark:hover:bg-night-raised border border-line dark:border-white/[0.08] text-xs font-mono text-stone-700 dark:text-snow transition-colors flex items-center justify-center gap-2 cursor-pointer dark:shadow-none"
-              >
+              <Button onClick={handleCopyEmail} className="w-full font-mono text-xs">
                 {copied ? (
                   <>
                     <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-ok" />
@@ -86,7 +86,7 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
                     <span>Copy Email Address</span>
                   </>
                 )}
-              </button>
+              </Button>
             </div>
 
             {/* Resume Card (Clean & Professional) */}
@@ -103,22 +103,15 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
                 Access the verified PDF copy directly or open the interactive reader.
               </p>
               <div className="flex items-center gap-2 pt-1">
-                <a
-                  href={PORTFOLIO_DATA.personal.resumeUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex-1 py-2.5 rounded-lg bg-accent hover:bg-accent-hover text-white dark:text-snow font-semibold text-xs font-mono transition-colors flex items-center justify-center gap-1.5 shadow-md shadow-accent/25"
-                >
-                  <ExternalLink className="w-3.5 h-3.5" />
-                  <span>View PDF Resume</span>
-                </a>
-                <button
-                  onClick={onOpenResume}
-                  className="p-2.5 rounded-lg bg-canvas dark:bg-night border border-line dark:border-white/[0.08] hover:bg-stone-200/60 dark:hover:bg-night-raised text-stone-700 dark:text-snow text-xs font-mono transition-colors cursor-pointer dark:shadow-none"
-                  title="Quick View"
-                >
-                  <FileText className="w-4 h-4 text-accent" />
-                </button>
+                <Button asChild variant="accent" size="lg" className="flex-1 font-mono text-xs font-semibold">
+                  <a href={PORTFOLIO_DATA.personal.resumeUrl} target="_blank" rel="noreferrer">
+                    <ExternalLink className="size-3.5" />
+                    View PDF Resume
+                  </a>
+                </Button>
+                <Button onClick={onOpenResume} size="icon-lg" title="Quick View" aria-label="Quick view of resume">
+                  <FileText className="size-4 text-accent" />
+                </Button>
               </div>
             </div>
 
@@ -170,49 +163,48 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-mono text-stone-500 dark:text-dim">Your Name</label>
-                    <input
+                    <label htmlFor="contact-name" className="text-xs font-mono text-stone-600 dark:text-mist">Your Name</label>
+                    <Input
+                      id="contact-name"
                       type="text"
+                      autoComplete="name"
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="e.g. Alex Smith"
-                      className="w-full bg-canvas dark:bg-night border border-line dark:border-white/[0.08] text-xs text-stone-900 dark:text-snow rounded-lg px-3.5 py-2.5 focus:outline-hidden focus:border-accent placeholder:text-stone-400 dark:placeholder:text-dim font-sans"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-mono text-stone-500 dark:text-dim">Your Email</label>
-                    <input
+                    <label htmlFor="contact-email" className="text-xs font-mono text-stone-600 dark:text-mist">Your Email</label>
+                    <Input
+                      id="contact-email"
                       type="email"
+                      autoComplete="email"
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="alex@company.com"
-                      className="w-full bg-canvas dark:bg-night border border-line dark:border-white/[0.08] text-xs text-stone-900 dark:text-snow rounded-lg px-3.5 py-2.5 focus:outline-hidden focus:border-accent placeholder:text-stone-400 dark:placeholder:text-dim font-sans"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-mono text-stone-500 dark:text-dim">Message / Inquiries</label>
-                  <textarea
-                    rows={4}
-                    required
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Tell me about your project, data pipeline, or role requirements..."
-                    className="w-full bg-canvas dark:bg-night border border-line dark:border-white/[0.08] text-xs text-stone-900 dark:text-snow rounded-lg px-3.5 py-2.5 focus:outline-hidden focus:border-accent placeholder:text-stone-400 dark:placeholder:text-dim font-sans resize-none"
-                  />
+                  <label htmlFor="contact-message" className="text-xs font-mono text-stone-600 dark:text-mist">Message / Inquiries</label>
+                  <Textarea
+                      id="contact-message"
+                      rows={4}
+                      required
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      placeholder="Tell me about your project, data pipeline, or role requirements..."
+                    />
                 </div>
 
-                <button
-                  type="submit"
-                  className="w-full py-3 rounded-lg bg-accent hover:bg-accent-hover text-white dark:text-snow font-semibold text-xs font-mono transition-all flex items-center justify-center gap-2 shadow-lg shadow-accent/25 cursor-pointer"
-                >
-                  <Send className="w-3.5 h-3.5" />
-                  <span>Send Message</span>
-                </button>
+                <Button type="submit" variant="accent" size="lg" className="w-full font-mono text-xs font-semibold">
+                  <Send className="size-3.5" />
+                  Send Message
+                </Button>
               </form>
             )}
           </div>

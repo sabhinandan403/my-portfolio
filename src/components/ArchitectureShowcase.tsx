@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/neu/tabs';
 import { Database, Server, Cpu, ArrowRight, Zap, Activity, BarChart3, Layers, CheckCircle2, AlertTriangle, Wrench, Rocket } from 'lucide-react';
 
 interface StageNode {
@@ -186,31 +187,29 @@ export const ArchitectureShowcase: React.FC = () => {
         </div>
 
         {/* Tab Selection */}
-        <div className="flex flex-wrap gap-2 pt-1">
+        <Tabs
+          value={activeDeliverableId}
+          onValueChange={(value) => {
+            setActiveDeliverableId(value as Deliverable['id']);
+            setActiveStageIdx(0);
+          }}
+          className="space-y-6 pt-1"
+        >
+        <TabsList aria-label="Deliverables">
           {deliverables.map((item) => {
             const TabIcon = item.tabIcon;
-            const isActive = item.id === activeDeliverableId;
             return (
-              <button
-                key={item.id}
-                onClick={() => {
-                  setActiveDeliverableId(item.id);
-                  setActiveStageIdx(0);
-                }}
-                className={`px-3.5 py-2 rounded-lg text-xs font-mono transition-all flex items-center gap-2 cursor-pointer ${
- isActive
-                    ? 'bg-accent text-white dark:text-snow font-semibold shadow-md shadow-accent/20 border border-white/[0.1]'
-                    : 'bg-white dark:bg-night-surface border border-line dark:border-white/[0.08] hover:border-stone-400 dark:hover:border-white/[0.18] text-stone-600 dark:text-mist hover:text-stone-900 dark:hover:text-snow  dark:shadow-none'
-                }`}
-              >
-                <TabIcon className="w-3.5 h-3.5" />
-                <span>{item.tabLabel}</span>
-              </button>
+              <TabsTrigger key={item.id} value={item.id} className="font-mono text-xs">
+                <TabIcon className="size-3.5" />
+                {item.tabLabel}
+              </TabsTrigger>
             );
           })}
-        </div>
+        </TabsList>
 
-        {/* Main Deliverable Card (Clean, Single Card, Zero Bloat) */}
+        {/* Main Deliverable Card */}
+        {deliverables.map((item) => (
+        <TabsContent key={item.id} value={item.id}>
         <div className="editorial-card rounded-xl p-5 sm:p-7 space-y-6 transition-all duration-200">
           
           {/* Card Top Information */}
@@ -377,6 +376,9 @@ export const ArchitectureShowcase: React.FC = () => {
           </div>
 
         </div>
+        </TabsContent>
+        ))}
+        </Tabs>
 
       </div>
     </section>

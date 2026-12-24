@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/neu/tabs';
 import { Database, Layers, Cpu, Server, BarChart3, Compass } from 'lucide-react';
 
 export const SkillsMatrix: React.FC = () => {
@@ -36,28 +37,22 @@ export const SkillsMatrix: React.FC = () => {
         </div>
 
         {/* Category Tabs */}
-        <div className="flex flex-wrap gap-2">
+        <Tabs value={activeTabTitle} onValueChange={setActiveTabTitle} className="space-y-6">
+        <TabsList aria-label="Skill categories">
           {PORTFOLIO_DATA.skillCategories.map((cat) => {
             const Icon = getTabIcon(cat.icon);
-            const isActive = cat.title === activeTabTitle;
             return (
-              <button
-                key={cat.title}
-                onClick={() => setActiveTabTitle(cat.title)}
-                className={`px-4 py-2.5 rounded-lg text-xs font-mono transition-all flex items-center gap-2 cursor-pointer ${
- isActive
-                    ? 'bg-accent text-white dark:text-snow font-semibold shadow-xs'
-                    : 'bg-white dark:bg-night-surface border border-line dark:border-white/[0.08] hover:border-stone-400 dark:hover:border-white/[0.18] text-stone-600 dark:text-mist hover:text-stone-900 dark:hover:text-snow  dark:shadow-none'
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5" />
-                <span>{cat.title}</span>
-              </button>
+              <TabsTrigger key={cat.title} value={cat.title} className="font-mono text-xs">
+                <Icon className="size-3.5" />
+                {cat.title}
+              </TabsTrigger>
             );
           })}
-        </div>
+        </TabsList>
 
         {/* Selected Skill Category Card */}
+        {PORTFOLIO_DATA.skillCategories.map((cat) => (
+        <TabsContent key={cat.title} value={cat.title}>
         <div className="editorial-card rounded-xl p-6 sm:p-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-line dark:border-white/[0.08]">
             <h3 className="text-lg font-bold text-stone-900 dark:text-snow flex items-center gap-2">
@@ -109,6 +104,9 @@ export const SkillsMatrix: React.FC = () => {
             ))}
           </div>
         </div>
+        </TabsContent>
+        ))}
+        </Tabs>
 
       </div>
     </section>

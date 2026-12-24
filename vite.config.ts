@@ -49,5 +49,5 @@ export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss(), lisaDevServer()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
-  server: { port: 9899, strictPort: true, open: false },
+  server: { port: 9899, open: false },
 });
