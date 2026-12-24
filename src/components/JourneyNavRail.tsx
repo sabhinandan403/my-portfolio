@@ -12,8 +12,8 @@ export const JourneyNavRail: React.FC = () => {
 
   const sections: Section[] = [
     { id: 'hero', label: 'profile' },
-    { id: 'architectures', label: 'deliverables' },
     { id: 'experience', label: 'experience' },
+    { id: 'architectures', label: 'deliverables' },
     { id: 'projects', label: 'projects' },
     { id: 'skills', label: 'capabilities' },
     { id: 'credentials', label: 'credentials' },
@@ -80,7 +80,7 @@ export const JourneyNavRail: React.FC = () => {
           <div className="relative w-7 flex flex-col items-center justify-between shrink-0">
             
             {/* Top START Text */}
-            <span className="text-[9px] font-mono font-bold tracking-widest text-stone-400 dark:text-dim uppercase -mt-2">
+            <span className="text-xs font-mono font-bold tracking-widest text-stone-500 dark:text-dim uppercase -mt-2">
               START
             </span>
 
@@ -123,7 +123,7 @@ export const JourneyNavRail: React.FC = () => {
             </div>
 
             {/* Bottom NOW Text */}
-            <span className="text-[9px] font-mono font-bold tracking-widest text-stone-400 dark:text-dim uppercase -mb-2">
+            <span className="text-xs font-mono font-bold tracking-widest text-stone-500 dark:text-dim uppercase -mb-2">
               NOW
             </span>
           </div>

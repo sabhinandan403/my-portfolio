@@ -35,12 +35,13 @@ export const LisaChatWidget: React.FC = () => {
     {
       id: 'msg-1',
       sender: 'agent',
-      text: `Hi! I'm Lisa, Abhinandan's AI assistant. Ask me anything about his work with Snowflake & dbt, PySpark & Databricks IoT pipelines, 40ms in-memory caching, or SQL Server architecture!`,
+      text: `Hi! I'm Lisa, Abhinandan's AI assistant. Ask me about his payments work at Pine Labs, his Snowflake, dbt and Databricks pipelines, or his skills.`,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     }
   ]);
 
   const samplePrompts = [
+    "What does he do at Pine Labs?",
     "Tell me about his Snowflake & dbt experience",
     "How did he cut API latency from 7s to 40–50ms?",
     "What did he build with PySpark & Databricks?",
@@ -81,7 +82,7 @@ export const LisaChatWidget: React.FC = () => {
 
     // Friendly greeting check
     if (/^(hi|hello|hey|greetings|good\s*(morning|afternoon|evening))\b/i.test(trimmed)) {
-      return "Hi there! I'm Lisa, Abhinandan's AI assistant. Ask me anything about his work with Snowflake & dbt, PySpark & Databricks pipelines, 40ms API caching, or his background!";
+      return "Hi there! I'm Lisa, Abhinandan's AI assistant. Ask me about his payments work at Pine Labs, his Snowflake, dbt and Databricks pipelines, or his skills.";
     }
 
     if (/pine\s*labs|payment|transaction|settlement|current|where does he work|\bnow\b/.test(trimmed)) {
@@ -162,7 +163,7 @@ export const LisaChatWidget: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end">
       
       {/* Expanded Chat Window */}
       {isOpen ? (
@@ -172,24 +173,24 @@ export const LisaChatWidget: React.FC = () => {
           <div className="px-4 py-3 bg-canvas dark:bg-night border-b border-line dark:border-white/[0.08] flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-full bg-accent/10 dark:bg-accent/20 border border-accent/30 dark:border-accent/40 flex items-center justify-center">
-                <Bot className="w-4 h-4 text-accent" />
+                <Bot className="w-4 h-4 text-accent-ink" />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
                   <span className="font-semibold text-stone-900 dark:text-snow text-xs">Lisa</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-ok animate-pulse" />
-                  <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-600/10 dark:bg-ok/10 text-emerald-800 dark:text-ok border border-emerald-600/20 dark:border-ok/20 font-semibold">
+                  <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-emerald-600/10 dark:bg-ok/10 text-emerald-800 dark:text-ok border border-emerald-600/20 dark:border-ok/20 font-semibold">
                     AI Assistant
                   </span>
                 </div>
-                <div className="text-[10px] text-stone-500 dark:text-mist font-mono">Ask anything about Abhinandan</div>
+                <div className="text-xs text-stone-500 dark:text-mist font-mono">Ask anything about Abhinandan</div>
               </div>
             </div>
 
             <div className="flex items-center gap-1">
               <button
                 onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-lg text-stone-400 dark:text-mist hover:text-stone-900 dark:hover:text-snow hover:bg-stone-200/60 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-stone-500 dark:text-mist hover:text-stone-900 dark:hover:text-snow hover:bg-stone-200/60 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
                 title="Minimize chat"
                 aria-label="Minimize"
               >
@@ -197,7 +198,7 @@ export const LisaChatWidget: React.FC = () => {
               </button>
               <button
                 onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-lg text-stone-400 dark:text-mist hover:text-stone-900 dark:hover:text-snow hover:bg-stone-200/60 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-stone-500 dark:text-mist hover:text-stone-900 dark:hover:text-snow hover:bg-stone-200/60 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
                 title="Close chat"
                 aria-label="Close"
               >
@@ -212,7 +213,7 @@ export const LisaChatWidget: React.FC = () => {
               <button
                 key={idx}
                 onClick={() => handleAsk(prompt)}
-                className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white dark:bg-white/[0.04] border border-line dark:border-white/[0.08] text-stone-600 dark:text-mist hover:text-stone-900 dark:hover:text-snow hover:border-accent/40 transition-colors shrink-0 cursor-pointer "
+                className="text-xs font-mono px-2.5 py-1 rounded-full bg-white dark:bg-white/[0.04] border border-line dark:border-white/[0.08] text-stone-600 dark:text-mist hover:text-stone-900 dark:hover:text-snow hover:border-accent/40 transition-colors shrink-0 cursor-pointer "
               >
                 {prompt}
               </button>
@@ -228,7 +229,7 @@ export const LisaChatWidget: React.FC = () => {
               >
                 {msg.sender === 'agent' && (
                   <div className="w-5 h-5 rounded-full bg-accent/10 border border-accent/30 flex items-center justify-center shrink-0 mt-0.5">
-                    <Bot className="w-3 h-3 text-accent" />
+                    <Bot className="w-3 h-3 text-accent-ink" />
                   </div>
                 )}
 
@@ -236,7 +237,7 @@ export const LisaChatWidget: React.FC = () => {
                   <div
                     className={`p-2.5 rounded-xl text-xs leading-relaxed ${
  msg.sender === 'user'
-                        ? 'bg-accent text-white dark:text-snow font-medium '
+                        ? 'bg-accent text-white font-medium'
                         : 'bg-white dark:bg-night-raised border border-line dark:border-white/[0.08] text-stone-800 dark:text-snow  dark:shadow-none'
                     }`}
                   >
@@ -248,7 +249,7 @@ export const LisaChatWidget: React.FC = () => {
                           href={msg.actionLink.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-accent hover:underline"
+                          className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-accent-ink hover:underline"
                         >
                           <ExternalLink className="w-3 h-3" />
                           <span>{msg.actionLink.label}</span>
@@ -257,7 +258,7 @@ export const LisaChatWidget: React.FC = () => {
                     )}
                   </div>
 
-                  <div className={`text-[9px] text-stone-400 dark:text-dim font-mono ${msg.sender === 'user' ? 'text-right' : 'text-left'}`}>
+                  <div className={`text-xs text-stone-500 dark:text-dim font-mono ${msg.sender === 'user' ? 'text-right' : 'text-left'}`}>
                     {msg.timestamp}
                   </div>
                 </div>
@@ -265,7 +266,7 @@ export const LisaChatWidget: React.FC = () => {
             ))}
 
             {isThinking && (
-              <div className="flex items-center gap-1.5 text-[11px] font-mono text-accent p-2 bg-accent/[0.06] rounded-lg w-fit">
+              <div className="flex items-center gap-1.5 text-xs font-mono text-accent-ink p-2 bg-accent/[0.06] rounded-lg w-fit">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
                 Lisa is thinking...
               </div>
@@ -309,13 +310,15 @@ export const LisaChatWidget: React.FC = () => {
         <Button
           onClick={() => setIsOpen(true)}
           size="lg"
-          className="font-mono text-xs font-semibold [--neu-radius:999px]"
+          aria-label="Chat with Lisa"
+          title="Chat with Lisa"
+          className="font-mono text-xs font-semibold [--neu-radius:999px] max-sm:size-12 max-sm:p-0"
         >
           <div className="relative">
-            <Bot className="w-4 h-4 text-accent" />
+            <Bot className="size-5 sm:size-4 text-accent-ink" />
             <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-ok animate-pulse"></span>
           </div>
-          <span>Chat with Lisa</span>
+          <span className="max-sm:hidden">Chat with Lisa</span>
         </Button>
       )}
 

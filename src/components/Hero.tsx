@@ -10,7 +10,7 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
   return (
-    <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 ambient-glow">
+    <section className="relative pt-24 pb-10 md:pt-36 md:pb-24 ambient-glow">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Status Pill & Accreditation Tag */}
@@ -21,21 +21,23 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
           </div>
 
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-night-surface border border-line dark:border-white/[0.08] text-xs font-mono text-stone-600 dark:text-mist dark:shadow-none">
-            <ShieldCheck className="w-3.5 h-3.5 text-accent" />
+            <ShieldCheck className="w-3.5 h-3.5 text-accent-ink" />
             <span>Databricks Certified Professional</span>
           </div>
         </div>
 
         {/* Editorial Headline */}
         <div className="space-y-6 max-w-4xl">
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-stone-900 dark:text-snow leading-[1.08] sm:leading-none">
-            Full Stack Data Engineer <br />
-            <span className="text-stone-500 dark:text-mist font-normal">&amp; AI Agent Enthusiast.</span>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-stone-900 dark:text-snow leading-[1.08] sm:leading-none">
+            Database &amp; Data Engineer.{' '}
+            <span className="block mt-3 text-2xl sm:text-4xl lg:text-5xl leading-tight text-stone-500 dark:text-mist font-normal">
+              I keep payment data fast, correct and explainable.
+            </span>
           </h1>
 
           {/* Simple, Non-Tech Friendly & Impactful Copy */}
           <p className="text-base sm:text-lg text-stone-600 dark:text-mist max-w-2xl leading-relaxed sm:leading-7 font-normal">
-            I design high-speed data pipelines, ultra-responsive web applications, and smart <span className="text-accent font-medium">AI Agents</span> that transform raw device telemetry into clear, reliable business decisions.
+            I'm Abhinandan. I work on the SQL Server databases behind payments and settlements at Pine Labs. Before that, I built Snowflake, dbt and Databricks pipelines at Vantiva, and a freelance <span className="text-accent-ink font-medium">AI agent</span> that turns questions into SQL.
           </p>
 
           {/* Rapid Links Bar */}
@@ -47,8 +49,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             </Button>
 
             <Button asChild size="lg" className="font-mono text-xs">
-              <a href="#architectures">
-                Explore Work Deliverables
+              <a href="#experience">
+                See my work
                 <ArrowRight className="size-3" />
               </a>
             </Button>
@@ -93,7 +95,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
         </div>
 
         {/* Minimalist Metrics Strip */}
-        <div className="mt-16 pt-8 border-t border-line dark:border-white/[0.08] grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="mt-10 sm:mt-16 pt-8 border-t border-line dark:border-white/[0.08] grid grid-cols-2 md:grid-cols-4 gap-6">
           {PORTFOLIO_DATA.metrics.map((metric, idx) => (
             <div key={idx} className="space-y-1">
               <div className="text-2xl sm:text-3xl font-bold font-mono text-stone-900 dark:text-snow tracking-tight">
@@ -102,7 +104,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               <div className="text-xs font-medium text-stone-700 dark:text-mist">
                 {metric.label}
               </div>
-              <div className="text-[11px] font-mono text-stone-500 dark:text-dim">
+              <div className="text-xs font-mono text-stone-500 dark:text-dim">
                 {metric.subtext}
               </div>
             </div>

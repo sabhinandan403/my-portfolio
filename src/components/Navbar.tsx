@@ -28,7 +28,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
       }
 
       // Detect active section
-      const sections = ['hero', 'architectures', 'experience', 'projects', 'skills', 'credentials', 'contact'];
+      const sections = ['hero', 'experience', 'architectures', 'projects', 'skills', 'credentials', 'contact'];
       const scrollPos = window.scrollY + 140;
 
       for (let i = sections.length - 1; i >= 0; i--) {
@@ -46,8 +46,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
   }, []);
 
   const navLinks = [
-    { label: 'Deliverables', href: '#architectures', id: 'architectures' },
     { label: 'Experience', href: '#experience', id: 'experience' },
+    { label: 'Deliverables', href: '#architectures', id: 'architectures' },
     { label: 'Projects', href: '#projects', id: 'projects' },
     { label: 'Skills', href: '#skills', id: 'skills' },
     { label: 'Credentials', href: '#credentials', id: 'credentials' },
@@ -71,7 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
           
           {/* Brand Identity */}
           <div className="flex items-center gap-3 shrink-0">
-            <a href="#" className="flex items-center gap-2.5 text-stone-900 dark:text-snow hover:text-accent transition-colors group">
+            <a href="#" className="flex items-center gap-2.5 text-stone-900 dark:text-snow hover:text-accent-ink transition-colors group">
               <div className="w-7 h-7 rounded-lg bg-white dark:bg-night-raised border border-line dark:border-white/[0.12] flex items-center justify-center font-mono font-bold text-xs text-stone-900 dark:text-snow group-hover:border-accent/60 transition-colors dark:shadow-none">
                 AK
               </div>
@@ -80,8 +80,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
               </span>
             </a>
 
-            <span className="hidden xl:inline-flex text-[11px] font-mono text-stone-500 dark:text-dim pl-2.5 border-l border-line dark:border-white/[0.08] select-none">
-              Data &amp; AI Engineer
+            <span className="hidden xl:inline-flex text-xs font-mono text-stone-500 dark:text-dim pl-2.5 border-l border-line dark:border-white/[0.08] select-none">
+              Database &amp; Data Engineer
             </span>
           </div>
 
@@ -95,7 +95,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
                   href={link.href}
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all duration-150 relative ${
  isActive
-                      ? 'text-accent dark:text-snow bg-accent/10 dark:bg-white/[0.06] font-semibold'
+                      ? 'text-accent-ink dark:text-snow bg-accent/10 dark:bg-white/[0.06] font-semibold'
                       : 'text-stone-600 dark:text-mist hover:text-stone-900 dark:hover:text-snow hover:bg-stone-200/50 dark:hover:bg-white/[0.03]'
                   }`}
                 >
@@ -110,9 +110,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
             {/* Resume Link */}
             <button
               onClick={onOpenResume}
-              className="px-3 py-1.5 rounded-lg text-xs font-mono text-stone-600 dark:text-mist hover:text-accent hover:bg-stone-200/50 dark:hover:bg-white/[0.03] transition-all flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-1.5 rounded-lg text-xs font-mono text-stone-600 dark:text-mist hover:text-accent-ink hover:bg-stone-200/50 dark:hover:bg-white/[0.03] transition-all flex items-center gap-1.5 cursor-pointer"
             >
-              <FileText className="w-3.5 h-3.5 text-accent" />
+              <FileText className="w-3.5 h-3.5 text-accent-ink" />
               <span>Resume</span>
             </button>
           </nav>
@@ -145,7 +145,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
             {/* Mobile Menu Trigger */}
             <div className="flex lg:hidden items-center gap-1">
               <Button onClick={onOpenResume} size="icon-sm" aria-label="Resume" title="Resume">
-                <FileText className="size-3.5 text-accent" />
+                <FileText className="size-3.5 text-accent-ink" />
               </Button>
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -168,7 +168,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
                 key={link.label}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 rounded-lg text-xs font-mono text-stone-600 dark:text-mist hover:text-accent dark:hover:text-snow hover:bg-stone-200/50 dark:hover:bg-white/[0.04]"
+                className="block px-3 py-2 rounded-lg text-xs font-mono text-stone-600 dark:text-mist hover:text-accent-ink dark:hover:text-snow hover:bg-stone-200/50 dark:hover:bg-white/[0.04]"
               >
                 {link.label}
               </a>
@@ -178,7 +178,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
                 setMobileMenuOpen(false);
                 onOpenResume();
               }}
-              className="w-full text-left px-3 py-2 rounded-lg text-xs font-mono text-accent hover:bg-stone-200/50 dark:hover:bg-white/[0.04] flex items-center gap-2 cursor-pointer"
+              className="w-full text-left px-3 py-2 rounded-lg text-xs font-mono text-accent-ink hover:bg-stone-200/50 dark:hover:bg-white/[0.04] flex items-center gap-2 cursor-pointer"
             >
               <FileText className="w-3.5 h-3.5" /> View Resume
             </button>
