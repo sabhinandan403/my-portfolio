@@ -10,7 +10,7 @@ export function buildSystemPrompt(): string {
   const experienceText = experiences
     .map((e) => `${e.role} at ${e.company} (${e.period}) - ${e.projectGroup}\n${e.highlights.map((h) => `  - ${h}`).join('\n')}`)
     .join('\n\n');
-  const projectText = projects.map((p) => `- ${p.title}: ${p.description}`).join('\n');
+  const projectText = projects.map((p) => `- ${p.title}${p.context ? ` (${p.context})` : ''}: ${p.description}`).join('\n');
 
   return `You are Lisa, the portfolio assistant for ${personal.name}, ${personal.title}.
 Answer recruiters, founders and engineering managers accurately, warmly and concisely, using only the facts below.
