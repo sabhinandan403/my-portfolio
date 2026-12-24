@@ -85,7 +85,7 @@ export const LisaChatWidget: React.FC = () => {
     }
 
     if (/pine\s*labs|payment|transaction|settlement|current|where does he work|\bnow\b/.test(trimmed)) {
-      return "Abhinandan has been a Database Engineer at Pine Labs since October 2026, working on the databases behind payment transactions, handling millions of transactions, and on settlements. Before that he was a Software and Data Engineer at Vantiva India.";
+      return "Abhinandan has been a Database Engineer at Pine Labs since October 2026, working on the SQL Server databases behind payment processing, which handle millions of transactions a day. His work covers stored procedures, query tuning, settlement and reconciliation jobs, and production support. Before that he was a Software and Data Engineer at Vantiva India.";
     } else if (trimmed.includes('snowflake') || trimmed.includes('dbt')) {
       return "At Vantiva India, Abhinandan built end-to-end Snowflake ELT pipelines using stages, COPY INTO, Streams, and Tasks for scheduled incremental loads. He developed dbt SQL models across staging, intermediate, and mart layers using surrogate-key joins, and tuned workloads using query profiling and warehouse metrics.";
     } else if (trimmed.includes('pyspark') || trimmed.includes('databricks') || trimmed.includes('telemetry') || trimmed.includes('lakehouse') || trimmed.includes('iot')) {

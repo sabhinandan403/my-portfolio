@@ -63,10 +63,13 @@ export const PORTFOLIO_DATA = {
       projectGroup: "Payments & Settlements",
       summary: "Working on the databases behind payment transactions and settlements.",
       highlights: [
-        "Work on the databases behind payment processing, handling millions of transactions.",
-        "Handle settlements for processed transactions."
+        "Work on the SQL Server databases behind payment processing, which handle millions of transactions a day: stored procedures, settlement and reconciliation jobs, and production support.",
+        "Updated a settlement stored procedure, now in production, to record the file path on cross-border payment transactions.",
+        "Found why devices were missing or duplicated in a monthly report by tracing samples through audit history and sorting the missing devices by cause; most came from source-data changes, not the query.",
+        "Tuned a frequently run payment query by comparing test and production execution plans; the version run in production took under half a second without a new index.",
+        "Prepared batched archive, count-check and restore scripts for old reconciliation records, and drafted a data dictionary for the product area's database."
       ],
-      technologies: ["SQL"],
+      technologies: ["MS SQL Server", "T-SQL", "Stored Procedures", "Execution Plans"],
       badgeColor: "from-emerald-500 to-blue-600"
     },
     {

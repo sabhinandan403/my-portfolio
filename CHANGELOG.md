@@ -4,6 +4,7 @@ The short version for visitors is in `src/data/changelog.ts`.
 
 ## Unreleased
 
+- Pine Labs: specific work added to the site and resume; Vantiva resume points shortened to keep it on one page
 - Lisa: daily limit of 200 questions across all visitors
 - Lisa: knows the skills list, project highlights and technologies, and that the AI agent was a freelance project
 - v0.3 archive: corrected project claims, the Vantiva end date and the availability and uptime labels
