@@ -13,11 +13,13 @@ interface ChatMessage {
   };
 }
 
-export const LisaChatWidget: React.FC = () => {
-  const DEFAULT_CLOUDFLARE_PROXY = 'https://my-portfolio.sabhinandan403.workers.dev/api/chat';
+// The dev server runs the same Worker code locally (see vite.config.ts).
+const LISA_ENDPOINT = import.meta.env.DEV
+  ? '/api/chat'
+  : (import.meta.env.VITE_LISA_URL || 'https://my-portfolio.sabhinandan403.workers.dev/api/chat');
 
-  // Open by default on page load so visitors can directly ask or minimize to explore
-  const [isOpen, setIsOpen] = useState<boolean>(true);
+export const LisaChatWidget: React.FC = () => {
+  const [isOpen, setIsOpen] = useState<boolean>(false);
   const [inputText, setInputText] = useState('');
   const [isThinking, setIsThinking] = useState(false);
 
@@ -49,103 +51,27 @@ export const LisaChatWidget: React.FC = () => {
     }
   }, [messages, isThinking, isOpen]);
 
-  const generateSystemPrompt = () => {
-    return `You are Lisa, the personal AI portfolio assistant for Abhinandan Kumar, a Full Stack Data Engineer with 3 years of experience.
-Your goal is to answer recruiters, founders, and engineering managers accurately, warmly, and concisely based strictly on his verified resume.
+  const askLisa = async (history: ChatMessage[]): Promise<string> => {
+    // Drop the greeting, keep the last few turns, and start on a question.
+    const recent = history.filter(m => m.id !== 'msg-1').slice(-7);
+    const start = recent.findIndex(m => m.sender === 'user');
 
-GROUND TRUTH RESUME DATA:
-- Name: ${PORTFOLIO_DATA.personal.name}
-- Title: ${PORTFOLIO_DATA.personal.title}
-- Phone: ${PORTFOLIO_DATA.personal.phone}
-- Email: ${PORTFOLIO_DATA.personal.email}
-- LinkedIn: ${PORTFOLIO_DATA.personal.linkedin}
-- GitHub: ${PORTFOLIO_DATA.personal.github}
-- Resume PDF: ${PORTFOLIO_DATA.personal.googleDriveResumeUrl}
-
-PROFESSIONAL SUMMARY:
-${PORTFOLIO_DATA.personal.summary}
-
-EXPERIENCE:
-1. Vantiva India (Software Engineer | Data Engineer, Jun 2024 - Present):
-   - Smart Spaces: Built Snowflake ELT ingestion using stages, COPY INTO, Streams, and Tasks; developed dbt SQL models across staging, intermediate, and mart layers with incremental processing and surrogate-key joins; designed analytical data models with source granularity and business keys; debugged failed Snowflake loads and tuned tasks using query profiling and warehouse metrics; developed SQL Server stored procedures, triggers, views, and complex T-SQL for multi-table joins and archival; built PySpark/Databricks ETL pipelines processing 10,000+ daily IoT telemetry data points calculating automated Wi-Fi mesh uptime; built AWS Lambda on-demand Excel reports across 50+ facility sites; debugged LoRa/Zigbee devices maintaining ~99% uptime SLA; developed real-time Power BI dashboards.
-   - HomeSight Care: Migrated core APIs from direct database reads to Kafka-backed in-memory caching layer with indexed lookups and database fallback, cutting latency from ~7 seconds to 40–50 ms; integrated RBAC/ABAC permission models covering all user-module endpoints; resolved 30+ bugs and delivered 10+ frontend features.
-
-2. Wow Labz (Backend Engineer Intern, Apr 2024 - Jun 2024):
-   - Cab Booking App: Built FastAPI reporting service used daily by admins and 10-12 fleet drivers.
-   - Video Pipeline: Built 7-phase distributed video processing pipeline on AWS S3 and Kafka for chunking and multi-language dubbing.
-
-3. Yamaha Motor Solutions India (Graduate Engineer Trainee | Full Stack Developer, Jul 2023 - Apr 2024):
-   - Peer Review App: Full-stack review app for 30 engineers with automated tracking, Hasura GraphQL on PostgreSQL, and RabbitMQ notifications.
-
-CERTIFICATIONS:
-- Databricks Data Engineering Professional & Databricks Fundamentals Accreditation
-- McKinsey Forward Learning Program - Problem Solving, Leadership & Communication
-
-EDUCATION:
-- B.Tech in Computer Science Engineering (2019 - 2023), Kurukshetra University, GPA: 8.02 / 10
-
-CORE RULES:
-- Keep answers concise (2 to 4 sentences) unless a detailed explanation is explicitly requested.
-- If asked about his resume, offer to open the PDF resume directly.
-- Speak in a professional, polite, and enthusiastic first-person voice as Lisa ("Abhinandan has...", "In his work at Vantiva...").
-- Never make up skills or experiences outside this ground truth.
-
-STRICT SCOPE & GUARDRAILS:
-- You are ONLY permitted to answer questions about Abhinandan Kumar, his resume, technical skills, projects, work experience, certifications, and education.
-- If the user asks about ANYTHING ELSE (unrelated general trivia, unrelated programming questions, recipes, math problems, politics, opinions, or off-topic subjects):
-  Politely decline: "I'm specifically here to answer questions about Abhinandan Kumar's career, technical skills, and data engineering projects. I can't help with unrelated topics, but feel free to ask about his work with Snowflake, dbt, Databricks, PySpark, or API optimization!"
-- If the user enters gibberish, nonsense, or incomprehensible jargon (e.g. "asdf", random strings, or unrelated buzzwords):
-  Politely reply: "I didn't quite catch that. I'm Lisa, Abhinandan's portfolio assistant—feel free to ask me anything about his data engineering experience, projects, or skills!"
-- NEVER attempt to force an unrelated query to connect with his resume, and NEVER answer out-of-scope questions.`;
-  };
-
-  const callGeminiLLM = async (userPrompt: string, history: ChatMessage[]): Promise<string> => {
-    const proxyEndpoint = (import.meta.env.VITE_LISA_PROXY_URL as string) || DEFAULT_CLOUDFLARE_PROXY;
-
-    // Format conversation history for Gemini API
-    const formattedContents = history
-      .filter(m => m.id !== 'msg-1')
-      .slice(-6)
-      .map(m => ({
-        role: m.sender === 'user' ? 'user' : 'model',
-        parts: [{ text: m.text }]
-      }));
-
-    formattedContents.push({
-      role: 'user',
-      parts: [{ text: userPrompt }]
-    });
-
-    const payload = {
-      systemInstruction: {
-        parts: [{ text: generateSystemPrompt() }]
-      },
-      contents: formattedContents,
-      generationConfig: {
-        temperature: 0.3,
-        maxOutputTokens: 500,
-      }
-    };
-
-    const response = await fetch(proxyEndpoint, {
+    const response = await fetch(LISA_ENDPOINT, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(payload)
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        messages: recent.slice(start).map(m => ({
+          role: m.sender === 'user' ? 'user' : 'model',
+          text: m.text
+        }))
+      })
     });
 
-    if (!response.ok) {
-      const errData = await response.json().catch(() => ({}));
-      throw new Error(errData?.error || `HTTP ${response.status}`);
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data?.reply) {
+      throw new Error(data?.error || `HTTP ${response.status}`);
     }
-
-    const data = await response.json();
-    const candidateText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!candidateText) {
-      throw new Error("No response generated");
-    }
-    return candidateText;
+    return data.reply;
   };
 
   const generateGroundedFallback = (query: string): string => {
@@ -167,7 +93,7 @@ STRICT SCOPE & GUARDRAILS:
     } else if (trimmed.includes('certification') || trimmed.includes('degree') || trimmed.includes('education') || trimmed.includes('university') || trimmed.includes('college')) {
       return "Abhinandan holds the Databricks Certified Data Engineer Professional & Fundamentals accreditations, completed the McKinsey Forward Learning Program, and graduated with a B.Tech in Computer Science Engineering (GPA: 8.02 / 10).";
     } else if (trimmed.includes('contact') || trimmed.includes('email') || trimmed.includes('hire') || trimmed.includes('reach') || trimmed.includes('linkedin') || trimmed.includes('github') || trimmed.includes('phone')) {
-      return `You can reach Abhinandan directly at ${PORTFOLIO_DATA.personal.email} or on LinkedIn at linkedin.com/in/abhinandankumar. He is currently open to high-impact data engineering opportunities!`;
+      return `You can reach Abhinandan directly at ${PORTFOLIO_DATA.personal.email} or on LinkedIn at ${PORTFOLIO_DATA.personal.linkedin}. He is currently open to high-impact data engineering opportunities!`;
     } else if (trimmed.includes('resume') || trimmed.includes('cv') || trimmed.includes('pdf')) {
       return "You can view or download Abhinandan's complete official resume PDF right now using the button below or from the top navigation bar.";
     } else if (trimmed.includes('experience') || trimmed.includes('work') || trimmed.includes('project') || trimmed.includes('career') || trimmed.includes('vantiva') || trimmed.includes('who is abhinandan') || trimmed.includes('background') || trimmed.includes('about')) {
@@ -194,8 +120,7 @@ STRICT SCOPE & GUARDRAILS:
     setIsThinking(true);
 
     try {
-      // Call Cloudflare backend proxy
-      const genAIResponse = await callGeminiLLM(query, newHistory);
+      const genAIResponse = await askLisa(newHistory);
 
       const agentMsg: ChatMessage = {
         id: 'agt-' + Date.now(),
@@ -209,8 +134,8 @@ STRICT SCOPE & GUARDRAILS:
       };
 
       setMessages(prev => [...prev, agentMsg]);
-    } catch {
-      // Clean fallback using verified resume knowledge
+    } catch (error) {
+      console.error('Lisa is using a saved answer:', error);
       setTimeout(() => {
         const fallbackText = generateGroundedFallback(query);
 
@@ -357,6 +282,7 @@ STRICT SCOPE & GUARDRAILS:
               type="text"
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
+              maxLength={500}
               placeholder="Ask anything about Abhinandan's engineering work..."
               className="flex-1 bg-white dark:bg-[#101114] border border-[#E8E2D5] dark:border-white/[0.08] text-xs text-stone-900 dark:text-[#EDEDEF] rounded-lg px-3 py-2 focus:outline-none focus:border-[#5E6AD2] placeholder:text-stone-400 dark:placeholder:text-[#62666D] font-sans shadow-2xs"
             />

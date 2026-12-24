@@ -1,6 +1,6 @@
 import React from 'react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
-import { X, ExternalLink, FileText, CheckCircle, Mail, Phone, Printer, Download } from 'lucide-react';
+import { X, ExternalLink, FileText, CheckCircle, Mail, Printer, Download } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 
 interface ResumeModalProps {
@@ -83,10 +83,6 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-stone-500 dark:text-[#8A8F98] font-mono pt-1">
-              <span className="flex items-center gap-1">
-                <Phone className="w-3 h-3 text-[#5E6AD2]" />
-                {PORTFOLIO_DATA.personal.phone}
-              </span>
               <span className="flex items-center gap-1">
                 <Mail className="w-3 h-3 text-[#5E6AD2]" />
                 {PORTFOLIO_DATA.personal.email}
