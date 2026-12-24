@@ -70,7 +70,7 @@ export const Projects: React.FC = () => {
 
                   <span className="text-[10px] font-mono text-stone-500 dark:text-dim flex items-center gap-1">
                     <ShieldCheck className="w-3 h-3 text-accent" />
-                    Enterprise System
+                    {project.context ?? 'Enterprise System'}
                   </span>
                 </div>
 

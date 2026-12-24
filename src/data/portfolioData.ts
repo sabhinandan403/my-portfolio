@@ -6,6 +6,8 @@ export interface Project {
   description: string;
   architecture: string[];
   metrics: string[];
+  /** Label at the top right of the card. Defaults to "Enterprise System". */
+  context?: string;
   technologies: string[];
   featured: boolean;
   githubUrl?: string;
@@ -154,9 +156,10 @@ export const PORTFOLIO_DATA = {
       title: "Autonomous Data Analyst AI Agent",
       category: "Gen AI & ML",
       tagline: "Self-correcting Text-to-SQL and analytical report generation with sandboxed execution",
-      description: "An agentic system leveraging LLM tool-calling and code execution to translate natural language into optimized SQL queries, validate execution plans across Snowflake and PostgreSQL, auto-generate charts, and draft statistical executive summaries.",
+      description: "An agentic system leveraging LLM tool-calling and code execution to translate natural language into SQL queries for Snowflake and PostgreSQL, auto-generate charts, and draft statistical executive summaries.",
       architecture: ["LangGraph / ReAct Loop", "Snowflake & PostgreSQL Tool", "Sandboxed Python REPL", "Structured JSON Guardrails"],
-      metrics: ["94% SQL Accuracy", "Auto self-correction on syntax errors", "Zero SQL injection"],
+      metrics: ["Tested on 30 questions", "Self-corrects syntax errors", "SELECT-only queries"],
+      context: "Freelance Project",
       technologies: ["Python", "Gemini API", "LangGraph", "FastAPI", "Snowflake", "PostgreSQL"],
       featured: true,
       date: "2024"
