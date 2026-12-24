@@ -1,57 +1,57 @@
 import React, { useState } from 'react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/neu/toggle-group';
 import { ShieldCheck } from 'lucide-react';
+
+const FILTER_CATEGORIES: Record<'data' | 'ai' | 'fullstack', string[]> = {
+  data: ['Data Engineering', 'Cloud & Systems'],
+  ai: ['Gen AI & ML'],
+  fullstack: ['Full Stack'],
+};
 
 export const Projects: React.FC = () => {
   const [filter, setFilter] = useState<'all' | 'data' | 'ai' | 'fullstack'>('all');
 
-  const filteredProjects = PORTFOLIO_DATA.projects.filter((p) => {
-    if (filter === 'all') return true;
-    if (filter === 'data') return p.technologies.some(t => ['Snowflake', 'dbt', 'PySpark', 'Databricks', 'Delta Lake', 'Kafka'].includes(t));
-    if (filter === 'ai') return p.technologies.some(t => ['Gemini API', 'LangGraph', 'Python'].includes(t));
-    if (filter === 'fullstack') return p.technologies.some(t => ['React', 'Node.js', 'FastAPI', 'GraphQL'].includes(t));
-    return true;
-  });
+  const filteredProjects = PORTFOLIO_DATA.projects.filter(
+    (p) => filter === 'all' || FILTER_CATEGORIES[filter].includes(p.category)
+  );
 
   return (
-    <section id="projects" className="py-20 relative border-y border-[#E8E2D5] dark:border-white/[0.08]">
+    <section id="projects" className="py-20 relative border-y border-line dark:border-white/[0.08]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-2">
-            <div className="text-xs font-mono text-[#5E6AD2] uppercase tracking-wider">
+            <div className="text-xs font-mono text-accent uppercase tracking-wider">
               Featured Systems
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-[#EDEDEF] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-snow tracking-tight">
               Engineering Projects
             </h2>
-            <p className="text-stone-600 dark:text-[#8A8F98] text-sm max-w-xl">
+            <p className="text-stone-600 dark:text-mist text-sm max-w-xl">
               Production architectures, distributed streaming pipelines, and analytical data platforms.
             </p>
           </div>
 
           {/* Filter Pills */}
-          <div className="flex flex-wrap gap-1.5 p-1 rounded-xl bg-stone-200/60 dark:bg-[#101114] border border-[#E8E2D5] dark:border-white/[0.08] w-fit">
+          <ToggleGroup
+            type="single"
+            value={filter}
+            onValueChange={(value) => value && setFilter(value as typeof filter)}
+            aria-label="Filter projects"
+          >
             {[
               { id: 'all', label: 'All' },
               { id: 'data', label: 'Data Eng' },
               { id: 'ai', label: 'Gen AI' },
               { id: 'fullstack', label: 'Full Stack' },
             ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setFilter(tab.id as any)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer ${
-                  filter === tab.id
-                    ? 'bg-white dark:bg-[#5E6AD2] text-stone-900 dark:text-[#EDEDEF] font-semibold shadow-xs'
-                    : 'text-stone-600 dark:text-[#8A8F98] hover:text-stone-900 dark:hover:text-[#EDEDEF]'
-                }`}
-              >
+              <ToggleGroupItem key={tab.id} value={tab.id} className="font-mono text-xs">
                 {tab.label}
-              </button>
+              </ToggleGroupItem>
             ))}
-          </div>
+          </ToggleGroup>
         </div>
 
         {/* Project Cards Grid */}
@@ -64,34 +64,34 @@ export const Projects: React.FC = () => {
               {/* Top Details */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#5E6AD2]/10 text-[#5E6AD2] border border-[#5E6AD2]/25 font-semibold">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-accent/10 text-accent border border-accent/25 font-semibold">
                     {project.date}
                   </span>
 
-                  <span className="text-[10px] font-mono text-stone-500 dark:text-[#62666D] flex items-center gap-1">
-                    <ShieldCheck className="w-3 h-3 text-[#5E6AD2]" />
-                    Enterprise System
+                  <span className="text-[10px] font-mono text-stone-500 dark:text-dim flex items-center gap-1">
+                    <ShieldCheck className="w-3 h-3 text-accent" />
+                    {project.context ?? 'Enterprise System'}
                   </span>
                 </div>
 
-                <h3 className="text-base sm:text-lg font-bold text-stone-900 dark:text-[#EDEDEF] group-hover:text-[#5E6AD2] transition-colors">
+                <h3 className="text-base sm:text-lg font-bold text-stone-900 dark:text-snow group-hover:text-accent transition-colors">
                   {project.title}
                 </h3>
 
-                <p className="text-xs text-stone-600 dark:text-[#8A8F98] leading-relaxed">
+                <p className="text-xs text-stone-600 dark:text-mist leading-relaxed">
                   {project.description}
                 </p>
 
                 {/* Key Metrics */}
                 <div className="pt-2 space-y-1.5">
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-stone-500 dark:text-[#62666D]">
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-stone-500 dark:text-dim">
                     Validated Metrics:
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {project.metrics.map((m, idx) => (
                       <span
                         key={idx}
-                        className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#FAF7F2] dark:bg-[#08090A] border border-[#E8E2D5] dark:border-white/[0.06] text-stone-700 dark:text-[#EDEDEF]"
+                        className="text-[11px] font-mono px-2 py-0.5 rounded bg-canvas dark:bg-night border border-line dark:border-white/[0.06] text-stone-700 dark:text-snow"
                       >
                         {m}
                       </span>
@@ -101,19 +101,19 @@ export const Projects: React.FC = () => {
               </div>
 
               {/* Technologies Strip */}
-              <div className="pt-4 border-t border-[#E8E2D5] dark:border-white/[0.06] flex flex-wrap items-center justify-between gap-2">
+              <div className="pt-4 border-t border-line dark:border-white/[0.06] flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap gap-1.5">
                   {project.technologies.slice(0, 5).map((tech) => (
                     <span
                       key={tech}
-                      className="text-[10px] font-mono px-2.5 py-0.5 rounded bg-stone-100 dark:bg-white/[0.04] text-stone-600 dark:text-[#8A8F98]"
+                      className="text-[10px] font-mono px-2.5 py-0.5 rounded bg-stone-100 dark:bg-white/[0.04] text-stone-600 dark:text-mist"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
 
-                <span className="text-[10px] font-mono text-stone-400 dark:text-[#62666D]">
+                <span className="text-[10px] font-mono text-stone-400 dark:text-dim">
                   Proprietary IP
                 </span>
               </div>

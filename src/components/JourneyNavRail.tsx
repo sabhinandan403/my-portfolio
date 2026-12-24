@@ -71,7 +71,7 @@ export const JourneyNavRail: React.FC = () => {
       aria-label="Journey Navigation Rail"
       className="hidden xl:flex fixed left-6 top-1/2 -translate-y-1/2 z-40 select-none"
     >
-      <div className="bg-[#FAF7F2]/95 dark:bg-[#101114]/90 backdrop-blur-md p-5 rounded-xl border border-[#E8E2D5] dark:border-white/[0.08] shadow-lg dark:shadow-2xl shadow-stone-900/5 dark:shadow-black/80 flex flex-col transition-colors duration-200">
+      <div className="bg-canvas/95 dark:bg-night-surface/90 backdrop-blur-md p-5 rounded-xl border border-line dark:border-white/[0.08] shadow-lg dark:shadow-2xl shadow-stone-900/5 dark:shadow-black/80 flex flex-col transition-colors duration-200">
         
         {/* Track and Labels Container */}
         <div className="relative flex items-stretch" style={{ height: '320px' }}>
@@ -80,16 +80,16 @@ export const JourneyNavRail: React.FC = () => {
           <div className="relative w-7 flex flex-col items-center justify-between shrink-0">
             
             {/* Top START Text */}
-            <span className="text-[9px] font-mono font-bold tracking-widest text-stone-400 dark:text-[#62666D] uppercase -mt-2">
+            <span className="text-[9px] font-mono font-bold tracking-widest text-stone-400 dark:text-dim uppercase -mt-2">
               START
             </span>
 
             {/* Background Base Rail Line */}
-            <div className="absolute top-4 bottom-4 left-1/2 -translate-x-1/2 w-[2px] bg-[#E8E2D5] dark:bg-white/[0.08] rounded-full" />
+            <div className="absolute top-4 bottom-4 left-1/2 -translate-x-1/2 w-[2px] bg-line dark:bg-white/[0.08] rounded-full" />
 
             {/* Active Progress Glowing Fill Line */}
             <div
-              className="absolute top-4 left-1/2 -translate-x-1/2 w-[2px] bg-gradient-to-b from-[#5E6AD2] to-[#6875E3] rounded-full transition-all duration-150 shadow-sm shadow-[#5E6AD2]"
+              className="absolute top-4 left-1/2 -translate-x-1/2 w-[2px] bg-linear-to-b from-accent to-accent-hover rounded-full transition-all duration-150 shadow-xs shadow-accent"
               style={{
                 height: `calc(${scrollProgress * 100}% * 0.88)`
               }}
@@ -97,7 +97,7 @@ export const JourneyNavRail: React.FC = () => {
 
             {/* Walking Traveler Avatar */}
             <div
-              className="absolute left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-[#5E6AD2] border-2 border-[#FAF7F2] dark:border-[#101114] flex items-center justify-center text-white dark:text-[#EDEDEF] shadow-md shadow-[#5E6AD2]/50 transition-all duration-150 pointer-events-none z-30"
+              className="absolute left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-accent border-2 border-canvas dark:border-night-surface flex items-center justify-center text-white dark:text-snow shadow-md shadow-accent/50 transition-all duration-150 pointer-events-none z-30"
               style={{
                 top: `calc(16px + ${scrollProgress} * (100% - 44px))`,
               }}
@@ -113,9 +113,9 @@ export const JourneyNavRail: React.FC = () => {
                   <div
                     key={section.id}
                     className={`w-2.5 h-2.5 rounded-full border transition-all duration-200 z-20 ${
-                      isActive
-                        ? 'bg-[#5E6AD2] border-[#5E6AD2] scale-125 shadow-sm shadow-[#5E6AD2]'
-                        : 'bg-white dark:bg-[#101114] border-[#E8E2D5] dark:border-white/[0.2]'
+ isActive
+                        ? 'bg-accent border-accent scale-125 shadow-xs shadow-accent'
+                        : 'bg-white dark:bg-night-surface border-line dark:border-white/[0.2]'
                     }`}
                   />
                 );
@@ -123,7 +123,7 @@ export const JourneyNavRail: React.FC = () => {
             </div>
 
             {/* Bottom NOW Text */}
-            <span className="text-[9px] font-mono font-bold tracking-widest text-stone-400 dark:text-[#62666D] uppercase -mb-2">
+            <span className="text-[9px] font-mono font-bold tracking-widest text-stone-400 dark:text-dim uppercase -mb-2">
               NOW
             </span>
           </div>
@@ -136,14 +136,14 @@ export const JourneyNavRail: React.FC = () => {
                 <button
                   key={section.id}
                   onClick={() => scrollToSection(section.id)}
-                  className="group flex items-center text-left py-0.5 focus:outline-none transition-all cursor-pointer"
+                  className="group flex items-center text-left py-0.5 focus:outline-hidden transition-all cursor-pointer"
                   title={`Go to ${section.label}`}
                 >
                   <span
                     className={`text-xs font-mono tracking-tight transition-all ${
-                      isActive
-                        ? 'text-stone-900 dark:text-[#EDEDEF] font-bold scale-105 origin-left'
-                        : 'text-stone-500 dark:text-[#8A8F98] hover:text-stone-900 dark:hover:text-[#EDEDEF]'
+ isActive
+                        ? 'text-stone-900 dark:text-snow font-bold scale-105 origin-left'
+                        : 'text-stone-500 dark:text-mist hover:text-stone-900 dark:hover:text-snow'
                     }`}
                   >
                     {section.label}

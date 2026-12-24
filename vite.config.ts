@@ -1,67 +1,58 @@
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+import { fileURLToPath } from 'node:url';
+import { existsSync, readFileSync } from 'node:fs';
+import { parseEnv } from 'node:util';
+
+/** Runs the Cloudflare Worker's own handler on /api/chat during `npm run dev`. */
+function lisaDevServer(): Plugin {
+  return {
+    name: 'lisa-dev-server',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/api/chat', async (req, res) => {
+        try {
+          const chunks: Buffer[] = [];
+          for await (const chunk of req) chunks.push(chunk as Buffer);
+
+          const origin = req.headers.origin ?? '';
+          const vars = existsSync('.dev.vars') ? parseEnv(readFileSync('.dev.vars', 'utf8')) : {};
+          const wrangler = readFileSync('wrangler.jsonc', 'utf8');
+          const model = /"GEMINI_MODEL":\s*"([^"]+)"/.exec(wrangler)?.[1] ?? '';
+
+          const { handleRequest } = await server.ssrLoadModule('/worker/index.ts');
+          const response: Response = await handleRequest(
+            new Request('http://localhost/api/chat', {
+              method: req.method,
+              headers: { 'Content-Type': 'application/json', Origin: origin },
+              body: req.method === 'POST' ? Buffer.concat(chunks) : undefined,
+            }),
+            {
+              GEMINI_API_KEY: vars.GEMINI_API_KEY,
+              GEMINI_MODEL: model,
+              ALLOWED_ORIGINS: origin,
+              LISA_LIMITER: { limit: async () => ({ success: true }) },
+            },
+          );
+
+          res.statusCode = response.status;
+          response.headers.forEach((value, key) => res.setHeader(key, value));
+          res.end(await response.text());
+        } catch (error) {
+          console.error('Lisa dev server:', error);
+          res.statusCode = 500;
+          res.end('{"error":"dev_server_failed"}');
+        }
+      });
+    },
+  };
+}
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), '');
-
-  return {
-    base: './',
-    plugins: [
-      react(),
-      {
-        name: 'local-api-chat-dev-middleware',
-        configureServer(server) {
-          server.middlewares.use('/api/chat', async (req, res, next) => {
-            if (req.method === 'OPTIONS') {
-              res.setHeader('Access-Control-Allow-Origin', '*');
-              res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-              res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-              res.statusCode = 204;
-              return res.end();
-            }
-
-            if (req.method !== 'POST') return next();
-
-            let bodyStr = '';
-            req.on('data', chunk => { bodyStr += chunk; });
-            req.on('end', async () => {
-              try {
-                const apiKey = env.GEMINI_API_KEY || env.VITE_GEMINI_API_KEY;
-                if (!apiKey) {
-                  res.statusCode = 400;
-                  res.setHeader('Content-Type', 'application/json');
-                  return res.end(JSON.stringify({ 
-                    error: 'GEMINI_API_KEY is not set in your local .env.local file.' 
-                  }));
-                }
-
-                const geminiRes = await fetch(
-                  `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
-                  {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: bodyStr,
-                  }
-                );
-
-                const data = await geminiRes.text();
-                res.statusCode = geminiRes.status;
-                res.setHeader('Content-Type', 'application/json');
-                res.end(data);
-              } catch (err: any) {
-                res.statusCode = 500;
-                res.setHeader('Content-Type', 'application/json');
-                res.end(JSON.stringify({ error: err.message || 'Local fetch error' }));
-              }
-            });
-          });
-        }
-      }
-    ],
-    server: {
-      port: 9899,
-      open: false
-    }
-  };
+export default defineConfig({
+  base: './',
+  plugins: [react(), tailwindcss(), lisaDevServer()],
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  server: { port: 9899, open: false },
 });

@@ -1,6 +1,29 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "./styles/neu-theme.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Brand */
+  --color-accent: #5e6ad2;
+  --color-accent-hover: #6875e3;
+  --color-ok: #4eba6f;
+
+  /* Light theme */
+  --color-canvas: #faf7f2;
+  --color-line: #e8e2d5;
+
+  /* Dark theme */
+  --color-night: #08090a;
+  --color-night-surface: #101114;
+  --color-night-raised: #16181d;
+  --color-snow: #ededef;
+  --color-mist: #8a8f98;
+  --color-dim: #62666d;
+}
 
 @layer base {
   html {
@@ -40,17 +63,15 @@
     color: #5E6AD2;
   }
 
-  html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark h5, html.dark h6 {
-    color: #EDEDEF;
-    letter-spacing: -0.02em;
-    font-weight: 600;
-  }
+  h1, h2, h3, h4, h5, h6 { color: #1C1917; }
+  html.dark :is(h1, h2, h3, h4, h5, h6) { color: #EDEDEF; }
 
-  html:not(.dark) h1, html:not(.dark) h2, html:not(.dark) h3, html:not(.dark) h4, html:not(.dark) h5, html:not(.dark) h6 {
-    color: #1C1917;
-    letter-spacing: -0.02em;
-    font-weight: 600;
-  }
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.02em;
+  font-weight: 600;
 }
 
 /* Linear-style Ambient Lighting */

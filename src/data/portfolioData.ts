@@ -6,6 +6,8 @@ export interface Project {
   description: string;
   architecture: string[];
   metrics: string[];
+  /** Label at the top right of the card. Defaults to "Enterprise System". */
+  context?: string;
   technologies: string[];
   featured: boolean;
   githubUrl?: string;
@@ -38,11 +40,10 @@ export const PORTFOLIO_DATA = {
     title: "Full Stack Data Engineer & AI Agent Enthusiast",
     location: "India",
     email: "sabhinandan403@gmail.com",
-    phone: "+91-9817750262",
-    linkedin: "https://www.linkedin.com/in/abhinandankumar/",
-    github: "https://github.com/abhinandankumar",
-    googleDriveResumeUrl: "./Abhinandan_Kumar_Resume.pdf",
-    summary: `Data Engineer with 3 years of experience across SQL, ETL/ELT pipelines, cloud data platforms and data-driven applications. Hands-on with Snowflake and dbt for staged-to-mart transformations, incremental processing and analytical data modeling, and with PySpark/Databricks for IoT telemetry pipelines. Strong SQL foundation across Snowflake, SQL Server and PostgreSQL, with experience supporting production data workflows, performance investigation, reporting and application integration.`
+    linkedin: "https://www.linkedin.com/in/abhinandan-kumar-611a64192/",
+    github: "https://github.com/sabhinandan403",
+    resumeUrl: "./Abhinandan_Kumar_Resume.pdf",
+    summary: `Database Engineer at Pine Labs, working on payment transactions and settlements, with 3+ years of experience across SQL, ETL/ELT pipelines, cloud data platforms and data-driven applications. Hands-on with Snowflake and dbt for staged-to-mart transformations, incremental processing and analytical data modeling, and with PySpark/Databricks for IoT telemetry pipelines. Strong SQL foundation across Snowflake, SQL Server and PostgreSQL, with experience supporting production data workflows, performance investigation, reporting and application integration.`
   },
   
   metrics: [
@@ -54,10 +55,25 @@ export const PORTFOLIO_DATA = {
 
   experiences: [
     {
+      id: "pinelabs",
+      company: "Pine Labs",
+      role: "Database Engineer",
+      period: "Oct 2026 – Present",
+      location: "India",
+      projectGroup: "Payments & Settlements",
+      summary: "Working on the databases behind payment transactions and settlements.",
+      highlights: [
+        "Work on the databases behind payment processing, handling millions of transactions.",
+        "Handle settlements for processed transactions."
+      ],
+      technologies: ["SQL"],
+      badgeColor: "from-emerald-500 to-blue-600"
+    },
+    {
       id: "vantiva",
       company: "Vantiva India",
       role: "Software Engineer | Data Engineer",
-      period: "Jun 2024 – Present",
+      period: "Jun 2024 – Oct 2026",
       location: "India",
       projectGroup: "Smart Spaces & HomeSight Care",
       summary: "Architecting Snowflake/dbt analytical pipelines, Databricks IoT telemetry ingestion, and low-latency API caching layers.",
@@ -140,9 +156,10 @@ export const PORTFOLIO_DATA = {
       title: "Autonomous Data Analyst AI Agent",
       category: "Gen AI & ML",
       tagline: "Self-correcting Text-to-SQL and analytical report generation with sandboxed execution",
-      description: "An agentic system leveraging LLM tool-calling and code execution to translate natural language into optimized SQL queries, validate execution plans across Snowflake and PostgreSQL, auto-generate charts, and draft statistical executive summaries.",
+      description: "An agentic system leveraging LLM tool-calling and code execution to translate natural language into SQL queries for Snowflake and PostgreSQL, auto-generate charts, and draft statistical executive summaries.",
       architecture: ["LangGraph / ReAct Loop", "Snowflake & PostgreSQL Tool", "Sandboxed Python REPL", "Structured JSON Guardrails"],
-      metrics: ["94% SQL Accuracy", "Auto self-correction on syntax errors", "Zero SQL injection"],
+      metrics: ["Tested on 30 questions", "Self-corrects syntax errors", "SELECT-only queries"],
+      context: "Freelance Project",
       technologies: ["Python", "Gemini API", "LangGraph", "FastAPI", "Snowflake", "PostgreSQL"],
       featured: true,
       date: "2024"
@@ -164,9 +181,9 @@ export const PORTFOLIO_DATA = {
       title: "Automated Enterprise Peer Review Platform",
       category: "Full Stack",
       tagline: "Real-time review coordination with Hasura GraphQL & RabbitMQ",
-      description: "Full-stack application replacing spreadsheet-based review workflows for 30+ engineers. Features dynamic form builders powered by Hasura GraphQL, custom PostgreSQL cursors, and instant reviewer push notifications via RabbitMQ.",
+      description: "Full-stack application replacing Excel-based review tracking for a 30-engineer team. Features dynamic form builders powered by Hasura GraphQL, custom PostgreSQL cursors, and instant reviewer push notifications via RabbitMQ.",
       architecture: ["React SPA", "Hasura GraphQL Engine", "PostgreSQL Functions & Triggers", "RabbitMQ Notification Broker"],
-      metrics: ["Adopted by 30+ engineers", "100% automated status visibility", "Zero review drop-offs"],
+      metrics: ["Used by a 30-engineer team", "Replaced Excel tracking", "Status view for managers"],
       technologies: ["React", "Node.js", "Hasura GraphQL", "PostgreSQL", "RabbitMQ"],
       featured: false,
       date: "2023 - 2024"

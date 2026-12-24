@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Bot, Send, X, Minimize2, ExternalLink } from 'lucide-react';
+import { Button } from '@/components/ui/neu/button';
+import { Input } from '@/components/ui/neu/input';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 interface ChatMessage {
@@ -13,11 +15,13 @@ interface ChatMessage {
   };
 }
 
-export const LisaChatWidget: React.FC = () => {
-  const DEFAULT_CLOUDFLARE_PROXY = 'https://my-portfolio.sabhinandan403.workers.dev/api/chat';
+// The dev server runs the same Worker code locally (see vite.config.ts).
+const LISA_ENDPOINT = import.meta.env.DEV
+  ? '/api/chat'
+  : (import.meta.env.VITE_LISA_URL || 'https://my-portfolio.sabhinandan403.workers.dev/api/chat');
 
-  // Open by default on page load so visitors can directly ask or minimize to explore
-  const [isOpen, setIsOpen] = useState<boolean>(true);
+export const LisaChatWidget: React.FC = () => {
+  const [isOpen, setIsOpen] = useState<boolean>(false);
   const [inputText, setInputText] = useState('');
   const [isThinking, setIsThinking] = useState(false);
 
@@ -49,103 +53,27 @@ export const LisaChatWidget: React.FC = () => {
     }
   }, [messages, isThinking, isOpen]);
 
-  const generateSystemPrompt = () => {
-    return `You are Lisa, the personal AI portfolio assistant for Abhinandan Kumar, a Full Stack Data Engineer with 3 years of experience.
-Your goal is to answer recruiters, founders, and engineering managers accurately, warmly, and concisely based strictly on his verified resume.
+  const askLisa = async (history: ChatMessage[]): Promise<string> => {
+    // Drop the greeting, keep the last few turns, and start on a question.
+    const recent = history.filter(m => m.id !== 'msg-1').slice(-7);
+    const start = recent.findIndex(m => m.sender === 'user');
 
-GROUND TRUTH RESUME DATA:
-- Name: ${PORTFOLIO_DATA.personal.name}
-- Title: ${PORTFOLIO_DATA.personal.title}
-- Phone: ${PORTFOLIO_DATA.personal.phone}
-- Email: ${PORTFOLIO_DATA.personal.email}
-- LinkedIn: ${PORTFOLIO_DATA.personal.linkedin}
-- GitHub: ${PORTFOLIO_DATA.personal.github}
-- Resume PDF: ${PORTFOLIO_DATA.personal.googleDriveResumeUrl}
-
-PROFESSIONAL SUMMARY:
-${PORTFOLIO_DATA.personal.summary}
-
-EXPERIENCE:
-1. Vantiva India (Software Engineer | Data Engineer, Jun 2024 - Present):
-   - Smart Spaces: Built Snowflake ELT ingestion using stages, COPY INTO, Streams, and Tasks; developed dbt SQL models across staging, intermediate, and mart layers with incremental processing and surrogate-key joins; designed analytical data models with source granularity and business keys; debugged failed Snowflake loads and tuned tasks using query profiling and warehouse metrics; developed SQL Server stored procedures, triggers, views, and complex T-SQL for multi-table joins and archival; built PySpark/Databricks ETL pipelines processing 10,000+ daily IoT telemetry data points calculating automated Wi-Fi mesh uptime; built AWS Lambda on-demand Excel reports across 50+ facility sites; debugged LoRa/Zigbee devices maintaining ~99% uptime SLA; developed real-time Power BI dashboards.
-   - HomeSight Care: Migrated core APIs from direct database reads to Kafka-backed in-memory caching layer with indexed lookups and database fallback, cutting latency from ~7 seconds to 40–50 ms; integrated RBAC/ABAC permission models covering all user-module endpoints; resolved 30+ bugs and delivered 10+ frontend features.
-
-2. Wow Labz (Backend Engineer Intern, Apr 2024 - Jun 2024):
-   - Cab Booking App: Built FastAPI reporting service used daily by admins and 10-12 fleet drivers.
-   - Video Pipeline: Built 7-phase distributed video processing pipeline on AWS S3 and Kafka for chunking and multi-language dubbing.
-
-3. Yamaha Motor Solutions India (Graduate Engineer Trainee | Full Stack Developer, Jul 2023 - Apr 2024):
-   - Peer Review App: Full-stack review app for 30 engineers with automated tracking, Hasura GraphQL on PostgreSQL, and RabbitMQ notifications.
-
-CERTIFICATIONS:
-- Databricks Data Engineering Professional & Databricks Fundamentals Accreditation
-- McKinsey Forward Learning Program - Problem Solving, Leadership & Communication
-
-EDUCATION:
-- B.Tech in Computer Science Engineering (2019 - 2023), Kurukshetra University, GPA: 8.02 / 10
-
-CORE RULES:
-- Keep answers concise (2 to 4 sentences) unless a detailed explanation is explicitly requested.
-- If asked about his resume, offer to open the PDF resume directly.
-- Speak in a professional, polite, and enthusiastic first-person voice as Lisa ("Abhinandan has...", "In his work at Vantiva...").
-- Never make up skills or experiences outside this ground truth.
-
-STRICT SCOPE & GUARDRAILS:
-- You are ONLY permitted to answer questions about Abhinandan Kumar, his resume, technical skills, projects, work experience, certifications, and education.
-- If the user asks about ANYTHING ELSE (unrelated general trivia, unrelated programming questions, recipes, math problems, politics, opinions, or off-topic subjects):
-  Politely decline: "I'm specifically here to answer questions about Abhinandan Kumar's career, technical skills, and data engineering projects. I can't help with unrelated topics, but feel free to ask about his work with Snowflake, dbt, Databricks, PySpark, or API optimization!"
-- If the user enters gibberish, nonsense, or incomprehensible jargon (e.g. "asdf", random strings, or unrelated buzzwords):
-  Politely reply: "I didn't quite catch that. I'm Lisa, Abhinandan's portfolio assistant—feel free to ask me anything about his data engineering experience, projects, or skills!"
-- NEVER attempt to force an unrelated query to connect with his resume, and NEVER answer out-of-scope questions.`;
-  };
-
-  const callGeminiLLM = async (userPrompt: string, history: ChatMessage[]): Promise<string> => {
-    const proxyEndpoint = (import.meta.env.VITE_LISA_PROXY_URL as string) || DEFAULT_CLOUDFLARE_PROXY;
-
-    // Format conversation history for Gemini API
-    const formattedContents = history
-      .filter(m => m.id !== 'msg-1')
-      .slice(-6)
-      .map(m => ({
-        role: m.sender === 'user' ? 'user' : 'model',
-        parts: [{ text: m.text }]
-      }));
-
-    formattedContents.push({
-      role: 'user',
-      parts: [{ text: userPrompt }]
-    });
-
-    const payload = {
-      systemInstruction: {
-        parts: [{ text: generateSystemPrompt() }]
-      },
-      contents: formattedContents,
-      generationConfig: {
-        temperature: 0.3,
-        maxOutputTokens: 500,
-      }
-    };
-
-    const response = await fetch(proxyEndpoint, {
+    const response = await fetch(LISA_ENDPOINT, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(payload)
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        messages: recent.slice(start).map(m => ({
+          role: m.sender === 'user' ? 'user' : 'model',
+          text: m.text
+        }))
+      })
     });
 
-    if (!response.ok) {
-      const errData = await response.json().catch(() => ({}));
-      throw new Error(errData?.error || `HTTP ${response.status}`);
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data?.reply) {
+      throw new Error(data?.error || `HTTP ${response.status}`);
     }
-
-    const data = await response.json();
-    const candidateText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!candidateText) {
-      throw new Error("No response generated");
-    }
-    return candidateText;
+    return data.reply;
   };
 
   const generateGroundedFallback = (query: string): string => {
@@ -156,7 +84,9 @@ STRICT SCOPE & GUARDRAILS:
       return "Hi there! I'm Lisa, Abhinandan's AI assistant. Ask me anything about his work with Snowflake & dbt, PySpark & Databricks pipelines, 40ms API caching, or his background!";
     }
 
-    if (trimmed.includes('snowflake') || trimmed.includes('dbt')) {
+    if (/pine\s*labs|payment|transaction|settlement|current|where does he work|\bnow\b/.test(trimmed)) {
+      return "Abhinandan has been a Database Engineer at Pine Labs since October 2026, working on the databases behind payment transactions, handling millions of transactions, and on settlements. Before that he was a Software and Data Engineer at Vantiva India.";
+    } else if (trimmed.includes('snowflake') || trimmed.includes('dbt')) {
       return "At Vantiva India, Abhinandan built end-to-end Snowflake ELT pipelines using stages, COPY INTO, Streams, and Tasks for scheduled incremental loads. He developed dbt SQL models across staging, intermediate, and mart layers using surrogate-key joins, and tuned workloads using query profiling and warehouse metrics.";
     } else if (trimmed.includes('pyspark') || trimmed.includes('databricks') || trimmed.includes('telemetry') || trimmed.includes('lakehouse') || trimmed.includes('iot')) {
       return "At Vantiva, Abhinandan engineered automated PySpark & Databricks pipelines processing 10,000+ daily IoT telemetry events to calculate Wi-Fi mesh uptime automatically. He also built AWS Lambda on-demand Excel reporting across 50+ facility sites maintaining a ~99% uptime SLA.";
@@ -167,11 +97,11 @@ STRICT SCOPE & GUARDRAILS:
     } else if (trimmed.includes('certification') || trimmed.includes('degree') || trimmed.includes('education') || trimmed.includes('university') || trimmed.includes('college')) {
       return "Abhinandan holds the Databricks Certified Data Engineer Professional & Fundamentals accreditations, completed the McKinsey Forward Learning Program, and graduated with a B.Tech in Computer Science Engineering (GPA: 8.02 / 10).";
     } else if (trimmed.includes('contact') || trimmed.includes('email') || trimmed.includes('hire') || trimmed.includes('reach') || trimmed.includes('linkedin') || trimmed.includes('github') || trimmed.includes('phone')) {
-      return `You can reach Abhinandan directly at ${PORTFOLIO_DATA.personal.email} or on LinkedIn at linkedin.com/in/abhinandankumar. He is currently open to high-impact data engineering opportunities!`;
+      return `You can reach Abhinandan directly at ${PORTFOLIO_DATA.personal.email} or on LinkedIn at ${PORTFOLIO_DATA.personal.linkedin}.`;
     } else if (trimmed.includes('resume') || trimmed.includes('cv') || trimmed.includes('pdf')) {
       return "You can view or download Abhinandan's complete official resume PDF right now using the button below or from the top navigation bar.";
     } else if (trimmed.includes('experience') || trimmed.includes('work') || trimmed.includes('project') || trimmed.includes('career') || trimmed.includes('vantiva') || trimmed.includes('who is abhinandan') || trimmed.includes('background') || trimmed.includes('about')) {
-      return "Abhinandan Kumar is a Full Stack Data Engineer with 3 years of experience specializing in Snowflake, dbt, SQL Server, Databricks, PySpark, and low-latency API caching. What specific area of his work would you like to explore?";
+      return "Abhinandan Kumar is a Database Engineer at Pine Labs with 3+ years of experience specializing in Snowflake, dbt, SQL Server, Databricks, PySpark, and low-latency API caching. What specific area of his work would you like to explore?";
     }
 
     // Default polite response for out-of-scope questions, jargon, or gibberish
@@ -194,8 +124,7 @@ STRICT SCOPE & GUARDRAILS:
     setIsThinking(true);
 
     try {
-      // Call Cloudflare backend proxy
-      const genAIResponse = await callGeminiLLM(query, newHistory);
+      const genAIResponse = await askLisa(newHistory);
 
       const agentMsg: ChatMessage = {
         id: 'agt-' + Date.now(),
@@ -204,13 +133,13 @@ STRICT SCOPE & GUARDRAILS:
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         actionLink: query.toLowerCase().includes('resume') ? {
           label: "Open Official PDF Resume",
-          url: PORTFOLIO_DATA.personal.googleDriveResumeUrl
+          url: PORTFOLIO_DATA.personal.resumeUrl
         } : undefined
       };
 
       setMessages(prev => [...prev, agentMsg]);
-    } catch {
-      // Clean fallback using verified resume knowledge
+    } catch (error) {
+      console.error('Lisa is using a saved answer:', error);
       setTimeout(() => {
         const fallbackText = generateGroundedFallback(query);
 
@@ -221,7 +150,7 @@ STRICT SCOPE & GUARDRAILS:
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
           actionLink: (query.toLowerCase().includes('resume') || query.toLowerCase().includes('cv')) ? {
             label: "Open Official PDF Resume",
-            url: PORTFOLIO_DATA.personal.googleDriveResumeUrl
+            url: PORTFOLIO_DATA.personal.resumeUrl
           } : undefined
         };
 
@@ -237,30 +166,30 @@ STRICT SCOPE & GUARDRAILS:
       
       {/* Expanded Chat Window */}
       {isOpen ? (
-        <div className="w-[90vw] sm:w-[390px] h-[520px] bg-white dark:bg-[#101114] border border-[#E8E2D5] dark:border-white/[0.12] rounded-xl shadow-2xl flex flex-col overflow-hidden animate-fadeIn transition-all">
+        <div className="w-[90vw] sm:w-[390px] h-[520px] bg-white dark:bg-night-surface border border-line dark:border-white/[0.12] rounded-xl shadow-2xl flex flex-col overflow-hidden transition-all">
           
           {/* Header */}
-          <div className="px-4 py-3 bg-[#FAF7F2] dark:bg-[#08090A] border-b border-[#E8E2D5] dark:border-white/[0.08] flex items-center justify-between">
+          <div className="px-4 py-3 bg-canvas dark:bg-night border-b border-line dark:border-white/[0.08] flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-full bg-[#5E6AD2]/10 dark:bg-[#5E6AD2]/20 border border-[#5E6AD2]/30 dark:border-[#5E6AD2]/40 flex items-center justify-center">
-                <Bot className="w-4 h-4 text-[#5E6AD2]" />
+              <div className="w-8 h-8 rounded-full bg-accent/10 dark:bg-accent/20 border border-accent/30 dark:border-accent/40 flex items-center justify-center">
+                <Bot className="w-4 h-4 text-accent" />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <span className="font-semibold text-stone-900 dark:text-[#EDEDEF] text-xs">Lisa</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-[#4EBA6F] animate-pulse" />
-                  <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-600/10 dark:bg-[#4EBA6F]/10 text-emerald-800 dark:text-[#4EBA6F] border border-emerald-600/20 dark:border-[#4EBA6F]/20 font-semibold">
+                  <span className="font-semibold text-stone-900 dark:text-snow text-xs">Lisa</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-ok animate-pulse" />
+                  <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-600/10 dark:bg-ok/10 text-emerald-800 dark:text-ok border border-emerald-600/20 dark:border-ok/20 font-semibold">
                     AI Assistant
                   </span>
                 </div>
-                <div className="text-[10px] text-stone-500 dark:text-[#8A8F98] font-mono">Ask anything about Abhinandan</div>
+                <div className="text-[10px] text-stone-500 dark:text-mist font-mono">Ask anything about Abhinandan</div>
               </div>
             </div>
 
             <div className="flex items-center gap-1">
               <button
                 onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-lg text-stone-400 dark:text-[#8A8F98] hover:text-stone-900 dark:hover:text-[#EDEDEF] hover:bg-stone-200/60 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-stone-400 dark:text-mist hover:text-stone-900 dark:hover:text-snow hover:bg-stone-200/60 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
                 title="Minimize chat"
                 aria-label="Minimize"
               >
@@ -268,7 +197,7 @@ STRICT SCOPE & GUARDRAILS:
               </button>
               <button
                 onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-lg text-stone-400 dark:text-[#8A8F98] hover:text-stone-900 dark:hover:text-[#EDEDEF] hover:bg-stone-200/60 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-stone-400 dark:text-mist hover:text-stone-900 dark:hover:text-snow hover:bg-stone-200/60 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
                 title="Close chat"
                 aria-label="Close"
               >
@@ -278,12 +207,12 @@ STRICT SCOPE & GUARDRAILS:
           </div>
 
           {/* Quick Questions Pill Carousel */}
-          <div className="px-3 py-2 bg-[#FAF7F2]/80 dark:bg-[#08090A]/60 border-b border-[#E8E2D5]/70 dark:border-white/[0.04] overflow-x-auto whitespace-nowrap flex gap-1.5 scrollbar-none">
+          <div className="px-3 py-2 bg-canvas/80 dark:bg-night/60 border-b border-line/70 dark:border-white/[0.04] overflow-x-auto whitespace-nowrap flex gap-1.5 [scrollbar-width:none]">
             {samplePrompts.map((prompt, idx) => (
               <button
                 key={idx}
                 onClick={() => handleAsk(prompt)}
-                className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white dark:bg-white/[0.04] border border-[#E8E2D5] dark:border-white/[0.08] text-stone-600 dark:text-[#8A8F98] hover:text-stone-900 dark:hover:text-[#EDEDEF] hover:border-[#5E6AD2]/40 transition-colors shrink-0 cursor-pointer shadow-2xs"
+                className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white dark:bg-white/[0.04] border border-line dark:border-white/[0.08] text-stone-600 dark:text-mist hover:text-stone-900 dark:hover:text-snow hover:border-accent/40 transition-colors shrink-0 cursor-pointer "
               >
                 {prompt}
               </button>
@@ -291,24 +220,24 @@ STRICT SCOPE & GUARDRAILS:
           </div>
 
           {/* Messages Container */}
-          <div className="flex-1 p-3.5 overflow-y-auto space-y-3 bg-[#FAF7F2]/40 dark:bg-[#08090A]/40">
+          <div className="flex-1 p-3.5 overflow-y-auto space-y-3 bg-canvas/40 dark:bg-night/40">
             {messages.map((msg) => (
               <div
                 key={msg.id}
                 className={`flex gap-2 ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 {msg.sender === 'agent' && (
-                  <div className="w-5 h-5 rounded-full bg-[#5E6AD2]/10 border border-[#5E6AD2]/30 flex items-center justify-center shrink-0 mt-0.5">
-                    <Bot className="w-3 h-3 text-[#5E6AD2]" />
+                  <div className="w-5 h-5 rounded-full bg-accent/10 border border-accent/30 flex items-center justify-center shrink-0 mt-0.5">
+                    <Bot className="w-3 h-3 text-accent" />
                   </div>
                 )}
 
                 <div className="max-w-[85%] space-y-1">
                   <div
                     className={`p-2.5 rounded-xl text-xs leading-relaxed ${
-                      msg.sender === 'user'
-                        ? 'bg-[#5E6AD2] text-white dark:text-[#EDEDEF] font-medium shadow-xs'
-                        : 'bg-white dark:bg-[#16181D] border border-[#E8E2D5] dark:border-white/[0.08] text-stone-800 dark:text-[#EDEDEF] shadow-xs dark:shadow-none'
+ msg.sender === 'user'
+                        ? 'bg-accent text-white dark:text-snow font-medium '
+                        : 'bg-white dark:bg-night-raised border border-line dark:border-white/[0.08] text-stone-800 dark:text-snow  dark:shadow-none'
                     }`}
                   >
                     {msg.text}
@@ -319,7 +248,7 @@ STRICT SCOPE & GUARDRAILS:
                           href={msg.actionLink.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-[#5E6AD2] hover:underline"
+                          className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-accent hover:underline"
                         >
                           <ExternalLink className="w-3 h-3" />
                           <span>{msg.actionLink.label}</span>
@@ -328,7 +257,7 @@ STRICT SCOPE & GUARDRAILS:
                     )}
                   </div>
 
-                  <div className={`text-[9px] text-stone-400 dark:text-[#62666D] font-mono ${msg.sender === 'user' ? 'text-right' : 'text-left'}`}>
+                  <div className={`text-[9px] text-stone-400 dark:text-dim font-mono ${msg.sender === 'user' ? 'text-right' : 'text-left'}`}>
                     {msg.timestamp}
                   </div>
                 </div>
@@ -336,8 +265,8 @@ STRICT SCOPE & GUARDRAILS:
             ))}
 
             {isThinking && (
-              <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#5E6AD2] p-2 bg-[#5E6AD2]/[0.06] rounded-lg w-fit">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#5E6AD2] animate-pulse"></span>
+              <div className="flex items-center gap-1.5 text-[11px] font-mono text-accent p-2 bg-accent/[0.06] rounded-lg w-fit">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
                 Lisa is thinking...
               </div>
             )}
@@ -351,38 +280,43 @@ STRICT SCOPE & GUARDRAILS:
               e.preventDefault();
               handleAsk(inputText);
             }}
-            className="p-2.5 bg-[#FAF7F2] dark:bg-[#08090A] border-t border-[#E8E2D5] dark:border-white/[0.08] flex items-center gap-1.5"
+            className="p-2.5 bg-canvas dark:bg-night border-t border-line dark:border-white/[0.08] flex items-center gap-1.5"
           >
-            <input
+            <Input
               type="text"
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
-              placeholder="Ask anything about Abhinandan's engineering work..."
-              className="flex-1 bg-white dark:bg-[#101114] border border-[#E8E2D5] dark:border-white/[0.08] text-xs text-stone-900 dark:text-[#EDEDEF] rounded-lg px-3 py-2 focus:outline-none focus:border-[#5E6AD2] placeholder:text-stone-400 dark:placeholder:text-[#62666D] font-sans shadow-2xs"
+              maxLength={500}
+              placeholder="Ask about Abhinandan's work..."
+              aria-label="Your question for Lisa"
+              className="h-9 flex-1"
             />
-            <button
+            <Button
               type="submit"
+              variant="accent"
+              size="icon"
               disabled={!inputText.trim() || isThinking}
-              className="p-2 bg-[#5E6AD2] hover:bg-[#6875E3] disabled:opacity-40 text-white dark:text-[#EDEDEF] font-semibold rounded-lg transition-colors cursor-pointer"
               title="Send message"
+              aria-label="Send message"
             >
-              <Send className="w-3.5 h-3.5" />
-            </button>
+              <Send className="size-3.5" />
+            </Button>
           </form>
 
         </div>
       ) : (
         /* Floating Trigger Launcher Button (Clean & Minimized) */
-        <button
+        <Button
           onClick={() => setIsOpen(true)}
-          className="group px-4 py-2.5 rounded-full bg-white dark:bg-[#101114] border border-[#E8E2D5] dark:border-white/[0.12] hover:border-[#5E6AD2]/50 text-stone-900 dark:text-[#EDEDEF] font-semibold font-mono text-xs shadow-xl shadow-stone-900/10 dark:shadow-black/80 flex items-center gap-2.5 transition-all hover:scale-105 active:scale-95 cursor-pointer ring-2 ring-[#5E6AD2]/20 hover:ring-[#5E6AD2]/40"
+          size="lg"
+          className="font-mono text-xs font-semibold [--neu-radius:999px]"
         >
           <div className="relative">
-            <Bot className="w-4 h-4 text-[#5E6AD2]" />
-            <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-[#4EBA6F] animate-pulse"></span>
+            <Bot className="w-4 h-4 text-accent" />
+            <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-ok animate-pulse"></span>
           </div>
           <span>Chat with Lisa</span>
-        </button>
+        </Button>
       )}
 
     </div>
