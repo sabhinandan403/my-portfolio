@@ -17,7 +17,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
   };
 
   return (
-    <footer className="border-t border-line dark:border-white/[0.08] bg-canvas dark:bg-night py-10 transition-colors duration-200">
+    <footer className="border-t border-line dark:border-white/[0.08] bg-canvas dark:bg-night pt-10 pb-24 sm:pb-10 transition-colors duration-200">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           
@@ -28,21 +28,21 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
             </div>
             <div>
               <div className="font-semibold text-stone-900 dark:text-snow text-xs">{PORTFOLIO_DATA.personal.name}</div>
-              <div className="text-[10px] text-stone-500 dark:text-dim font-mono">Data &amp; AI Engineer</div>
+              <div className="text-xs text-stone-500 dark:text-dim font-mono">Database &amp; Data Engineer</div>
             </div>
           </div>
 
           {/* Quick Nav */}
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 text-xs font-mono text-stone-600 dark:text-mist">
-            <a href="#architectures" className="hover:text-accent transition-colors">Deliverables</a>
-            <a href="#experience" className="hover:text-stone-900 dark:hover:text-snow transition-colors">Experience</a>
-            <a href="#projects" className="hover:text-stone-900 dark:hover:text-snow transition-colors">Projects</a>
-            <a href="#skills" className="hover:text-stone-900 dark:hover:text-snow transition-colors">Skills</a>
-            <a href="#credentials" className="hover:text-stone-900 dark:hover:text-snow transition-colors">Credentials</a>
-            <button onClick={onOpenResume} className="hover:text-accent transition-colors flex items-center gap-1 cursor-pointer">
-              <FileText className="w-3 h-3 text-accent" /> Resume
+            <a href="#experience" className="py-1.5 hover:text-stone-900 dark:hover:text-snow transition-colors">Experience</a>
+            <a href="#architectures" className="py-1.5 hover:text-accent-ink transition-colors">Deliverables</a>
+            <a href="#projects" className="py-1.5 hover:text-stone-900 dark:hover:text-snow transition-colors">Projects</a>
+            <a href="#skills" className="py-1.5 hover:text-stone-900 dark:hover:text-snow transition-colors">Skills</a>
+            <a href="#credentials" className="py-1.5 hover:text-stone-900 dark:hover:text-snow transition-colors">Credentials</a>
+            <button onClick={onOpenResume} className="hover:text-accent-ink transition-colors flex items-center gap-1 cursor-pointer">
+              <FileText className="w-3 h-3 text-accent-ink" /> Resume
             </button>
-            <a href="#contact" className="hover:text-accent transition-colors">Contact</a>
+            <a href="#contact" className="py-1.5 hover:text-accent-ink transition-colors">Contact</a>
           </div>
 
           {/* Scroll to top */}
@@ -68,14 +68,14 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
               What&apos;s new
               <ChevronDown className={`size-3.5 transition-transform ${showChanges ? 'rotate-180' : ''}`} />
             </Button>
-            <a href={PREVIOUS_VERSION.href} className="underline underline-offset-4 hover:text-stone-900 dark:hover:text-snow transition-colors">
-              View previous version ({PREVIOUS_VERSION.label})
+            <a href={PREVIOUS_VERSION.href} className="py-1.5 underline underline-offset-4 hover:text-stone-900 dark:hover:text-snow transition-colors">
+              View the older {PREVIOUS_VERSION.label} design
             </a>
           </div>
 
           <ol id="whats-new" hidden={!showChanges} className="space-y-4 max-w-2xl">
             {RELEASES.map((release) => (
-              <li key={release.version} className="grid grid-cols-1 sm:grid-cols-[7rem_1fr] gap-1 sm:gap-4 text-xs">
+              <li key={release.version} className="grid grid-cols-1 sm:grid-cols-[7rem_1fr] gap-1 sm:gap-4 text-sm">
                 <div className="font-mono text-stone-900 dark:text-snow">
                   {release.version}
                   <div className="text-stone-500 dark:text-mist">{release.date}</div>
@@ -91,7 +91,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
         </div>
 
         {/* Bottom line */}
-        <div className="pt-6 border-t border-line/60 dark:border-white/[0.04] flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono text-stone-500 dark:text-dim">
+        <div className="pt-6 border-t border-line/60 dark:border-white/[0.04] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-stone-500 dark:text-dim">
           <div>
             &copy; {new Date().getFullYear()} {PORTFOLIO_DATA.personal.name}.
           </div>
@@ -100,7 +100,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
               href={PORTFOLIO_DATA.personal.github}
               target="_blank"
               rel="noreferrer"
-              className="hover:text-stone-900 dark:hover:text-snow transition-colors"
+              className="py-1.5 hover:text-stone-900 dark:hover:text-snow transition-colors"
             >
               GitHub
             </a>
@@ -109,7 +109,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
               href={PORTFOLIO_DATA.personal.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="hover:text-stone-900 dark:hover:text-snow transition-colors"
+              className="py-1.5 hover:text-stone-900 dark:hover:text-snow transition-colors"
             >
               LinkedIn
             </a>
@@ -118,7 +118,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
               href={PORTFOLIO_DATA.personal.resumeUrl}
               target="_blank"
               rel="noreferrer"
-              className="hover:text-accent text-accent/90 transition-colors"
+              className="py-1.5 hover:text-stone-900 dark:hover:text-snow text-accent-ink transition-colors"
             >
               Resume PDF
             </a>

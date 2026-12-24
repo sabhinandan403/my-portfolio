@@ -42,12 +42,23 @@ Lisa gives saved answers until you add a Gemini key. See [docs/lisa.md](docs/lis
 | `src/index.css` | Shared colours and fonts |
 | `worker/` | Lisa's backend and instructions |
 | `wrangler.jsonc` | Cloudflare settings for Lisa |
+| `public/og.png` | Image shown when the site is shared. Source: `resume/og.html` |
 | `resume/resume.html` | Source of the resume PDF |
 | `public/v0.3/` | Built copy of the previous design |
 
 Some text about deliverables is in `src/components/ArchitectureShowcase.tsx`, and Lisa's saved answers are in `src/components/LisaChatWidget.tsx`. Check both when a job or project changes.
 
 **Updating the resume:** edit `resume/resume.html`, open it in Chrome, print to PDF (Letter size, no headers or footers) and save it as `public/Abhinandan_Kumar_Resume.pdf`.
+
+## Contact form
+
+The form needs a free [Web3Forms](https://web3forms.com) access key:
+
+1. Enter your email address on their site. The key arrives by email.
+2. Paste it into `contactFormKey` in `src/data/portfolioData.ts`. This key is meant to be public, unlike the Gemini key.
+3. After deploying, send yourself a test message.
+
+Without a key, the button opens a draft in the visitor's email app.
 
 ## How it deploys
 

@@ -170,12 +170,12 @@ export const ArchitectureShowcase: React.FC = () => {
   }, [activeDeliverableId, isAutoPlaying, currentDeliverable.stages.length]);
 
   return (
-    <section id="architectures" className="py-14 sm:py-20 relative border-y border-line dark:border-white/[0.08]">
+    <section id="architectures" className="py-12 sm:py-20 relative border-y border-line dark:border-white/[0.08]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         
         {/* Section Header */}
         <div className="space-y-1.5">
-          <div className="text-xs font-mono text-accent uppercase tracking-wider">
+          <div className="text-xs font-mono text-accent-ink uppercase tracking-wider">
             Production Highlights
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-stone-900 dark:text-snow tracking-tight">
@@ -215,13 +215,13 @@ export const ArchitectureShowcase: React.FC = () => {
           {/* Card Top Information */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-line dark:border-white/[0.08]">
             <div className="space-y-1">
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-accent/10 text-accent border border-accent/25 font-semibold">
+              <span className="text-xs font-mono px-2 py-0.5 rounded bg-accent/10 text-accent-ink border border-accent/25 font-semibold">
                 {currentDeliverable.companyTag}
               </span>
               <h3 className="text-base sm:text-lg font-bold text-stone-900 dark:text-snow">
                 {currentDeliverable.title}
               </h3>
-              <p className="text-xs text-stone-600 dark:text-mist">
+              <p className="text-sm text-stone-600 dark:text-mist">
                 {currentDeliverable.summary}
               </p>
             </div>
@@ -231,15 +231,15 @@ export const ArchitectureShowcase: React.FC = () => {
               {currentDeliverable.kpiBefore && (
                 <>
                   <div>
-                    <div className="text-[9px] text-stone-500 dark:text-dim">BEFORE</div>
+                    <div className="text-xs text-stone-500 dark:text-dim">BEFORE</div>
                     <div className="text-xs font-bold text-red-500 dark:text-red-400 line-through">{currentDeliverable.kpiBefore}</div>
                   </div>
-                  <ArrowRight className="w-3.5 h-3.5 text-accent" />
+                  <ArrowRight className="w-3.5 h-3.5 text-accent-ink" />
                 </>
               )}
               <div>
-                <div className="text-[9px] text-accent font-semibold">{currentDeliverable.kpiLabel}</div>
-                <div className="text-sm sm:text-base font-bold text-accent">{currentDeliverable.kpiValue}</div>
+                <div className="text-xs text-accent-ink font-semibold">{currentDeliverable.kpiLabel}</div>
+                <div className="text-sm sm:text-base font-bold text-accent-ink">{currentDeliverable.kpiValue}</div>
               </div>
             </div>
           </div>
@@ -248,9 +248,9 @@ export const ArchitectureShowcase: React.FC = () => {
           <div className="space-y-4">
             
             {/* Header / Sub-label */}
-            <div className="flex items-center justify-between text-[10px] font-mono text-stone-500 dark:text-dim uppercase tracking-wider">
+            <div className="flex items-center justify-between text-xs font-mono text-stone-500 dark:text-dim uppercase tracking-wider">
               <span>How It Was Built (Click stage to inspect)</span>
-              <span className="text-accent flex items-center gap-1.5 font-semibold">
+              <span className="text-accent-ink flex items-center gap-1.5 font-semibold">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent animate-ping" />
                 Active Stage: {currentDeliverable.stages[activeStageIdx].phase}
               </span>
@@ -281,15 +281,15 @@ export const ArchitectureShowcase: React.FC = () => {
                         ? 'border-accent bg-indigo-50/70 dark:bg-night-raised shadow-md shadow-accent/15 ring-1 ring-accent/50 scale-[1.01]'
                         : isPast
                           ? 'border-line dark:border-white/[0.12] bg-canvas dark:bg-night-surface'
-                          : 'border-line dark:border-white/[0.06] bg-white dark:bg-night/60 opacity-80 hover:opacity-100 hover:bg-canvas dark:hover:bg-night-surface'
+                          : 'border-line dark:border-white/[0.06] bg-white dark:bg-night/60 hover:bg-canvas dark:hover:bg-night-surface'
                     }`}
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className={`text-[11px] font-mono font-bold ${isCurrent ? 'text-accent' : 'text-stone-600 dark:text-mist'}`}>
+                        <span className={`text-xs font-mono font-bold ${isCurrent ? 'text-accent-ink' : 'text-stone-600 dark:text-mist'}`}>
                           {stage.phase}
                         </span>
-                        <div className={`p-1 rounded ${isCurrent ? 'bg-accent/20 text-accent' : 'bg-stone-100 dark:bg-white/[0.04] text-stone-500 dark:text-dim'}`}>
+                        <div className={`p-1 rounded ${isCurrent ? 'bg-accent/20 text-accent-ink' : 'bg-stone-100 dark:bg-white/[0.04] text-stone-500 dark:text-dim'}`}>
                           <Icon className="w-3.5 h-3.5" />
                         </div>
                       </div>
@@ -298,15 +298,15 @@ export const ArchitectureShowcase: React.FC = () => {
                         {stage.title}
                       </h4>
 
-                      <p className="text-[11px] text-stone-600 dark:text-mist leading-relaxed">
+                      <p className="text-sm text-stone-600 dark:text-mist leading-relaxed">
                         {stage.description}
                       </p>
                     </div>
 
                     <div className="pt-3 flex items-center justify-between border-t border-line/50 dark:border-white/[0.04] mt-2">
-                      <span className={`text-[10px] font-mono px-2 py-0.5 rounded ${
+                      <span className={`text-xs font-mono px-2 py-0.5 rounded ${
  isCurrent
-                          ? 'bg-accent/15 text-accent font-semibold border border-accent/30'
+                          ? 'bg-accent/15 text-accent-ink font-semibold border border-accent/30'
                           : 'bg-stone-100 dark:bg-white/[0.04] text-stone-600 dark:text-mist'
                       }`}>
                         {stage.highlight}
@@ -330,7 +330,7 @@ export const ArchitectureShowcase: React.FC = () => {
               </div>
 
               {/* Step Flow Labels */}
-              <div className="grid grid-cols-3 text-center font-mono text-[10px] pt-0.5">
+              <div className="grid grid-cols-3 text-center font-mono text-xs pt-0.5">
                 {currentDeliverable.stages.map((st, idx) => {
                   const isCurrent = activeStageIdx === idx;
                   const isPast = activeStageIdx >= idx;
@@ -339,10 +339,10 @@ export const ArchitectureShowcase: React.FC = () => {
                       key={idx}
                       className={`flex items-center justify-center gap-1 transition-colors ${
  isCurrent
-                          ? 'text-accent font-bold'
+                          ? 'text-accent-ink font-bold'
                           : isPast
                             ? 'text-stone-800 dark:text-snow'
-                            : 'text-stone-400 dark:text-dim'
+                            : 'text-stone-500 dark:text-dim'
                       }`}
                     >
                       <span className={`w-1.5 h-1.5 rounded-full ${isCurrent ? 'bg-accent animate-ping' : isPast ? 'bg-accent' : 'bg-stone-300 dark:bg-night-raised'}`} />
@@ -358,20 +358,20 @@ export const ArchitectureShowcase: React.FC = () => {
           {/* Bottom Technologies Stack Pill Strip */}
           <div className="pt-3 border-t border-line dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-mono text-stone-500 dark:text-dim mr-1">Stack:</span>
+              <span className="text-xs font-mono text-stone-500 dark:text-dim mr-1">Stack:</span>
               {currentDeliverable.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="text-[10px] font-mono px-2.5 py-0.5 rounded-md bg-canvas dark:bg-night border border-line dark:border-white/[0.08] text-stone-700 dark:text-snow"
+                  className="text-xs font-mono px-2.5 py-0.5 rounded-md bg-canvas dark:bg-night border border-line dark:border-white/[0.08] text-stone-700 dark:text-snow"
                 >
                   {tech}
                 </span>
               ))}
             </div>
 
-            <span className="text-[10px] font-mono text-emerald-700 dark:text-ok flex items-center gap-1 font-semibold">
+            <span className="text-xs font-mono text-emerald-700 dark:text-ok flex items-center gap-1 font-semibold">
               <CheckCircle2 className="w-3 h-3 text-emerald-700 dark:text-ok" />
-              Verified in Production @ Vantiva
+              In production at Vantiva
             </span>
           </div>
 
