@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils"
    box-shadow/transition from the utilities layer and clobber the theme's
    derived stacks and asymmetric easing. Focus and invalid use outline. */
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center gap-2 text-sm font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "neu-key group/button inline-flex shrink-0 items-center justify-center gap-2 text-sm font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {

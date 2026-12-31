@@ -29,7 +29,7 @@ function TabsList({
       data-key={rect ? "sliding" : "item"}
       ref={listRef}
       className={cn(
-        "neu-pressed neu-concave group/tabs-list relative flex w-full flex-col gap-0.5 p-1 [--neu-depth:0.25] md:w-fit md:max-w-full md:flex-row md:flex-wrap",
+        "neu-pressed neu-concave group/tabs-list relative flex w-full flex-col gap-0.5 p-1.5 [--neu-depth:0.6] md:w-fit md:max-w-full md:flex-row md:flex-wrap",
         className
       )}
       {...props}

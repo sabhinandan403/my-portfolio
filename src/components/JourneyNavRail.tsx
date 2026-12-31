@@ -71,7 +71,7 @@ export const JourneyNavRail: React.FC = () => {
       aria-label="Journey Navigation Rail"
       className="hidden xl:flex fixed left-6 top-1/2 -translate-y-1/2 z-40 select-none"
     >
-      <div className="bg-canvas/95 dark:bg-night-surface/90 backdrop-blur-md p-5 rounded-xl border border-line dark:border-white/[0.08] shadow-lg dark:shadow-2xl shadow-stone-900/5 dark:shadow-black/80 flex flex-col transition-colors duration-200">
+      <div className="neu neu-card p-5 flex flex-col">
         
         {/* Track and Labels Container */}
         <div className="relative flex items-stretch" style={{ height: '320px' }}>

@@ -15,12 +15,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
         
         {/* Status Pill & Accreditation Tag */}
         <div className="flex flex-wrap items-center gap-3 mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-600/10 dark:bg-ok/10 border border-emerald-600/20 dark:border-ok/25 text-xs font-mono text-emerald-800 dark:text-ok">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 neu neu-tile [--neu-radius:999px] text-xs font-mono text-emerald-800 dark:text-ok">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-ok animate-pulse" />
             <span>Database Engineer at Pine Labs</span>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-night-surface border border-line dark:border-white/[0.08] text-xs font-mono text-stone-600 dark:text-mist dark:shadow-none">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 neu neu-tile [--neu-radius:999px] text-xs font-mono text-stone-600 dark:text-mist">
             <ShieldCheck className="w-3.5 h-3.5 text-accent-ink" />
             <span>Databricks Certified Professional</span>
           </div>
@@ -97,7 +97,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
         {/* Minimalist Metrics Strip */}
         <div className="mt-10 sm:mt-16 pt-8 border-t border-line dark:border-white/[0.08] grid grid-cols-2 md:grid-cols-4 gap-6">
           {PORTFOLIO_DATA.metrics.map((metric, idx) => (
-            <div key={idx} className="space-y-1">
+            <div key={idx} className="neu-pressed neu-well p-4 space-y-1">
               <div className="text-2xl sm:text-3xl font-bold font-mono text-stone-900 dark:text-snow tracking-tight">
                 {metric.value}
               </div>

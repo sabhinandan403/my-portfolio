@@ -23,7 +23,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
           
           {/* Identity */}
           <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-lg bg-white dark:bg-night-surface border border-line dark:border-white/[0.1] flex items-center justify-center font-mono font-bold text-xs text-stone-800 dark:text-snow dark:shadow-none">
+            <div className="w-8 h-8 neu neu-tile flex items-center justify-center font-mono font-bold text-xs text-stone-800 dark:text-snow">
               AK
             </div>
             <div>

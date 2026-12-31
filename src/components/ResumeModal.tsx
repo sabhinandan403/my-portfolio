@@ -28,7 +28,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
       <div className="fixed inset-0" onClick={onClose} />
 
       {/* Modal Dialog */}
-      <div role="dialog" aria-modal="true" aria-label="Resume" className="relative w-full max-w-3xl max-h-[90vh] bg-white dark:bg-night-surface border border-line dark:border-white/[0.12] rounded-xl shadow-2xl flex flex-col z-10 overflow-hidden text-stone-800 dark:text-snow">
+      <div role="dialog" aria-modal="true" aria-label="Resume" className="relative w-full max-w-3xl max-h-[90vh] neu neu-card neu-float flex flex-col z-10 overflow-hidden text-stone-800 dark:text-snow">
         
         {/* Modal Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-line dark:border-white/[0.08] bg-canvas dark:bg-night">
@@ -52,7 +52,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               target="_blank"
               rel="noreferrer"
               download="Abhinandan_Kumar_Resume.pdf"
-              className="px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-white dark:text-snow transition-colors text-xs font-mono font-semibold flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-1.5 neu neu-tile neu-accent neu-convex neu-active-sink [--neu-surface:var(--color-accent)] hover:[--neu-surface:var(--color-accent-hover)] text-white transition-colors text-xs font-mono font-semibold flex items-center gap-1.5 cursor-pointer"
               title="Download PDF Resume"
             >
               <Download className="w-3.5 h-3.5" />
@@ -61,7 +61,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
             <button
               onClick={handlePrint}
-              className="p-1.5 rounded-lg bg-white dark:bg-white/[0.04] hover:bg-stone-200 dark:hover:bg-white/[0.08] text-stone-600 dark:text-mist hover:text-stone-900 dark:hover:text-snow border border-line dark:border-white/[0.08] transition-colors cursor-pointer dark:shadow-none"
+              className="p-2 neu neu-tile neu-convex neu-active-sink text-stone-600 dark:text-mist hover:text-stone-900 dark:hover:text-snow cursor-pointer"
               title="Print"
             >
               <Printer className="w-4 h-4" />
@@ -69,7 +69,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg bg-white dark:bg-white/[0.04] hover:bg-red-50 dark:hover:bg-red-500/20 hover:text-red-600 dark:hover:text-red-400 text-stone-600 dark:text-mist border border-line dark:border-white/[0.08] transition-colors cursor-pointer dark:shadow-none"
+              className="p-2 neu neu-tile neu-convex neu-active-sink text-stone-600 dark:text-mist hover:text-stone-900 dark:hover:text-snow cursor-pointer"
               aria-label="Close modal"
             >
               <X className="w-4 h-4" />
@@ -131,19 +131,19 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               Skills &amp; Technologies
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-              <div className="p-2.5 rounded-lg bg-canvas dark:bg-night border border-line dark:border-white/[0.06]">
+              <div className="p-2.5 neu-pressed neu-well">
                 <span className="text-stone-500 dark:text-dim font-mono">Data Platforms: </span>
                 <span className="text-stone-800 dark:text-snow">Snowflake, MS SQL Server, PostgreSQL, Databricks, Delta Lake</span>
               </div>
-              <div className="p-2.5 rounded-lg bg-canvas dark:bg-night border border-line dark:border-white/[0.06]">
+              <div className="p-2.5 neu-pressed neu-well">
                 <span className="text-stone-500 dark:text-dim font-mono">Snowflake &amp; SQL: </span>
                 <span className="text-stone-800 dark:text-snow">Stages, COPY INTO, Streams, Tasks, Query Profiling, T-SQL, Stored Procs</span>
               </div>
-              <div className="p-2.5 rounded-lg bg-canvas dark:bg-night border border-line dark:border-white/[0.06]">
+              <div className="p-2.5 neu-pressed neu-well">
                 <span className="text-stone-500 dark:text-dim font-mono">Data Engineering: </span>
                 <span className="text-stone-800 dark:text-snow">dbt, PySpark, Incremental Processing, Dimensional Modeling, Fact &amp; Dimension Tables</span>
               </div>
-              <div className="p-2.5 rounded-lg bg-canvas dark:bg-night border border-line dark:border-white/[0.06]">
+              <div className="p-2.5 neu-pressed neu-well">
                 <span className="text-stone-500 dark:text-dim font-mono">Cloud &amp; Analytics: </span>
                 <span className="text-stone-800 dark:text-snow">AWS S3, AWS Lambda, Kafka, RabbitMQ, Power BI, Databricks Unity Catalog</span>
               </div>
@@ -209,7 +209,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
         {/* Modal Footer */}
         <div className="px-6 py-3 border-t border-line dark:border-white/[0.08] bg-canvas dark:bg-night flex items-center justify-between">
           <div className="text-xs text-stone-500 dark:text-dim font-mono flex items-center gap-1.5">
-            <CheckCircle className="w-3.5 h-3.5 text-emerald-700 dark:text-ok" />
+            <CheckCircle className="w-3.5 h-3.5 text-emerald-800 dark:text-ok" />
             <span>One-page PDF available</span>
           </div>
 
@@ -217,7 +217,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             href={PORTFOLIO_DATA.personal.resumeUrl}
             target="_blank"
             rel="noreferrer"
-            className="px-3.5 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-white dark:text-snow font-semibold text-xs font-mono transition-colors cursor-pointer flex items-center gap-1.5"
+            className="px-3.5 py-1.5 neu neu-tile neu-accent neu-convex neu-active-sink [--neu-surface:var(--color-accent)] hover:[--neu-surface:var(--color-accent-hover)] text-white font-semibold text-xs font-mono transition-colors cursor-pointer flex items-center gap-1.5"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             <span>Open PDF Document</span>

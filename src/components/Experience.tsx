@@ -35,17 +35,18 @@ export const Experience: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
           
           {/* Company Selector Column */}
-          <div className="md:col-span-4 space-y-2">
+          <div className="md:col-span-4 space-y-4">
             {PORTFOLIO_DATA.experiences.map((exp) => {
               const isActive = exp.id === activeExpId;
               return (
                 <button
                   key={exp.id}
+                  aria-pressed={isActive}
                   onClick={() => setActiveExpId(exp.id)}
-                  className={`w-full text-left p-4 rounded-xl transition-all flex items-start justify-between group cursor-pointer ${
+                  className={`w-full text-left p-4 neu-tile flex items-start justify-between group cursor-pointer ${
  isActive
-                      ? 'bg-white dark:bg-night-surface border-l-2 border-l-accent border-y border-r border-line dark:border-white/[0.1] shadow-md dark:shadow-lg dark:shadow-black/40'
-                      : 'hover:bg-stone-200/50 dark:hover:bg-night-surface/60 border border-transparent text-stone-600 dark:text-mist'
+                      ? 'neu-pressed neu-selected'
+                      : 'neu neu-convex neu-active-sink'
                   }`}
                 >
                   <div>
@@ -62,7 +63,7 @@ export const Experience: React.FC = () => {
           </div>
 
           {/* Detailed Experience Card */}
-          <div className="md:col-span-8 editorial-card rounded-xl p-6 sm:p-8 space-y-6">
+          <div className="md:col-span-8 neu neu-card p-6 sm:p-8 space-y-6">
             
             {/* Header */}
             <div className="space-y-2 pb-5 border-b border-line dark:border-white/[0.08]">
@@ -70,7 +71,7 @@ export const Experience: React.FC = () => {
                 <h3 className="text-xl font-bold text-stone-900 dark:text-snow">
                   {activeExperience.role} <span className="text-accent-ink font-normal">@ {activeExperience.company}</span>
                 </h3>
-                <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-canvas dark:bg-night border border-line dark:border-white/[0.08] text-stone-700 dark:text-snow">
+                <span className="text-xs font-mono px-2.5 py-1 neu-pressed neu-chip text-stone-700 dark:text-snow">
                   {activeExperience.period}
                 </span>
               </div>
@@ -122,7 +123,7 @@ export const Experience: React.FC = () => {
                 {activeExperience.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="text-xs font-mono px-2.5 py-1 rounded-lg bg-canvas dark:bg-night border border-line dark:border-white/[0.08] text-stone-700 dark:text-snow"
+                    className="text-xs font-mono px-2.5 py-1 neu-pressed neu-chip text-stone-700 dark:text-snow"
                   >
                     {tech}
                   </span>

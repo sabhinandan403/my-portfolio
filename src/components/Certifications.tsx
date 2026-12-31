@@ -4,7 +4,7 @@ import { Award, GraduationCap, CheckCircle2, ShieldCheck } from 'lucide-react';
 
 export const Certifications: React.FC = () => {
   return (
-    <section id="credentials" className="py-12 sm:py-20 relative border-y border-line dark:border-white/[0.08]">
+    <section id="credentials" className="py-12 sm:py-20 relative ">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
         {/* Section Header */}
@@ -24,9 +24,9 @@ export const Certifications: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           
           {/* Certification 1: Databricks Certified */}
-          <div className="editorial-card rounded-xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div className="neu neu-card p-5 sm:p-6 flex flex-col justify-between space-y-4">
             <div className="space-y-3">
-              <div className="w-9 h-9 rounded-lg bg-accent/10 border border-accent/25 flex items-center justify-center text-accent-ink">
+              <div className="w-10 h-10 neu neu-tile flex items-center justify-center text-accent-ink">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-stone-900 dark:text-snow">
@@ -40,15 +40,15 @@ export const Certifications: React.FC = () => {
               </p>
             </div>
             <div className="max-sm:hidden pt-3 border-t border-line dark:border-white/[0.06] text-xs font-mono text-stone-500 dark:text-dim flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 dark:text-ok" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-800 dark:text-ok" />
               <span>Professional certification</span>
             </div>
           </div>
 
           {/* Certification 2: McKinsey Forward */}
-          <div className="editorial-card rounded-xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div className="neu neu-card p-5 sm:p-6 flex flex-col justify-between space-y-4">
             <div className="space-y-3">
-              <div className="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-200 dark:border-blue-500/25 flex items-center justify-center text-blue-700 dark:text-blue-400">
+              <div className="w-10 h-10 neu neu-tile flex items-center justify-center text-blue-700 dark:text-blue-400">
                 <Award className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-stone-900 dark:text-snow">
@@ -62,15 +62,15 @@ export const Certifications: React.FC = () => {
               </p>
             </div>
             <div className="max-sm:hidden pt-3 border-t border-line dark:border-white/[0.06] text-xs font-mono text-stone-500 dark:text-dim flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 dark:text-ok" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-800 dark:text-ok" />
               <span>Leadership &amp; Strategy</span>
             </div>
           </div>
 
           {/* Education: B.Tech CSE */}
-          <div className="editorial-card rounded-xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div className="neu neu-card p-5 sm:p-6 flex flex-col justify-between space-y-4">
             <div className="space-y-3">
-              <div className="w-9 h-9 rounded-lg bg-purple-500/10 border border-purple-200 dark:border-purple-500/25 flex items-center justify-center text-purple-700 dark:text-purple-400">
+              <div className="w-10 h-10 neu neu-tile flex items-center justify-center text-purple-700 dark:text-purple-400">
                 <GraduationCap className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-stone-900 dark:text-snow">
@@ -84,7 +84,7 @@ export const Certifications: React.FC = () => {
               </p>
             </div>
             <div className="max-sm:hidden pt-3 border-t border-line dark:border-white/[0.06] text-xs font-mono text-stone-500 dark:text-dim flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 dark:text-ok" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-800 dark:text-ok" />
               <span>Bachelor of Technology</span>
             </div>
           </div>

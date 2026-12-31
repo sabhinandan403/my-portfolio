@@ -2,6 +2,17 @@
 
 The short version for visitors is in `src/data/changelog.ts`.
 
+## v0.6 - December 2026
+
+### Changed
+- Cards, tags, number tiles, the journey rail, the chat window and the resume window now use neu surfaces. Shapes are set in `src/styles/neu-theme.css`: `neu-card`, `neu-tile`, `neu-well`, `neu-key`, `neu-chip`
+- Page and surface colours are now the same in each theme, which neu shadows need. Light is a slightly deeper cream; dark is a lighter slate instead of near-black
+- The selected job and stage are pressed in, with a brand outline so the state doesn't rely on shadow
+- Text colours adjusted to keep WCAG AA contrast on the new backgrounds
+
+### Removed
+- The flat `editorial-card` and `linear-card` styles
+
 ## v0.5 - December 2026
 
 ### Added
