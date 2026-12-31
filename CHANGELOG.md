@@ -2,8 +2,24 @@
 
 The short version for visitors is in `src/data/changelog.ts`.
 
-## Unreleased
+## v0.5 - December 2026
 
+### Added
+- Contact form that sends through Web3Forms once `contactFormKey` is set in `src/data/portfolioData.ts`. Until then it opens the visitor's email app, and says so
+- Preview image (`public/og.png`) and tags for shared links
+- "Show all" button on long job lists
+
+### Changed
+- New headline and intro; payments shown first in the numbers, and Experience moved above Deliverables
+- Projects section shows only work that Deliverables doesn't cover, so its filter was removed
+- Text is at least 12px, reading text is 14px, and accent and grey colours meet the WCAG AA contrast level
+- "Verified" and "Validated" labels replaced with plain ones; API result shown as 50 ms instead of 40 ms
+- Chat button is an icon on phones
+
+### Removed
+- Skill percentages, which were self-ratings
+
+### Added earlier, after v0.4
 - Pine Labs: specific work added to the site and resume; Vantiva resume points shortened to keep it on one page
 - Lisa: daily limit of 200 questions across all visitors
 - Lisa: knows the skills list, project highlights and technologies, and that the AI agent was a freelance project

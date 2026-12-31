@@ -16,7 +16,6 @@ export function buildSystemPrompt(): string {
         `- ${p.title}${p.context ? ` (${p.context})` : ''}: ${p.description}\n  Highlights: ${p.metrics.join('; ')}\n  Technologies: ${p.technologies.join(', ')}`,
     )
     .join('\n');
-  // The percentages on the page are self-ratings, so Lisa isn't given them.
   const skillText = skillCategories
     .map((c) => `- ${c.title}: ${c.skills.map((s) => (s.tags ? `${s.name} (${s.tags.join(', ')})` : s.name)).join('; ')}`)
     .join('\n');

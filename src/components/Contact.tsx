@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
-import { ExternalLink, Send, Check, Copy, FileText, Mail } from 'lucide-react';
+import { ExternalLink, Send, Check, Copy, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/neu/button';
 import { Input } from '@/components/ui/neu/input';
 import { Textarea } from '@/components/ui/neu/textarea';
@@ -12,12 +12,14 @@ interface ContactProps {
 
 export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
   const [copied, setCopied] = useState(false);
-  const [formSubmitted, setFormSubmitted] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     message: ''
   });
+
+  const sendsDirectly = Boolean(PORTFOLIO_DATA.personal.contactFormKey);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(PORTFOLIO_DATA.personal.email);
@@ -25,40 +27,51 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
     setTimeout(() => setCopied(false), 2500);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    
-    // Construct pre-filled email to deliver message straight to user's inbox
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${formData.name}`);
-    const body = encodeURIComponent(
-      `Hi Abhinandan,\n\n${formData.message}\n\n---\nFrom: ${formData.name}\nEmail: ${formData.email}`
-    );
-    const mailtoUrl = `mailto:${PORTFOLIO_DATA.personal.email}?subject=${subject}&body=${body}`;
+    const { contactFormKey, email } = PORTFOLIO_DATA.personal;
+    const subject = `Portfolio message from ${formData.name}`;
 
-    // Open user's default email client
-    window.open(mailtoUrl, '_blank');
+    if (!contactFormKey) {
+      const body = `${formData.message}\n\n${formData.name}\n${formData.email}`;
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
 
-    setFormSubmitted(true);
-    setTimeout(() => {
-      setFormSubmitted(false);
+    // Hidden from people. Only bots tick it, and Web3Forms drops those messages.
+    const botcheck = new FormData(e.currentTarget).get('botcheck') === 'on';
+    setStatus('sending');
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ access_key: contactFormKey, subject, ...formData, botcheck }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || `HTTP ${response.status}`);
+      setStatus('sent');
       setFormData({ name: '', email: '', message: '' });
-    }, 5000);
+    } catch (error) {
+      // The visitor's text stays in the form so nothing is lost.
+      console.error('Contact form:', error);
+      setStatus('failed');
+    }
   };
 
   return (
-    <section id="contact" className="py-20 relative">
+    <section id="contact" className="py-12 sm:py-20 relative">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Section Header */}
         <div className="space-y-2">
-          <div className="text-xs font-mono text-accent uppercase tracking-wider">
-            Initiate Conversation
+          <div className="text-xs font-mono text-accent-ink uppercase tracking-wider">
+            Contact
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-snow tracking-tight">
             Get In Touch
           </h2>
           <p className="text-stone-600 dark:text-mist text-sm max-w-xl">
-            Whether you want to discuss data pipelines, low-latency architectures, or Gen AI agent systems — I'd love to connect.
+            Hiring, or want to talk databases, payments or data pipelines? I'd like to hear from you.
           </p>
         </div>
 
@@ -92,15 +105,15 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
             {/* Resume Card (Clean & Professional) */}
             <div className="editorial-card rounded-xl p-6 space-y-3 border-accent/30">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono uppercase text-accent font-semibold flex items-center gap-1.5">
+                <span className="text-xs font-mono uppercase text-accent-ink font-semibold flex items-center gap-1.5">
                   <FileText className="w-3.5 h-3.5" /> Resume (PDF)
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-600/10 dark:bg-ok/10 text-emerald-800 dark:text-ok border border-emerald-600/20 dark:border-ok/20 font-semibold">
-                  Official PDF
+                <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-600/10 dark:bg-ok/10 text-emerald-800 dark:text-ok border border-emerald-600/20 dark:border-ok/20 font-semibold">
+                  One page
                 </span>
               </div>
-              <p className="text-xs text-stone-600 dark:text-mist leading-relaxed">
-                Access the verified PDF copy directly or open the interactive reader.
+              <p className="text-sm text-stone-600 dark:text-mist leading-relaxed">
+                Open the PDF, or read it here on the page.
               </p>
               <div className="flex items-center gap-2 pt-1">
                 <Button asChild variant="accent" size="lg" className="flex-1 font-mono text-xs font-semibold">
@@ -110,7 +123,7 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
                   </a>
                 </Button>
                 <Button onClick={onOpenResume} size="icon-lg" title="Quick View" aria-label="Quick view of resume">
-                  <FileText className="size-4 text-accent" />
+                  <FileText className="size-4 text-accent-ink" />
                 </Button>
               </div>
             </div>
@@ -143,24 +156,19 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
           <div className="md:col-span-7 editorial-card rounded-xl p-6 sm:p-8">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-bold text-stone-900 dark:text-snow">
-                Send a Direct Message
+                Send a message
               </h3>
-              <span className="text-[11px] font-mono text-stone-500 dark:text-dim flex items-center gap-1">
-                <Mail className="w-3 h-3 text-accent" />
-                Routes to sabhinandan403@gmail.com
-              </span>
             </div>
 
-            {formSubmitted ? (
-              <div className="p-6 rounded-xl bg-emerald-600/10 dark:bg-ok/10 border border-emerald-600/30 dark:border-ok/30 text-center space-y-2">
+            {status === 'sent' ? (
+              <div role="status" className="p-6 rounded-xl bg-emerald-600/10 dark:bg-ok/10 border border-emerald-600/30 dark:border-ok/30 text-center space-y-2">
                 <Check className="w-8 h-8 text-emerald-700 dark:text-ok mx-auto" />
-                <h4 className="text-sm font-semibold text-stone-900 dark:text-snow">Email Client Opened!</h4>
-                <p className="text-xs text-stone-600 dark:text-mist">
-                  Your message has been composed directly to <strong>sabhinandan403@gmail.com</strong>. I will get back to you promptly!
-                </p>
+                <h4 className="text-sm font-semibold text-stone-900 dark:text-snow">Message sent</h4>
+                <p className="text-sm text-stone-600 dark:text-mist">Thanks for writing. I&apos;ll reply by email.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
+                <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden="true" />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label htmlFor="contact-name" className="text-xs font-mono text-stone-600 dark:text-mist">Your Name</label>
@@ -190,7 +198,7 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-message" className="text-xs font-mono text-stone-600 dark:text-mist">Message / Inquiries</label>
+                  <label htmlFor="contact-message" className="text-xs font-mono text-stone-600 dark:text-mist">Message</label>
                   <Textarea
                       id="contact-message"
                       rows={4}
@@ -201,10 +209,21 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
                     />
                 </div>
 
-                <Button type="submit" variant="accent" size="lg" className="w-full font-mono text-xs font-semibold">
+                <Button type="submit" variant="accent" size="lg" disabled={status === 'sending'} className="w-full font-mono text-xs font-semibold">
                   <Send className="size-3.5" />
-                  Send Message
+                  {!sendsDirectly ? 'Open in your email app' : status === 'sending' ? 'Sending...' : 'Send message'}
                 </Button>
+
+                {status === 'failed' && (
+                  <p role="alert" className="text-sm text-red-700 dark:text-red-400">
+                    That didn&apos;t send. Please try again, or email {PORTFOLIO_DATA.personal.email}.
+                  </p>
+                )}
+                <p className="text-sm text-stone-500 dark:text-mist">
+                  {sendsDirectly
+                    ? 'Delivered to my inbox by Web3Forms. Your email is only used to reply.'
+                    : 'This opens a draft in your email app. No app? Copy my address instead.'}
+                </p>
               </form>
             )}
           </div>

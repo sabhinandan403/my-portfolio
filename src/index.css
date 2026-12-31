@@ -9,10 +9,13 @@
 
   /* Brand */
   --color-accent: #5e6ad2;
-  --color-accent-hover: #6875e3;
+  --color-accent-hover: #5561c8;
+  /* The brand colour as text. Lighter or darker by theme so it stays readable. */
+  --color-accent-ink: var(--accent-ink);
   --color-ok: #4eba6f;
 
   /* Light theme */
+  --color-stone-500: #6f6862; /* A little darker than Tailwind's, for contrast on the cream page */
   --color-canvas: #faf7f2;
   --color-line: #e8e2d5;
 
@@ -21,8 +24,8 @@
   --color-night-surface: #101114;
   --color-night-raised: #16181d;
   --color-snow: #ededef;
-  --color-mist: #8a8f98;
-  --color-dim: #62666d;
+  --color-mist: #a3a8b1;
+  --color-dim: #8f949d;
 }
 
 @layer base {
@@ -31,11 +34,13 @@
   }
 
   html.dark {
+    --accent-ink: #9aa3f0;
     background-color: #08090A;
-    color: #8A8F98;
+    color: var(--color-mist);
   }
 
   html:not(.dark) {
+    --accent-ink: #4651b8;
     background-color: #FAF7F2;
     color: #57534E;
   }
@@ -50,7 +55,7 @@
 
   html.dark body {
     background-color: #08090A;
-    color: #8A8F98;
+    color: var(--color-mist);
   }
 
   html:not(.dark) body {

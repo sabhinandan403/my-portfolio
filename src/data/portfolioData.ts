@@ -8,6 +8,8 @@ export interface Project {
   metrics: string[];
   /** Label at the top right of the card. Defaults to "Enterprise System". */
   context?: string;
+  /** Already told as a case study in Deliverables, so the Projects section skips it. */
+  inDeliverables?: boolean;
   technologies: string[];
   featured: boolean;
   githubUrl?: string;
@@ -31,26 +33,28 @@ export interface Experience {
 export interface SkillCategory {
   title: string;
   icon: string;
-  skills: { name: string; level: number; tags?: string[] }[];
+  skills: { name: string; tags?: string[] }[];
 }
 
 export const PORTFOLIO_DATA = {
   personal: {
     name: "Abhinandan Kumar",
-    title: "Full Stack Data Engineer & AI Agent Enthusiast",
+    title: "Database & Data Engineer",
     location: "India",
     email: "sabhinandan403@gmail.com",
     linkedin: "https://www.linkedin.com/in/abhinandan-kumar-611a64192/",
     github: "https://github.com/sabhinandan403",
     resumeUrl: "./Abhinandan_Kumar_Resume.pdf",
+    /** Web3Forms access key (safe to publish). While empty, the form opens the visitor's email app. */
+    contactFormKey: "",
     summary: `Database Engineer at Pine Labs, working on payment transactions and settlements, with 3+ years of experience across SQL, ETL/ELT pipelines, cloud data platforms and data-driven applications. Hands-on with Snowflake and dbt for staged-to-mart transformations, incremental processing and analytical data modeling, and with PySpark/Databricks for IoT telemetry pipelines. Strong SQL foundation across Snowflake, SQL Server and PostgreSQL, with experience supporting production data workflows, performance investigation, reporting and application integration.`
   },
   
   metrics: [
-    { label: "Daily Telemetry Events", value: "10,000+", subtext: "PySpark & Databricks" },
-    { label: "API Latency Reduction", value: "7s → 40ms", subtext: "In-Memory Caching & Kafka" },
-    { label: "Facility Sites Monitored", value: "50+", subtext: "LoRa & Zigbee Device SLAs" },
-    { label: "System Uptime SLA", value: "~99%", subtext: "Power BI & AWS Lambda Reports" }
+    { label: "Payment transactions a day", value: "Millions", subtext: "SQL Server at Pine Labs" },
+    { label: "API response time", value: "7s → 50ms", subtext: "Kafka & in-memory caching" },
+    { label: "Telemetry events a day", value: "10,000+", subtext: "PySpark & Databricks" },
+    { label: "Sites with on-demand reports", value: "50+", subtext: "AWS Lambda" }
   ],
 
   experiences: [
@@ -133,6 +137,7 @@ export const PORTFOLIO_DATA = {
     {
       id: "snowflake-dbt-analytics",
       title: "Snowflake & dbt Staged-to-Mart Analytics Lakehouse",
+      inDeliverables: true,
       category: "Data Engineering",
       tagline: "End-to-end ELT with incremental processing, surrogate-key modeling & Streams/Tasks",
       description: "A production-grade analytical data platform built on Snowflake and dbt. Ingests raw multi-source data through external stages and COPY INTO, running automated Streams & Tasks for incremental transformation into staging, intermediate, and dimensional business mart layers.",
@@ -145,6 +150,7 @@ export const PORTFOLIO_DATA = {
     {
       id: "telemetry-lakehouse",
       title: "IoT Telemetry Lakehouse & Automated SLA Pipeline",
+      inDeliverables: true,
       category: "Data Engineering",
       tagline: "High-throughput PySpark & Databricks pipeline with AWS Lambda & Power BI",
       description: "Automated telemetry processing engine handling 10,000+ daily IoT telemetry data points. Computes router and Wi-Fi mesh uptime, detects connectivity anomalies across LoRa and Zigbee sensors, and powers on-demand Excel reports via AWS Lambda and live Power BI dashboards.",
@@ -198,50 +204,50 @@ export const PORTFOLIO_DATA = {
       title: "Data Platforms & Databases",
       icon: "Database",
       skills: [
-        { name: "Snowflake", level: 95, tags: ["Virtual Warehouses", "Stages", "COPY INTO", "Streams & Tasks"] },
-        { name: "MS SQL Server", level: 90, tags: ["T-SQL", "Stored Procedures", "Triggers", "Views", "CTEs"] },
-        { name: "PostgreSQL", level: 90, tags: ["Complex Queries", "Indexes", "PL/pgSQL", "Cursors"] },
-        { name: "Databricks & Delta Lake", level: 90, tags: ["PySpark", "Unity Catalog", "Lakehouse"] }
+        { name: "Snowflake", tags: ["Virtual Warehouses", "Stages", "COPY INTO", "Streams & Tasks"] },
+        { name: "MS SQL Server", tags: ["T-SQL", "Stored Procedures", "Triggers", "Views", "CTEs"] },
+        { name: "PostgreSQL", tags: ["Complex Queries", "Indexes", "PL/pgSQL", "Cursors"] },
+        { name: "Databricks & Delta Lake", tags: ["PySpark", "Unity Catalog", "Lakehouse"] }
       ]
     },
     {
       title: "Snowflake & Advanced SQL",
       icon: "Layers",
       skills: [
-        { name: "Snowflake SQL & Architecture", level: 95, tags: ["Query Profiling", "Virtual Warehouses", "MERGE Patterns"] },
-        { name: "T-SQL & Stored Procedures", level: 92, tags: ["Window Functions", "Multi-table Joins", "Archival & Retention"] },
-        { name: "Database Views & Functions", level: 90, tags: ["CTE-based Transforms", "Performance Tuning"] }
+        { name: "Snowflake SQL & Architecture", tags: ["Query Profiling", "Virtual Warehouses", "MERGE Patterns"] },
+        { name: "T-SQL & Stored Procedures", tags: ["Window Functions", "Multi-table Joins", "Archival & Retention"] },
+        { name: "Database Views & Functions", tags: ["CTE-based Transforms", "Performance Tuning"] }
       ]
     },
     {
       title: "Data Engineering & Modeling",
       icon: "Cpu",
       skills: [
-        { name: "dbt (data build tool)", level: 95, tags: ["Staging", "Intermediate", "Mart Layers", "Surrogate Keys"] },
-        { name: "ETL / ELT Pipelines", level: 95, tags: ["Incremental Processing", "Scheduled Tasks", "Data Quality"] },
-        { name: "Dimensional Modeling", level: 92, tags: ["Fact & Dimension Tables", "Star Schema", "Business Keys"] },
-        { name: "PySpark", level: 90, tags: ["Telemetry Ingestion", "DataFrames", "Spark Tuning"] }
+        { name: "dbt (data build tool)", tags: ["Staging", "Intermediate", "Mart Layers", "Surrogate Keys"] },
+        { name: "ETL / ELT Pipelines", tags: ["Incremental Processing", "Scheduled Tasks", "Data Quality"] },
+        { name: "Dimensional Modeling", tags: ["Fact & Dimension Tables", "Star Schema", "Business Keys"] },
+        { name: "PySpark", tags: ["Telemetry Ingestion", "DataFrames", "Spark Tuning"] }
       ]
     },
     {
       title: "Programming, Cloud & Messaging",
       icon: "Server",
       skills: [
-        { name: "Python", level: 92, tags: ["FastAPI", "Data Pipelines", "OOP", "AsyncIO"] },
-        { name: "SQL (ANSI, T-SQL, Snowflake)", level: 95, tags: ["Advanced Joins", "Partitioning", "Execution Plans"] },
-        { name: "AWS (S3 & Lambda)", level: 88, tags: ["Serverless Reporting", "Event Triggers", "Cloud Storage"] },
-        { name: "Apache Kafka & RabbitMQ", level: 85, tags: ["Message Queues", "Streaming", "In-Memory Caching"] },
-        { name: "Node.js & FastAPI", level: 88, tags: ["Low-Latency APIs", "RBAC/ABAC", "REST"] }
+        { name: "Python", tags: ["FastAPI", "Data Pipelines", "OOP", "AsyncIO"] },
+        { name: "SQL (ANSI, T-SQL, Snowflake)", tags: ["Advanced Joins", "Partitioning", "Execution Plans"] },
+        { name: "AWS (S3 & Lambda)", tags: ["Serverless Reporting", "Event Triggers", "Cloud Storage"] },
+        { name: "Apache Kafka & RabbitMQ", tags: ["Message Queues", "Streaming", "In-Memory Caching"] },
+        { name: "Node.js & FastAPI", tags: ["Low-Latency APIs", "RBAC/ABAC", "REST"] }
       ]
     },
     {
       title: "Analytics, Dev Tools & DevOps",
       icon: "BarChart3",
       skills: [
-        { name: "Power BI", level: 88, tags: ["Real-time Dashboards", "DAX", "Executive Metrics"] },
-        { name: "Git & Azure DevOps", level: 90, tags: ["Version Control", "CI/CD", "Branching"] },
-        { name: "Databricks Unity Catalog", level: 85, tags: ["Governance", "Lineage", "Access Control"] },
-        { name: "Snowsight, TOAD & SQL Developer", level: 90, tags: ["Query Profiling", "Worksheets", "Schema Debugging"] }
+        { name: "Power BI", tags: ["Real-time Dashboards", "DAX", "Executive Metrics"] },
+        { name: "Git & Azure DevOps", tags: ["Version Control", "CI/CD", "Branching"] },
+        { name: "Databricks Unity Catalog", tags: ["Governance", "Lineage", "Access Control"] },
+        { name: "Snowsight, TOAD & SQL Developer", tags: ["Query Profiling", "Worksheets", "Schema Debugging"] }
       ]
     }
   ] as SkillCategory[],

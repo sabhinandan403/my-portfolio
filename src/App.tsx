@@ -17,7 +17,7 @@ export function AppContent() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-canvas dark:bg-night text-stone-600 dark:text-mist selection:bg-accent/25 selection:text-accent relative transition-colors duration-300">
+    <div className="min-h-screen bg-canvas dark:bg-night text-stone-600 dark:text-mist selection:bg-accent/25 selection:text-accent-ink relative transition-colors duration-300">
       
       {/* Top Floating Glassmorphic Navbar with Sun/Moon Theme Toggle */}
       <Navbar onOpenResume={() => setIsResumeOpen(true)} />
@@ -32,11 +32,11 @@ export function AppContent() {
           <Hero onOpenResume={() => setIsResumeOpen(true)} />
         </section>
 
-        {/* System Design & Case Studies */}
-        <ArchitectureShowcase />
-
         {/* Experience Chronology */}
         <Experience />
+
+        {/* System Design & Case Studies */}
+        <ArchitectureShowcase />
 
         {/* Projects Showcase */}
         <Projects />

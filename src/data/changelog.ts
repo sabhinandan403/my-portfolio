@@ -7,6 +7,17 @@ export interface Release {
 /** Newest first. The footer shows the first entry as the current version. */
 export const RELEASES: Release[] = [
   {
+    version: 'v0.5',
+    date: 'Dec 2026',
+    changes: [
+      'New headline, with my payments work at Pine Labs first',
+      'Shorter page: case studies are no longer repeated, and long job lists open on request',
+      'Larger text and stronger contrast in both themes',
+      'Removed self-rated skill percentages',
+      'Smaller chat button on phones, and a preview image for shared links',
+    ],
+  },
+  {
     version: 'v0.4',
     date: 'Dec 2026',
     changes: [
