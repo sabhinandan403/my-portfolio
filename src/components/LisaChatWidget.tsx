@@ -167,7 +167,7 @@ export const LisaChatWidget: React.FC = () => {
       
       {/* Expanded Chat Window */}
       {isOpen ? (
-        <div className="w-[90vw] sm:w-[390px] h-[520px] bg-white dark:bg-night-surface border border-line dark:border-white/[0.12] rounded-xl shadow-2xl flex flex-col overflow-hidden transition-all">
+        <div className="w-[90vw] sm:w-[390px] h-[520px] neu neu-card neu-float flex flex-col overflow-hidden">
           
           {/* Header */}
           <div className="px-4 py-3 bg-canvas dark:bg-night border-b border-line dark:border-white/[0.08] flex items-center justify-between">
@@ -208,12 +208,12 @@ export const LisaChatWidget: React.FC = () => {
           </div>
 
           {/* Quick Questions Pill Carousel */}
-          <div className="px-3 py-2 bg-canvas/80 dark:bg-night/60 border-b border-line/70 dark:border-white/[0.04] overflow-x-auto whitespace-nowrap flex gap-1.5 [scrollbar-width:none]">
+          <div className="px-3 py-3 border-b border-line dark:border-white/[0.06] overflow-x-auto whitespace-nowrap flex gap-2.5 [scrollbar-width:none]">
             {samplePrompts.map((prompt, idx) => (
               <button
                 key={idx}
                 onClick={() => handleAsk(prompt)}
-                className="text-xs font-mono px-2.5 py-1 rounded-full bg-white dark:bg-white/[0.04] border border-line dark:border-white/[0.08] text-stone-600 dark:text-mist hover:text-stone-900 dark:hover:text-snow hover:border-accent/40 transition-colors shrink-0 cursor-pointer "
+                className="text-xs font-mono px-2.5 py-1 neu neu-chip neu-convex neu-active-sink [--neu-radius:999px] [--neu-distance:2px] [--neu-blur:5px] text-stone-600 dark:text-mist hover:text-stone-900 dark:hover:text-snow hover:border-accent/40 transition-colors shrink-0 cursor-pointer "
               >
                 {prompt}
               </button>
@@ -221,7 +221,7 @@ export const LisaChatWidget: React.FC = () => {
           </div>
 
           {/* Messages Container */}
-          <div className="flex-1 p-3.5 overflow-y-auto space-y-3 bg-canvas/40 dark:bg-night/40">
+          <div className="flex-1 p-3.5 overflow-y-auto space-y-3">
             {messages.map((msg) => (
               <div
                 key={msg.id}
@@ -235,10 +235,10 @@ export const LisaChatWidget: React.FC = () => {
 
                 <div className="max-w-[85%] space-y-1">
                   <div
-                    className={`p-2.5 rounded-xl text-xs leading-relaxed ${
+                    className={`p-2.5 text-xs leading-relaxed ${
  msg.sender === 'user'
-                        ? 'bg-accent text-white font-medium'
-                        : 'bg-white dark:bg-night-raised border border-line dark:border-white/[0.08] text-stone-800 dark:text-snow  dark:shadow-none'
+                        ? 'rounded-xl bg-accent text-white font-medium'
+                        : 'neu neu-tile text-stone-800 dark:text-snow'
                     }`}
                   >
                     {msg.text}

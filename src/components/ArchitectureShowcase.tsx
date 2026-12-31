@@ -170,7 +170,7 @@ export const ArchitectureShowcase: React.FC = () => {
   }, [activeDeliverableId, isAutoPlaying, currentDeliverable.stages.length]);
 
   return (
-    <section id="architectures" className="py-12 sm:py-20 relative border-y border-line dark:border-white/[0.08]">
+    <section id="architectures" className="py-12 sm:py-20 relative ">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         
         {/* Section Header */}
@@ -210,7 +210,7 @@ export const ArchitectureShowcase: React.FC = () => {
         {/* Main Deliverable Card */}
         {deliverables.map((item) => (
         <TabsContent key={item.id} value={item.id}>
-        <div className="editorial-card rounded-xl p-5 sm:p-7 space-y-6 transition-all duration-200">
+        <div className="neu neu-card p-5 sm:p-7 space-y-6 transition-all duration-200">
           
           {/* Card Top Information */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-line dark:border-white/[0.08]">
@@ -227,7 +227,7 @@ export const ArchitectureShowcase: React.FC = () => {
             </div>
 
             {/* Metric KPI Box */}
-            <div className="bg-canvas dark:bg-night rounded-lg p-2.5 border border-line dark:border-white/[0.08] flex items-center gap-3 shrink-0 font-mono">
+            <div className="neu-pressed neu-well p-3 flex items-center gap-3 shrink-0 font-mono">
               {currentDeliverable.kpiBefore && (
                 <>
                   <div>
@@ -261,7 +261,6 @@ export const ArchitectureShowcase: React.FC = () => {
               {currentDeliverable.stages.map((stage, idx) => {
                 const Icon = stage.icon;
                 const isCurrent = activeStageIdx === idx;
-                const isPast = activeStageIdx > idx;
 
                 return (
                   <div
@@ -276,12 +275,8 @@ export const ArchitectureShowcase: React.FC = () => {
                         selectStage(idx);
                       }
                     }}
-                    className={`border rounded-lg p-4 flex flex-col justify-between min-h-[160px] transition-all duration-300 cursor-pointer relative ${
- isCurrent
-                        ? 'border-accent bg-indigo-50/70 dark:bg-night-raised shadow-md shadow-accent/15 ring-1 ring-accent/50 scale-[1.01]'
-                        : isPast
-                          ? 'border-line dark:border-white/[0.12] bg-canvas dark:bg-night-surface'
-                          : 'border-line dark:border-white/[0.06] bg-white dark:bg-night/60 hover:bg-canvas dark:hover:bg-night-surface'
+                    className={`p-4 neu-tile flex flex-col justify-between min-h-[160px] cursor-pointer relative ${
+ isCurrent ? 'neu-pressed neu-selected' : 'neu neu-convex neu-active-sink'
                     }`}
                   >
                     <div className="space-y-2">
@@ -289,7 +284,7 @@ export const ArchitectureShowcase: React.FC = () => {
                         <span className={`text-xs font-mono font-bold ${isCurrent ? 'text-accent-ink' : 'text-stone-600 dark:text-mist'}`}>
                           {stage.phase}
                         </span>
-                        <div className={`p-1 rounded ${isCurrent ? 'bg-accent/20 text-accent-ink' : 'bg-stone-100 dark:bg-white/[0.04] text-stone-500 dark:text-dim'}`}>
+                        <div className={`p-1 rounded ${isCurrent ? 'bg-accent/20 text-accent-ink' : 'text-stone-500 dark:text-dim'}`}>
                           <Icon className="w-3.5 h-3.5" />
                         </div>
                       </div>
@@ -307,7 +302,7 @@ export const ArchitectureShowcase: React.FC = () => {
                       <span className={`text-xs font-mono px-2 py-0.5 rounded ${
  isCurrent
                           ? 'bg-accent/15 text-accent-ink font-semibold border border-accent/30'
-                          : 'bg-stone-100 dark:bg-white/[0.04] text-stone-600 dark:text-mist'
+                          : 'text-stone-600 dark:text-mist'
                       }`}>
                         {stage.highlight}
                       </span>
@@ -322,7 +317,7 @@ export const ArchitectureShowcase: React.FC = () => {
 
             {/* Smooth Connected Process Progress Rail */}
             <div className="pt-2 space-y-1.5">
-              <div className="relative h-1.5 bg-line dark:bg-night rounded-full border border-line dark:border-white/[0.08] overflow-hidden flex items-center">
+              <div className="relative h-2.5 neu-groove overflow-hidden flex items-center">
                 <div
                   className="h-full bg-linear-to-r from-accent to-accent-hover rounded-full transition-all duration-300 relative shadow-xs shadow-accent/50"
                   style={{ width: `${((activeStageIdx + 1) / 3) * 100}%` }}
@@ -362,15 +357,15 @@ export const ArchitectureShowcase: React.FC = () => {
               {currentDeliverable.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="text-xs font-mono px-2.5 py-0.5 rounded-md bg-canvas dark:bg-night border border-line dark:border-white/[0.08] text-stone-700 dark:text-snow"
+                  className="text-xs font-mono px-2.5 py-0.5 neu-pressed neu-chip text-stone-700 dark:text-snow"
                 >
                   {tech}
                 </span>
               ))}
             </div>
 
-            <span className="text-xs font-mono text-emerald-700 dark:text-ok flex items-center gap-1 font-semibold">
-              <CheckCircle2 className="w-3 h-3 text-emerald-700 dark:text-ok" />
+            <span className="text-xs font-mono text-emerald-800 dark:text-ok flex items-center gap-1 font-semibold">
+              <CheckCircle2 className="w-3 h-3 text-emerald-800 dark:text-ok" />
               In production at Vantiva
             </span>
           </div>

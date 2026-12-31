@@ -24,34 +24,37 @@
   /* LOCAL */
   /* Written in oklch: browsers drop the hue of near-grey hex colours, which
      tints every derived shade pink. */
-  --neu-surface: oklch(0.962 0.01 85);
+  --neu-surface: oklch(0.932 0.009 85);
   --neu-accent: #5e6ad2;
   --neu-accent-ink: #4a55b8;
-  --neu-distance: 9px;
-  --neu-blur: 18px;
+  --neu-distance: 6px;
+  --neu-blur: 14px;
   --neu-radius: 0.75rem;
 
   --neu-depth: 1;
-  --neu-shade: 0.09;
+  --neu-shade: 0.14;
   --neu-cap-shade: 0.1; /* LOCAL: softer edge under the selected key */
   --neu-face: 0.02;
   --neu-light-angle: 315deg;
   --neu-corner: round;
-  --neu-alpha: 0.55;
+  --neu-alpha: 0.65;
   --neu-dir: 1;
   --neu-glint: 0.25;
-  --neu-highlight: 0.3;
+  --neu-highlight: 1;
   --neu-ring-width: 2px;
   --neu-ring-offset: 2px;
   --neu-ease-press: 100ms cubic-bezier(0.55, 0.055, 0.675, 0.19);
   --neu-ease-release: 250ms cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 
-/* LOCAL: one step lighter than the page, so the shadows stay visible. */
+/* LOCAL: light enough for a shadow to be darker than the page. */
 .dark {
-  --neu-surface: oklch(0.235 0.014 272);
-  --neu-shade: 0.1;
-  --neu-cap-shade: 0.24;
+  --neu-surface: oklch(0.245 0.013 272);
+  --neu-shade: 0.085;
+  --neu-alpha: 0.8;
+  --neu-highlight: 0.42;
+  --neu-face: 0.022;
+  --neu-cap-shade: 0.3;
   --neu-accent: #8b95ea;
   --neu-knob: #5e6ad2;
   --neu-accent-ink: #ffffff;
@@ -162,6 +165,21 @@
       inset calc(var(--_gx) * -2) calc(var(--_gy) * -2) 2px oklch(from var(--_dark) l c h / calc(alpha * 0.4)),
       inset calc(var(--_gx) * 2) calc(var(--_gy) * 2) 2px oklch(from var(--_light) l c h / calc(alpha * 0.5));
   }
+
+  /* LOCAL: the shapes this site is built from. Each sets its own depth, because
+     the values are inherited by anything nested inside. */
+  .neu-card { --neu-distance: 9px; --neu-blur: 22px; --neu-radius: 1.25rem; --neu-depth: 1; }
+  .neu-tile { --neu-distance: 5px; --neu-blur: 11px; --neu-radius: 0.9rem; --neu-depth: 1; }
+  .neu-well { --neu-distance: 4px; --neu-blur: 9px; --neu-radius: 0.9rem; --neu-depth: 1; }
+  .neu-key { --neu-distance: 5px; --neu-blur: 11px; --neu-radius: 0.75rem; --neu-depth: 1; }
+  .neu-chip { --neu-distance: 1.5px; --neu-blur: 3.5px; --neu-radius: 0.5rem; --neu-depth: 1; }
+  .neu-card, .neu-tile, .neu-well, .neu-chip { border: 1px solid color-mix(in oklch, var(--neu-edge) 9%, transparent); }
+
+  /* Selected: pressed in, with a brand outline so it doesn't rely on shadow. */
+  .neu-selected { border: 1px solid color-mix(in oklch, var(--neu-accent) 65%, transparent); }
+
+  /* Floats over other content, so it also needs an ordinary shadow. */
+  .neu-float { border: 1px solid color-mix(in oklch, var(--neu-edge) 16%, transparent); box-shadow: 0 24px 60px -12px oklch(0 0 0 / 0.45), inset var(--_gx) var(--_gy) 0 var(--_glint); }
 
   .neu-active-sink { transition: box-shadow var(--neu-ease-release); }
   .neu-active-sink:active {

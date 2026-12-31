@@ -12,20 +12,20 @@
   --color-accent-hover: #5561c8;
   /* The brand colour as text. Lighter or darker by theme so it stays readable. */
   --color-accent-ink: var(--accent-ink);
-  --color-ok: #4eba6f;
+  --color-ok: #5cc77d;
 
   /* Light theme */
-  --color-stone-500: #6f6862; /* A little darker than Tailwind's, for contrast on the cream page */
-  --color-canvas: #faf7f2;
-  --color-line: #e8e2d5;
+  --color-stone-500: #625c56; /* A little darker than Tailwind's, for contrast on the cream page */
+  --color-canvas: oklch(0.932 0.009 85); /* Same as --neu-surface: neu needs one material */
+  --color-line: oklch(0.86 0.012 85);
 
   /* Dark theme */
-  --color-night: #08090a;
-  --color-night-surface: #101114;
-  --color-night-raised: #16181d;
+  --color-night: oklch(0.245 0.013 272); /* Same as --neu-surface */
+  --color-night-surface: oklch(0.245 0.013 272);
+  --color-night-raised: oklch(0.29 0.014 272);
   --color-snow: #ededef;
-  --color-mist: #a3a8b1;
-  --color-dim: #8f949d;
+  --color-mist: #b4b9c2;
+  --color-dim: #a4a9b2;
 }
 
 @layer base {
@@ -34,14 +34,14 @@
   }
 
   html.dark {
-    --accent-ink: #9aa3f0;
-    background-color: #08090A;
+    --accent-ink: #aab2f5;
+    background-color: var(--color-night);
     color: var(--color-mist);
   }
 
   html:not(.dark) {
-    --accent-ink: #4651b8;
-    background-color: #FAF7F2;
+    --accent-ink: #3f4aad;
+    background-color: var(--color-canvas);
     color: #57534E;
   }
 
@@ -54,12 +54,12 @@
   }
 
   html.dark body {
-    background-color: #08090A;
+    background-color: var(--color-night);
     color: var(--color-mist);
   }
 
   html:not(.dark) body {
-    background-color: #FAF7F2;
+    background-color: var(--color-canvas);
     color: #57534E;
   }
 
@@ -90,46 +90,16 @@ html:not(.dark) .ambient-glow {
   background-repeat: no-repeat;
 }
 
-/* Linear Sleek Obsidian (Dark) & Warm Beige Card (Light) */
-.editorial-card, .linear-card {
-  border-radius: 0.75rem; /* rounded-xl */
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-html.dark .editorial-card, html.dark .linear-card {
-  background-color: #101114;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-html.dark .editorial-card:hover, html.dark .linear-card:hover {
-  background-color: #16181D;
-  border-color: rgba(255, 255, 255, 0.18);
-  transform: translateY(-1px);
-}
-
-html:not(.dark) .editorial-card, html:not(.dark) .linear-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E8E2D5;
-  box-shadow: 0 1px 3px 0 rgba(28, 25, 23, 0.04), 0 1px 2px -1px rgba(28, 25, 23, 0.04);
-}
-
-html:not(.dark) .editorial-card:hover, html:not(.dark) .linear-card:hover {
-  background-color: #FEFCF9;
-  border-color: #D8D0BF;
-  box-shadow: 0 4px 8px -2px rgba(28, 25, 23, 0.06), 0 2px 4px -2px rgba(28, 25, 23, 0.04);
-  transform: translateY(-1px);
-}
-
 /* Minimal Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 5px;
   height: 5px;
 }
 html.dark ::-webkit-scrollbar-track {
-  background: #08090A;
+  background: var(--color-night);
 }
 html:not(.dark) ::-webkit-scrollbar-track {
-  background: #FAF7F2;
+  background: var(--color-canvas);
 }
 ::-webkit-scrollbar-thumb {
   background: rgba(140, 133, 123, 0.3);

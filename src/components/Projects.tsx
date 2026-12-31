@@ -6,7 +6,7 @@ const projects = PORTFOLIO_DATA.projects.filter((p) => !p.inDeliverables);
 
 export const Projects: React.FC = () => {
   return (
-    <section id="projects" className="py-12 sm:py-20 relative border-b border-line dark:border-white/[0.08]">
+    <section id="projects" className="py-12 sm:py-20 relative">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
         {/* Section Header */}
@@ -30,7 +30,7 @@ export const Projects: React.FC = () => {
           {projects.map((project) => (
             <div
               key={project.id}
-              className="editorial-card rounded-xl p-6 flex flex-col justify-between space-y-6 group"
+              className="neu neu-card p-6 flex flex-col justify-between space-y-6 group"
             >
               {/* Top Details */}
               <div className="space-y-3">
@@ -62,7 +62,7 @@ export const Projects: React.FC = () => {
                     {project.metrics.map((m, idx) => (
                       <span
                         key={idx}
-                        className="text-xs font-mono px-2 py-0.5 rounded bg-canvas dark:bg-night border border-line dark:border-white/[0.06] text-stone-700 dark:text-snow"
+                        className="text-xs font-mono px-2 py-0.5 neu-pressed neu-chip text-stone-700 dark:text-snow"
                       >
                         {m}
                       </span>
@@ -77,7 +77,7 @@ export const Projects: React.FC = () => {
                   {project.technologies.slice(0, 5).map((tech) => (
                     <span
                       key={tech}
-                      className="text-xs font-mono px-2.5 py-0.5 rounded bg-stone-100 dark:bg-white/[0.04] text-stone-600 dark:text-mist"
+                      className="text-xs font-mono px-2.5 py-0.5 neu-pressed neu-chip text-stone-600 dark:text-mist"
                     >
                       {tech}
                     </span>

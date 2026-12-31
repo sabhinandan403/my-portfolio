@@ -72,7 +72,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
           {/* Brand Identity */}
           <div className="flex items-center gap-3 shrink-0">
             <a href="#" className="flex items-center gap-2.5 text-stone-900 dark:text-snow hover:text-accent-ink transition-colors group">
-              <div className="w-7 h-7 rounded-lg bg-white dark:bg-night-raised border border-line dark:border-white/[0.12] flex items-center justify-center font-mono font-bold text-xs text-stone-900 dark:text-snow group-hover:border-accent/60 transition-colors dark:shadow-none">
+              <div className="w-8 h-8 neu neu-tile flex items-center justify-center font-mono font-bold text-xs text-stone-900 dark:text-snow group-hover:border-accent/60 transition-colors">
                 AK
               </div>
               <span className="font-semibold text-xs sm:text-sm tracking-tight">
@@ -93,16 +93,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
                 <a
                   key={link.label}
                   href={link.href}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all duration-150 relative ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-mono relative ${
  isActive
-                      ? 'text-accent-ink dark:text-snow bg-accent/10 dark:bg-white/[0.06] font-semibold'
+                      ? 'neu-pressed neu-chip text-accent-ink dark:text-snow font-semibold'
                       : 'text-stone-600 dark:text-mist hover:text-stone-900 dark:hover:text-snow hover:bg-stone-200/50 dark:hover:bg-white/[0.03]'
                   }`}
                 >
                   {link.label}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-2 right-2 h-[1.5px] bg-accent rounded-full shadow-xs shadow-accent" />
-                  )}
                 </a>
               );
             })}

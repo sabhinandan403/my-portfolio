@@ -56,7 +56,7 @@ export const SkillsMatrix: React.FC = () => {
         {/* Selected Skill Category Card */}
         {PORTFOLIO_DATA.skillCategories.map((cat) => (
         <TabsContent key={cat.title} value={tabId(cat.title)}>
-        <div className="editorial-card rounded-xl p-6 sm:p-8 space-y-6">
+        <div className="neu neu-card p-6 sm:p-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-line dark:border-white/[0.08]">
             <h3 className="text-lg font-bold text-stone-900 dark:text-snow flex items-center gap-2">
               <span>{activeCategory.title}</span>
@@ -71,7 +71,7 @@ export const SkillsMatrix: React.FC = () => {
             {activeCategory.skills.map((skill) => (
               <div
                 key={skill.name}
-                className="p-4 rounded-lg bg-canvas dark:bg-night border border-line dark:border-white/[0.06] space-y-2.5"
+                className="p-4 neu-pressed neu-well space-y-2.5"
               >
                 <h4 className="text-sm font-semibold text-stone-900 dark:text-snow">{skill.name}</h4>
 
@@ -81,7 +81,7 @@ export const SkillsMatrix: React.FC = () => {
                     {skill.tags.map((t) => (
                       <span
                         key={t}
-                        className="text-xs font-mono px-2 py-0.5 rounded bg-white dark:bg-white/[0.04] text-stone-600 dark:text-mist border border-line dark:border-transparent"
+                        className="text-xs font-mono px-2 py-0.5 neu-pressed neu-chip text-stone-600 dark:text-mist"
                       >
                         {t}
                       </span>

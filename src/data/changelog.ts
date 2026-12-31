@@ -7,6 +7,16 @@ export interface Release {
 /** Newest first. The footer shows the first entry as the current version. */
 export const RELEASES: Release[] = [
   {
+    version: 'v0.6',
+    date: 'Dec 2026',
+    changes: [
+      'Soft raised cards across the whole site, not only the buttons and the theme switch',
+      'The selected job and project stage now look pressed in, like a key',
+      'Skill tags and headline numbers sit in small wells',
+      'Dark theme is a little lighter, so the shadows are visible',
+    ],
+  },
+  {
     version: 'v0.5',
     date: 'Dec 2026',
     changes: [
