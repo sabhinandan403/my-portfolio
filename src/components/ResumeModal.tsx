@@ -37,9 +37,9 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               <FileText className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-semibold text-stone-900 dark:text-snow text-sm sm:text-base">
-                Abhinandan Kumar — Resume
-              </h3>
+              <h2 className="max-w-none font-semibold text-stone-900 dark:text-snow text-sm sm:text-base">
+                Resume
+              </h2>
               <p className="text-sm text-stone-500 dark:text-mist font-mono">
                 {PORTFOLIO_DATA.personal.title}
               </p>
@@ -82,9 +82,9 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           
           {/* Header */}
           <div className="text-center space-y-1.5 border-b border-line dark:border-white/[0.08] pb-5">
-            <h1 className="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-snow tracking-tight">
+            <p className="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-snow tracking-tight">
               {PORTFOLIO_DATA.personal.name}
-            </h1>
+            </p>
             <div className="text-accent-ink font-mono text-xs font-semibold">
               {PORTFOLIO_DATA.personal.title}
             </div>
@@ -117,9 +117,9 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
           {/* Professional Summary */}
           <div className="space-y-1.5">
-            <h4 className="text-xs font-mono uppercase tracking-wider text-accent-ink font-semibold border-b border-line dark:border-white/[0.06] pb-1">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-accent-ink font-semibold border-b border-line dark:border-white/[0.06] pb-1">
               Professional Summary
-            </h4>
+            </h3>
             <p className="text-sm text-stone-600 dark:text-mist leading-relaxed">
               {PORTFOLIO_DATA.personal.summary}
             </p>
@@ -127,9 +127,9 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
           {/* Skills & Technologies */}
           <div className="space-y-2">
-            <h4 className="text-xs font-mono uppercase tracking-wider text-accent-ink font-semibold border-b border-line dark:border-white/[0.06] pb-1">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-accent-ink font-semibold border-b border-line dark:border-white/[0.06] pb-1">
               Skills &amp; Technologies
-            </h4>
+            </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               <div className="p-2.5 rounded-lg bg-canvas dark:bg-night border border-line dark:border-white/[0.06]">
                 <span className="text-stone-500 dark:text-dim font-mono">Data Platforms: </span>
@@ -152,9 +152,9 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
           {/* Work Experience */}
           <div className="space-y-4">
-            <h4 className="text-xs font-mono uppercase tracking-wider text-accent-ink font-semibold border-b border-line dark:border-white/[0.06] pb-1">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-accent-ink font-semibold border-b border-line dark:border-white/[0.06] pb-1">
               Work Experience
-            </h4>
+            </h3>
 
             {PORTFOLIO_DATA.experiences.map((exp) => (
               <div key={exp.id} className="space-y-1.5">
@@ -180,9 +180,9 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           {/* Certifications & Education */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
             <div className="space-y-1.5">
-              <h4 className="text-xs font-mono uppercase tracking-wider text-accent-ink font-semibold border-b border-line dark:border-white/[0.06] pb-1">
+              <h3 className="text-xs font-mono uppercase tracking-wider text-accent-ink font-semibold border-b border-line dark:border-white/[0.06] pb-1">
                 Certifications
-              </h4>
+              </h3>
               <ul className="space-y-1 pl-4 list-disc text-sm text-stone-600 dark:text-mist marker:text-accent-ink">
                 {PORTFOLIO_DATA.certifications.map((c, cIdx) => (
                   <li key={cIdx}>
@@ -193,9 +193,9 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             </div>
 
             <div className="space-y-1.5">
-              <h4 className="text-xs font-mono uppercase tracking-wider text-accent-ink font-semibold border-b border-line dark:border-white/[0.06] pb-1">
+              <h3 className="text-xs font-mono uppercase tracking-wider text-accent-ink font-semibold border-b border-line dark:border-white/[0.06] pb-1">
                 Education
-              </h4>
+              </h3>
               <div className="text-xs space-y-0.5">
                 <div className="font-medium text-stone-900 dark:text-snow">{PORTFOLIO_DATA.education.degree}</div>
                 <div className="text-stone-500 dark:text-mist font-mono">{PORTFOLIO_DATA.education.institution} ({PORTFOLIO_DATA.education.duration})</div>

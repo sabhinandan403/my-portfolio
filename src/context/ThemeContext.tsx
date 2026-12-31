@@ -1,6 +1,9 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useLayoutEffect, useState } from 'react';
 
 type Theme = 'dark' | 'light';
+
+/** New key in v0.7, so everyone first sees the new day design. */
+const STORAGE_KEY = 'ak_portfolio_theme_v7';
 
 interface ThemeContextType {
   theme: Theme;
@@ -11,19 +14,20 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setTheme] = useState<Theme>(() => {
-    const saved = localStorage.getItem('ak_portfolio_theme');
+    const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === 'light' || saved === 'dark') return saved;
-    return 'dark'; // Default to Linear Obsidian Dark theme
+    return 'light';
   });
 
-  useEffect(() => {
+  // Before other effects, because the machine reads its colours from the page.
+  useLayoutEffect(() => {
     const root = document.documentElement;
     if (theme === 'dark') {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
     }
-    localStorage.setItem('ak_portfolio_theme', theme);
+    localStorage.setItem(STORAGE_KEY, theme);
   }, [theme]);
 
   const toggleTheme = () => {

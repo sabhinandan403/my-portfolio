@@ -2,6 +2,25 @@
 
 The short version for visitors is in `src/data/changelog.ts`.
 
+## v0.7 - December 2026
+
+v0.6, a stronger neu look, was built but never released.
+
+### Added
+- Payment sorting machine on the first screen (`src/lib/sorter.ts`, `src/components/Machine.tsx`). Visitors send a payment, a duplicate or a wrong amount. All payments are made up
+- 7 seconds against 50 milliseconds, timed for real in the browser
+- Toy version of the AI agent, with made-up data, that refuses to delete anything
+- Day and night colours in `src/styles/site.css`. Everyone starts in day
+
+### Changed
+- New design for every section, the resume window and Lisa. Lisa's answers and Worker code are unchanged
+- One typeface, Anek Latin, served from the site instead of Google Fonts
+- Case studies rewritten as before, what I built, and now
+
+### Removed
+- neu components and theme, and the `radix-ui`, `class-variance-authority`, `clsx` and `tailwind-merge` packages
+- Journey rail
+
 ## v0.5 - December 2026
 
 ### Added
