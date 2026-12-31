@@ -1,140 +1,24 @@
 @import "tailwindcss";
-@import "./styles/neu-theme.css";
+@import "@fontsource-variable/anek-latin/standard.css";
+@import "./styles/site.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Used by the resume window, which is still built with Tailwind classes. */
 @theme {
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
-
-  /* Brand */
-  --color-accent: #5e6ad2;
-  --color-accent-hover: #5561c8;
-  /* The brand colour as text. Lighter or darker by theme so it stays readable. */
+  --font-sans: 'Anek Latin Variable', system-ui, sans-serif;
+  --font-mono: 'Anek Latin Variable', system-ui, sans-serif;
+  --color-accent: #33103f;
+  --color-accent-hover: #4c1b5d;
   --color-accent-ink: var(--accent-ink);
-  --color-ok: #4eba6f;
-
-  /* Light theme */
-  --color-stone-500: #6f6862; /* A little darker than Tailwind's, for contrast on the cream page */
-  --color-canvas: #faf7f2;
-  --color-line: #e8e2d5;
-
-  /* Dark theme */
-  --color-night: #08090a;
-  --color-night-surface: #101114;
-  --color-night-raised: #16181d;
-  --color-snow: #ededef;
-  --color-mist: #a3a8b1;
-  --color-dim: #8f949d;
-}
-
-@layer base {
-  html {
-    transition: background-color 0.25s ease, color 0.25s ease;
-  }
-
-  html.dark {
-    --accent-ink: #9aa3f0;
-    background-color: #08090A;
-    color: var(--color-mist);
-  }
-
-  html:not(.dark) {
-    --accent-ink: #4651b8;
-    background-color: #FAF7F2;
-    color: #57534E;
-  }
-
-  body {
-    font-family: 'Inter', system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    letter-spacing: -0.01em;
-    transition: background-color 0.25s ease, color 0.25s ease;
-  }
-
-  html.dark body {
-    background-color: #08090A;
-    color: var(--color-mist);
-  }
-
-  html:not(.dark) body {
-    background-color: #FAF7F2;
-    color: #57534E;
-  }
-
-  ::selection {
-    background-color: rgba(94, 106, 210, 0.25);
-    color: #5E6AD2;
-  }
-
-  h1, h2, h3, h4, h5, h6 { color: #1C1917; }
-  html.dark :is(h1, h2, h3, h4, h5, h6) { color: #EDEDEF; }
-
-  button:not(:disabled), [role="button"] { cursor: pointer; }
-}
-
-h1, h2, h3, h4, h5, h6 {
-  letter-spacing: -0.02em;
-  font-weight: 600;
-}
-
-/* Linear-style Ambient Lighting */
-.ambient-glow {
-  background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(94, 106, 210, 0.15), transparent 70%);
-  background-repeat: no-repeat;
-}
-
-html:not(.dark) .ambient-glow {
-  background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(94, 106, 210, 0.06), transparent 70%);
-  background-repeat: no-repeat;
-}
-
-/* Linear Sleek Obsidian (Dark) & Warm Beige Card (Light) */
-.editorial-card, .linear-card {
-  border-radius: 0.75rem; /* rounded-xl */
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-html.dark .editorial-card, html.dark .linear-card {
-  background-color: #101114;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-html.dark .editorial-card:hover, html.dark .linear-card:hover {
-  background-color: #16181D;
-  border-color: rgba(255, 255, 255, 0.18);
-  transform: translateY(-1px);
-}
-
-html:not(.dark) .editorial-card, html:not(.dark) .linear-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E8E2D5;
-  box-shadow: 0 1px 3px 0 rgba(28, 25, 23, 0.04), 0 1px 2px -1px rgba(28, 25, 23, 0.04);
-}
-
-html:not(.dark) .editorial-card:hover, html:not(.dark) .linear-card:hover {
-  background-color: #FEFCF9;
-  border-color: #D8D0BF;
-  box-shadow: 0 4px 8px -2px rgba(28, 25, 23, 0.06), 0 2px 4px -2px rgba(28, 25, 23, 0.04);
-  transform: translateY(-1px);
-}
-
-/* Minimal Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-}
-html.dark ::-webkit-scrollbar-track {
-  background: #08090A;
-}
-html:not(.dark) ::-webkit-scrollbar-track {
-  background: #FAF7F2;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(140, 133, 123, 0.3);
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #5E6AD2;
+  --color-ok: #6fe0c8;
+  --color-stone-500: #6b5148;
+  --color-canvas: #fff3d1;
+  --color-line: #e8cf92;
+  --color-night: #1b0924;
+  --color-night-surface: #2a0f36;
+  --color-night-raised: #3b184a;
+  --color-snow: #fff3d1;
+  --color-mist: #e0cbe6;
+  --color-dim: #c9afd2;
 }

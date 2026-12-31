@@ -1,80 +1,34 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
-import { Navbar } from './components/Navbar';
-import { JourneyNavRail } from './components/JourneyNavRail';
+import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { ArchitectureShowcase } from './components/ArchitectureShowcase';
-import { Experience } from './components/Experience';
+import { Results } from './components/Results';
+import { Work } from './components/Work';
 import { Projects } from './components/Projects';
-import { SkillsMatrix } from './components/SkillsMatrix';
-import { Certifications } from './components/Certifications';
+import { Skills } from './components/Skills';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ResumeModal } from './components/ResumeModal';
 import { LisaChatWidget } from './components/LisaChatWidget';
 
-export function AppContent() {
+export default function App() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const openResume = () => setIsResumeOpen(true);
 
-  return (
-    <div className="min-h-screen bg-canvas dark:bg-night text-stone-600 dark:text-mist selection:bg-accent/25 selection:text-accent-ink relative transition-colors duration-300">
-      
-      {/* Top Floating Glassmorphic Navbar with Sun/Moon Theme Toggle */}
-      <Navbar onOpenResume={() => setIsResumeOpen(true)} />
-
-      {/* Interactive Left-Side Journey Rail */}
-      <JourneyNavRail />
-
-      {/* Main Content Layout with XL left offset */}
-      <main className="xl:pl-28">
-        {/* Profile / Hero Section */}
-        <section id="hero">
-          <Hero onOpenResume={() => setIsResumeOpen(true)} />
-        </section>
-
-        {/* Experience Chronology */}
-        <Experience />
-
-        {/* System Design & Case Studies */}
-        <ArchitectureShowcase />
-
-        {/* Projects Showcase */}
-        <Projects />
-
-        {/* Skills & Capabilities Architecture */}
-        <SkillsMatrix />
-
-        {/* Credentials & Academics */}
-        <Certifications />
-
-        {/* Contact Form */}
-        <Contact onOpenResume={() => setIsResumeOpen(true)} />
-      </main>
-
-      {/* Footer */}
-      <div className="xl:pl-28">
-        <Footer onOpenResume={() => setIsResumeOpen(true)} />
-      </div>
-
-      {/* Floating Interactive AI Assistant: Lisa */}
-      <LisaChatWidget />
-
-      {/* Resume Modal */}
-      <ResumeModal
-        isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
-      />
-
-    </div>
-  );
-}
-
-export function App() {
   return (
     <ThemeProvider>
-      <AppContent />
+      <Header onOpenResume={openResume} />
+      <main>
+        <Hero />
+        <Results />
+        <Work />
+        <Projects />
+        <Skills />
+        <Contact onOpenResume={openResume} />
+      </main>
+      <Footer />
+      <LisaChatWidget />
+      <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
     </ThemeProvider>
   );
 }
-
-export default App;

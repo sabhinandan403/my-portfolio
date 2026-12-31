@@ -8,7 +8,7 @@ Personal portfolio website with Lisa, a chat assistant that answers questions ab
 
 ## Stack
 
-React 19, TypeScript, Vite 6, Tailwind CSS 4 and [neu](https://neu.beyondtheinnovation.com) components (MIT).
+React 19, TypeScript, Vite 6, Tailwind CSS 4 and the Anek Latin typeface (OFL).
 Lisa's backend is a Cloudflare Worker that calls the Gemini API.
 
 ## Run it locally
@@ -37,16 +37,16 @@ Lisa gives saved answers until you add a Gemini key. See [docs/lisa.md](docs/lis
 | `src/data/portfolioData.ts` | Experience, projects, skills, links. **Edit content here first** |
 | `src/data/changelog.ts` | Version number and "What's new" list in the footer |
 | `src/components/` | Page sections and the chat window |
-| `src/components/ui/neu/` | neu components, copied in so they can be edited |
-| `src/styles/neu-theme.css` | neu theme. Local changes are marked `LOCAL` |
-| `src/index.css` | Shared colours and fonts |
+| `src/lib/sorter.ts` | The payment sorting machine: movement and drawing |
+| `src/styles/site.css` | Design: colours for day and night, and every section |
+| `src/index.css` | Font, and Tailwind colours for the resume window |
 | `worker/` | Lisa's backend and instructions |
 | `wrangler.jsonc` | Cloudflare settings for Lisa |
-| `public/og.png` | Image shown when the site is shared. Source: `resume/og.html` |
+| `public/og.png` | Image shown when the site is shared. A 1200 x 630 screenshot of the first screen |
 | `resume/resume.html` | Source of the resume PDF |
 | `public/v0.3/` | Built copy of the previous design |
 
-Some text about deliverables is in `src/components/ArchitectureShowcase.tsx`, and Lisa's saved answers are in `src/components/LisaChatWidget.tsx`. Check both when a job or project changes.
+Case study text is in `src/components/Results.tsx`, some project text is in `src/components/Projects.tsx`, and Lisa's saved answers are in `src/components/LisaChatWidget.tsx`. Check these when a job or project changes.
 
 **Updating the resume:** edit `resume/resume.html`, open it in Chrome, print to PDF (Letter size, no headers or footers) and save it as `public/Abhinandan_Kumar_Resume.pdf`.
 

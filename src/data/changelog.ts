@@ -7,6 +7,16 @@ export interface Release {
 /** Newest first. The footer shows the first entry as the current version. */
 export const RELEASES: Release[] = [
   {
+    version: 'v0.7',
+    date: 'Dec 2026',
+    changes: [
+      'Completely new design, built around a payment sorting machine you can play with',
+      'Feel the difference between a 7 second and a 50 millisecond response',
+      'Ask a toy version of my AI agent a question',
+      'New day and night colours, and a new look for Lisa',
+    ],
+  },
+  {
     version: 'v0.5',
     date: 'Dec 2026',
     changes: [

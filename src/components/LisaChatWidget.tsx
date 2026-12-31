@@ -1,7 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Bot, Send, X, Minimize2, ExternalLink } from 'lucide-react';
-import { Button } from '@/components/ui/neu/button';
-import { Input } from '@/components/ui/neu/input';
+import { ExternalLink, Send, X } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 interface ChatMessage {
@@ -28,7 +26,7 @@ export const LisaChatWidget: React.FC = () => {
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
 
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -162,166 +160,52 @@ export const LisaChatWidget: React.FC = () => {
     }
   };
 
+  if (!isOpen) {
+    return (
+      <button type="button" className="lisa-open" onClick={() => setIsOpen(true)} aria-label="Chat with Lisa">
+        <LisaFace /><span>Chat with Lisa</span>
+      </button>
+    );
+  }
+
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end">
-      
-      {/* Expanded Chat Window */}
-      {isOpen ? (
-        <div className="w-[90vw] sm:w-[390px] h-[520px] bg-white dark:bg-night-surface border border-line dark:border-white/[0.12] rounded-xl shadow-2xl flex flex-col overflow-hidden transition-all">
-          
-          {/* Header */}
-          <div className="px-4 py-3 bg-canvas dark:bg-night border-b border-line dark:border-white/[0.08] flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-full bg-accent/10 dark:bg-accent/20 border border-accent/30 dark:border-accent/40 flex items-center justify-center">
-                <Bot className="w-4 h-4 text-accent-ink" />
-              </div>
-              <div>
-                <div className="flex items-center gap-1.5">
-                  <span className="font-semibold text-stone-900 dark:text-snow text-xs">Lisa</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-ok animate-pulse" />
-                  <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-emerald-600/10 dark:bg-ok/10 text-emerald-800 dark:text-ok border border-emerald-600/20 dark:border-ok/20 font-semibold">
-                    AI Assistant
-                  </span>
-                </div>
-                <div className="text-xs text-stone-500 dark:text-mist font-mono">Ask anything about Abhinandan</div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1">
-              <button
-                onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-lg text-stone-500 dark:text-mist hover:text-stone-900 dark:hover:text-snow hover:bg-stone-200/60 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
-                title="Minimize chat"
-                aria-label="Minimize"
-              >
-                <Minimize2 className="w-3.5 h-3.5" />
-              </button>
-              <button
-                onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-lg text-stone-500 dark:text-mist hover:text-stone-900 dark:hover:text-snow hover:bg-stone-200/60 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
-                title="Close chat"
-                aria-label="Close"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-
-          {/* Quick Questions Pill Carousel */}
-          <div className="px-3 py-2 bg-canvas/80 dark:bg-night/60 border-b border-line/70 dark:border-white/[0.04] overflow-x-auto whitespace-nowrap flex gap-1.5 [scrollbar-width:none]">
-            {samplePrompts.map((prompt, idx) => (
-              <button
-                key={idx}
-                onClick={() => handleAsk(prompt)}
-                className="text-xs font-mono px-2.5 py-1 rounded-full bg-white dark:bg-white/[0.04] border border-line dark:border-white/[0.08] text-stone-600 dark:text-mist hover:text-stone-900 dark:hover:text-snow hover:border-accent/40 transition-colors shrink-0 cursor-pointer "
-              >
-                {prompt}
-              </button>
-            ))}
-          </div>
-
-          {/* Messages Container */}
-          <div className="flex-1 p-3.5 overflow-y-auto space-y-3 bg-canvas/40 dark:bg-night/40">
-            {messages.map((msg) => (
-              <div
-                key={msg.id}
-                className={`flex gap-2 ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
-              >
-                {msg.sender === 'agent' && (
-                  <div className="w-5 h-5 rounded-full bg-accent/10 border border-accent/30 flex items-center justify-center shrink-0 mt-0.5">
-                    <Bot className="w-3 h-3 text-accent-ink" />
-                  </div>
-                )}
-
-                <div className="max-w-[85%] space-y-1">
-                  <div
-                    className={`p-2.5 rounded-xl text-xs leading-relaxed ${
- msg.sender === 'user'
-                        ? 'bg-accent text-white font-medium'
-                        : 'bg-white dark:bg-night-raised border border-line dark:border-white/[0.08] text-stone-800 dark:text-snow  dark:shadow-none'
-                    }`}
-                  >
-                    {msg.text}
-
-                    {msg.actionLink && (
-                      <div className="pt-2 mt-2 border-t border-stone-200 dark:border-white/[0.08]">
-                        <a
-                          href={msg.actionLink.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-accent-ink hover:underline"
-                        >
-                          <ExternalLink className="w-3 h-3" />
-                          <span>{msg.actionLink.label}</span>
-                        </a>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className={`text-xs text-stone-500 dark:text-dim font-mono ${msg.sender === 'user' ? 'text-right' : 'text-left'}`}>
-                    {msg.timestamp}
-                  </div>
-                </div>
-              </div>
-            ))}
-
-            {isThinking && (
-              <div className="flex items-center gap-1.5 text-xs font-mono text-accent-ink p-2 bg-accent/[0.06] rounded-lg w-fit">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
-                Lisa is thinking...
-              </div>
+    <section className="lisa" aria-label="Chat with Lisa">
+      <header>
+        <LisaFace />
+        <div><strong>Lisa</strong><p>AI assistant. Ask about Abhinandan.</p></div>
+        <button type="button" className="round" onClick={() => setIsOpen(false)} aria-label="Close"><X /></button>
+      </header>
+      <div className="lisa-log" tabIndex={0} role="log" aria-label="Messages">
+        {messages.map((msg) => (
+          <div key={msg.id} className={`msg ${msg.sender === 'user' ? 'msg-you' : ''}`}>
+            <p>{msg.text}</p>
+            {msg.actionLink && (
+              <a href={msg.actionLink.url} target="_blank" rel="noreferrer"><ExternalLink />{msg.actionLink.label}</a>
             )}
-
-            <div ref={messagesEndRef} />
+            <time>{msg.timestamp}</time>
           </div>
-
-          {/* Chat Input */}
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              handleAsk(inputText);
-            }}
-            className="p-2.5 bg-canvas dark:bg-night border-t border-line dark:border-white/[0.08] flex items-center gap-1.5"
-          >
-            <Input
-              type="text"
-              value={inputText}
-              onChange={(e) => setInputText(e.target.value)}
-              maxLength={500}
-              placeholder="Ask about Abhinandan's work..."
-              aria-label="Your question for Lisa"
-              className="h-9 flex-1"
-            />
-            <Button
-              type="submit"
-              variant="accent"
-              size="icon"
-              disabled={!inputText.trim() || isThinking}
-              title="Send message"
-              aria-label="Send message"
-            >
-              <Send className="size-3.5" />
-            </Button>
-          </form>
-
-        </div>
-      ) : (
-        /* Floating Trigger Launcher Button (Clean & Minimized) */
-        <Button
-          onClick={() => setIsOpen(true)}
-          size="lg"
-          aria-label="Chat with Lisa"
-          title="Chat with Lisa"
-          className="font-mono text-xs font-semibold [--neu-radius:999px] max-sm:size-12 max-sm:p-0"
-        >
-          <div className="relative">
-            <Bot className="size-5 sm:size-4 text-accent-ink" />
-            <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-ok animate-pulse"></span>
+        ))}
+        {isThinking && <p className="thinking">Lisa is thinking...</p>}
+        {messages.length === 1 && !isThinking && (
+          <div className="prompts">
+            {samplePrompts.map((prompt) => <button key={prompt} type="button" onClick={() => handleAsk(prompt)}>{prompt}</button>)}
           </div>
-          <span className="max-sm:hidden">Chat with Lisa</span>
-        </Button>
-      )}
-
-    </div>
+        )}
+        <div ref={messagesEndRef} />
+      </div>
+      <form onSubmit={(e) => { e.preventDefault(); handleAsk(inputText); }}>
+        <input type="text" value={inputText} onChange={(e) => setInputText(e.target.value)} maxLength={500} placeholder="Type a question" aria-label="Your question for Lisa" />
+        <button type="submit" className="round" disabled={!inputText.trim() || isThinking} aria-label="Send message"><Send /></button>
+      </form>
+    </section>
   );
 };
+
+/** One of the machine's coins, with a face. */
+const LisaFace: React.FC = () => (
+  <svg className="lisa-face" viewBox="0 0 40 40" aria-hidden="true">
+    <circle cx="20" cy="22" r="17" className="edge" /><circle cx="20" cy="19" r="17" className="face" />
+    <circle cx="14.5" cy="17" r="2.4" className="ink" /><circle cx="25.5" cy="17" r="2.4" className="ink" />
+    <path d="M13.5 23.5c3 4 10 4 13 0" className="smile" />
+  </svg>
+);
